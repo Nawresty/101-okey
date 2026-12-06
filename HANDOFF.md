@@ -84,17 +84,17 @@ Sürüm kontrolü **klasör kopyalama** ile yapılıyor (her adım yeni `patchX/
 ├── patch4a/
 ├── patch4b/
 ├── patch4c/
-└── patch4d/                 ← GÜNCEL ÇALIŞILAN SÜRÜM
+├── patch4d/
+└── patch4dhotfix/           ← GÜNCEL ÇALIŞILAN SÜRÜM
 ```
 
-### Güncel sürüm: `patch4d/`
+### Güncel sürüm: `patch4dhotfix/`
 - **50 dosya / 9662 satır**
 - `index.html` (381 satır) + `css/` (24 dosya) + `js/engine/` (9) + `js/game/` (16)
-- **Yarım kalmış iş yok** — son teslim **4d** (sürükle-bırak çekirdeği + tıkla-seç).
+- **Yarım kalmış iş yok** — son teslim **4dhotfix** (`dvh` menü sıkışması).
 - Proje içinde geçici/deneme dosyası **yok**; testler `tests/`, araçlar `test-tools/` altında.
-- `patch4d`, `patch4c`'nin kopyasıdır; **2 dosya değişti + 2 yeni**:
-  `index.html`, `40-human.js` (çift alanı seçici düzeltmesi); yeni `45-drag.js`,
-  `css/24-drag.css`.
+- `patch4dhotfix`, `patch4d`'nin kopyasıdır; **3 CSS dosyası** değişti:
+  `22-menu.css`, `07-pencereler.css`, `10-patch-2-duyarli-ayarlar.css` (`max-height: dvh → vh`).
 - **API:** `OkeyGame` ~121 (menü + ayar + `dragDrop`; `animHint` dinamik). `OkeyEngine` **37**.
 - **Yeni global:** `window.OkeyStorage` (ayar deposu).
 
@@ -115,7 +115,7 @@ Kurallar yalnızca bu oturumdaki kullanıcı talimatlarından ve `YAPILACAKLAR.m
 
 ## 3. Dosya ve sembol haritası
 
-### 3.1 `index.html` — `patch4d/index.html` (381 satır; menü + ayar + sürükleme)
+### 3.1 `index.html` — `patch4dhotfix/index.html` (381 satır; menü + ayar + sürükleme)
 
 **Yükleme sırası KRİTİK** (klasik `<script>`, bağımlılık sırası):
 
@@ -614,9 +614,9 @@ Chromium: **159.0.8154.6** (headless shell). Gerçek ikili:
 > `esprima` import ediliyor; Chromium `--no-sandbox` ile başlatılıp sayfa açıldı.
 > Testler **env değişkeni olmadan** çalışır (`tests/run.sh` yerel yolları kullanır).
 
-### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (4d / `patch4d`)
+### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (4dhotfix / `patch4dhotfix`)
 
-Testler artık projede: `PATCH=patch4d ./tests/run.sh`
+Testler artık projede: `PATCH=patch4dhotfix ./tests/run.sh`
 
 | Paket | Kapsam | Sonuç |
 |---|---|---|
@@ -748,14 +748,14 @@ HTML: gecerli
 
 ### 8.5 Dosya bütünlüğü
 ```
-patch4d: 50 dosya / 9662 satır / css 24 dosya / html 381 satır
+patch4dhotfix: 50 dosya / 9662 satır / css 24 dosya / html 381 satır
 
-$ diff -rq patch4c patch4d   → 2 dosya farklı + 2 yeni:
-  index.html
-  js/game/40-human.js
-  yeni: js/game/45-drag.js, css/24-drag.css
+$ diff -rq patch4d patch4dhotfix   → 3 dosya farklı:
+  css/07-pencereler.css
+  css/10-patch-2-duyarli-ayarlar.css
+  css/22-menu.css   (max-height: 92dvh → 92vh)
 
-patch4c zaman damgaları: 6 Ara 16:55 (dokunulmadı — doğrulandı)
+patch4d zaman damgaları: 6 Ara 17:20 (dokunulmadı — doğrulandı)
 ```
 
 ### 8.6 ÇALIŞTIRILMAYAN doğrulamalar
@@ -798,6 +798,7 @@ patch4c zaman damgaları: 6 Ara 16:55 (dokunulmadı — doğrulandı)
 **R20** | Menü/oyun görünürlüğü (4b) | `body.is-start` app'i gizler; `boot()` dışında startRound çağrılmamalı. `?debug=1` testleri korur. |
 **R21** | Ayar deposu (4c) | `localStorage` engellenirse bellek içi; sayfa yenilenince ayarlar kaybolur (not gösterilir). `file://` kökeni tarayıcıya göre değişebilir; Chromium'da doğrulandı. |
 **R23** | Sürükleme + kaydırma (4d) | `#rack .tile` ve `#returnTaken` için `touch-action:none`; sayfa kaydırması ile çakışma beklenmez. Gerçek mobil cihazda **doğrulanmadı** (sentetik pointer testi geçti). |
+**R25** | `dvh` birimi (4dhotfix) | Zen/Firefox’ta pencere yeniden boyutlanınca dinamik viewport çökebiliyor; menü/modal `max-height` artık **`vh`**. Uygulama gövdesindeki `100dvh` mobil toolbar için bilinçli korundu. |
 **R24** | Sürükleme + menü/duraklat (4d) | `state.paused` iken pointerdown yok sayılır. Menü açılırken sürükleme ortada kalırsa `pointercancel`/Esc beklenir; `pointerup` menüdeyken hedefsiz → iptal. |
 **R22** | Büyük taş (4c) | 8 ekranda taşma yok (test). `--rack-slot-*` sabit 24/34 olduğu için masaüstünde görece küçük kalabilir; 4f'de görsel rötuş adayı. |
 **R17** | Test araçları proje içinde | `test-tools/` (~458 MB) projede kalıcı; `/tmp`’ye bağımlılık yok. Kurulum gerekirse **önce kullanıcıya sorulur**. |
@@ -946,6 +947,16 @@ faz doğrulama/ölçüm fazıdır.
 
 ---
 
+### 10.3f ADIM 2f — 4dhotfix: `dvh` menü sıkışması ✅ TAMAMLANDI (`patch4dhotfix`)
+
+- Zen/Firefox’ta resize/alt-tab sonrası menü kartı ~120 px’e sıkışıyordu.
+- Neden: `max-height: 92dvh`; dinamik viewport değeri bozulunca kart daralıp odaklı düğmeye kayıyordu.
+- Çözüm: menü + modal `max-height` → **`vh`** (3 CSS dosyası).
+- Kanıt: tüm testler (core 19, layout 8, menu 26, settings 24, drag 13, perf 13);
+  2560×1440 + resize sonrası kart 460×324, 5 düğme.
+
+---
+
 ### 10.4 ADIM 3 — Aşama 4 (4e–4g) ⏳ SIRADAKİ
 
 **Kararlar:** `Bitir`/`Taş At` sürükleme gelince **tamamen kalkacak**; tıkla-seç alternatifi
@@ -1002,4 +1013,4 @@ kalacak; G9 `status` yanında; oyuncu adı ayarlanabilir (takım adı yok); otur
 
 ---
 
-*Bu belge `patch4d` teslimi (4d) sonrası güncellendi. Tüm satır numaraları o sürüme aittir.*
+*Bu belge `patch4dhotfix` teslimi (4dhotfix) sonrası güncellendi. Tüm satır numaraları o sürüme aittir.*

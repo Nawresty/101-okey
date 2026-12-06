@@ -3,8 +3,8 @@
 Bu dosya projenin **tek açık iş listesidir**. Bir madde kapandığında buradan
 "Kapalı Maddeler" bölümüne taşınır. Her aşama sonunda güncellenir.
 
-**Son güncelleme:** 4d teslim edildi (sürükle-bırak çekirdeği)
-**Güncel sürüm:** `patch4d/index.html`
+**Son güncelleme:** 4dhotfix teslim edildi (Zen/Firefox menü sıkışması)
+**Güncel sürüm:** `patch4dhotfix/index.html`
 
 ---
 
@@ -38,6 +38,7 @@ Bu dosya projenin **tek açık iş listesidir**. Bir madde kapandığında burad
 | ├ **4b — Menü + uygulama kabuğu + onaylar + maç özeti** | ✅ **Bitti** |
 | ├ **4c — Ayarlar + kalıcı depolama** | ✅ **Bitti** |
 | ├ **4d — Sürükle-bırak çekirdeği** | ✅ **Bitti** |
+| ├ **4dhotfix — `dvh` menü sıkışması** | ✅ **Bitti** |
 | ├ 4e — S1 + G9 + sürükleyerek bitiş + düğme emekliliği | ⏳ **Sıradaki** |
 | ├ 4c — Ayarlar + depolama (`storage.js`) | ⏳ |
 | ├ 4d — Sürükle-bırak çekirdeği | ⏳ |
@@ -393,6 +394,7 @@ regresyon **31/31 · 28/28 · 11/11**; API 37 / OkeyGame 101.
 | 4b | Menü + kabuk + maç özeti + onaylar | ✅ |
 | 4c | Ayarlar + `storage.js` (oyuncu adı, hız, kontrast, ses) | ✅ |
 | 4d | Sürükle-bırak çekirdeği (+ tıkla-seç alternatifi) | ✅ |
+| 4dhotfix | `dvh` → `vh` (menü/modal yükseklik) | ✅ |
 | 4e | S1 dizilimden açma + G9 + sürükleyerek bitiş + düğme emekliliği | ⏳ sıradaki |
 | 4f | Klavye/odak/aria + onboarding + portre uyarısı | ⏳ |
 | 4g | Oturum kaydı / “Devam Et” | ⏳ |
@@ -476,10 +478,24 @@ yeni `45-drag.js`, `24-drag.css`.
 
 **Doğrulama:** drag **13/13**; core 19/19; layout 8/8; menu 26/26; settings 24/24; perf 13/13.
 
+### 4dhotfix — Menü `dvh` sıkışması ✅ BİTTİ (patch4dhotfix)
+
+> `patch4dhotfix/` (`patch4d` kopyası). Yalnızca **3 CSS dosyası** değişti.
+
+| Sorun | Çözüm |
+| --- | --- |
+| Zen/Firefox’ta pencere yeniden boyutlanınca menü kartı ~120 px’e sıkışıyor, düğmeler üst üste biniyordu | Menü/modal `max-height` değerleri **`dvh` → `vh`** (sabit viewport) |
+| Tarayıcı açılışında düzeliyor, alt-tab/resize’da tekrar bozuluyordu | Dinamik viewport birimine bağımlılık kaldırıldı |
+
+**Değişen:** `css/22-menu.css`, `css/07-pencereler.css`, `css/10-patch-2-duyarli-ayarlar.css`.
+**Doğrulama:** tüm paketler geçti (core 19, layout 8, menu 26, settings 24, drag 13, perf 13);
+2560×1440 + resize sonrası kart 460×324, 5 düğme görünür.
+
 ## 4. Kapalı maddeler (arşiv)
 
 | # | Madde | Nerede kapandı | Kanıt |
 | --- | --- | --- | --- |
+| **4dhotfix** | **`dvh` menü sıkışması (Zen/Firefox)** | **4dhotfix** | 3 CSS dosyası; tüm testler + 2560×1440 resize kontrolü |
 | **4d** | **Sürükle-bırak çekirdeği + tıkla-seç alternatifi** | **4d** | drag 13/13; reorder/per/çift/çöp/geri bırak/iptal/dokunma |
 | **4c** | **Ayarlar + kalıcı depolama** | **4c** | ayarlar 24/24, core 19/19, layout 8/8, menu 26/26, perf 13/13 |
 | **4b** | **Ana menü + duraklat + onaylar + maç özeti** | **4b** | menü 26/26, core 19/19, layout 8/8, perf 13/13 |

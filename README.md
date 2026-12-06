@@ -5,8 +5,8 @@
 **Tarayıcıda çift tıkla oynanan, 4 oyunculu (1 insan + 3 YZ) 101 Okey.**
 Saf HTML + CSS + JavaScript · bağımlılıksız · mobil yatay odaklı
 
-[![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=000)](patch4d/js)
-[![Bağımlılık](https://img.shields.io/badge/dependencies-0-brightgreen)](patch4d/index.html)
+[![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=000)](patch4dhotfix/js)
+[![Bağımlılık](https://img.shields.io/badge/dependencies-0-brightgreen)](patch4dhotfix/index.html)
 [![Lisans](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea043)](https://Nawresty.github.io/101-okey/)
 
@@ -35,7 +35,7 @@ Saf HTML + CSS + JavaScript · bağımlılıksız · mobil yatay odaklı
    ```bash
    git clone https://github.com/Nawresty/101-okey.git
    ```
-2. `patch4d/index.html` dosyasını çift tıkla.
+2. `patch4dhotfix/index.html` dosyasını çift tıkla.
 
 Sunucu gerekmez; `file://` üzerinden çalışır. GitHub Pages demosu için üstteki **Oyna** bağlantısını kullan.
 
@@ -65,6 +65,7 @@ Sunucu gerekmez; `file://` üzerinden çalışır. GitHub Pages demosu için üs
 - [x] Geri bildirim, geri alma, yandan-alma kuralları
 - [x] Kalıcı test altyapısı + performans ölçümleri
 - [x] Ana menü, ayarlar, sürükle-bırak
+- [x] 4dhotfix: `dvh` kaynaklı menü sıkışması (Zen/Firefox) düzeltildi
 - [ ] Dizilimden açma + canlı puan (4e)
 - [ ] Klavye/odak erişilebilirliği, onboarding (4f)
 - [ ] Oturum kaydı / “Devam Et” (4g)
@@ -72,7 +73,7 @@ Sunucu gerekmez; `file://` üzerinden çalışır. GitHub Pages demosu için üs
 ## Proje yapısı
 
 ```text
-patch4d/            Güncel oynanabilir sürüm (index.html, css/, js/)
+patch4dhotfix/            Güncel oynanabilir sürüm (index.html, css/, js/)
 docs/               Teknik README, kaynak kurallar, ekran görüntüleri
 tests/              Playwright test paketi (araçlar repo dışında)
 ```
@@ -88,7 +89,7 @@ GitHub Pages kurulumu ve güncelleme komutları: [docs/YAYINLAMA.md](docs/YAYINL
 Testler Playwright + Chromium ister (repo boyutunu şişirmemek için `test-tools/` git dışında):
 
 ```bash
-PATCH=patch4d ./tests/run.sh
+PATCH=patch4dhotfix ./tests/run.sh
 ```
 
 ## Dokümanlar
