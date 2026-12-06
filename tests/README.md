@@ -1,0 +1,34 @@
+# tests/
+
+Playwright tabanlı uçtan uca testler. Tarayıcıda gerçek oyunu açar, DOM/state ölçer.
+
+## Çalıştırma
+
+```bash
+# versions/CURRENT neyse onu test eder
+./tests/run.sh
+
+# belirli sürüm
+VERSION=v0.4.5 ./tests/run.sh
+```
+
+Araçlar (`playwright`, Chromium, `tinycss2`, `esprima`) **`../test-tools/`** içindedir ve
+git’e girmez (458 MB). Yoksa **otomatik kurulum yapılmaz**; kullanıcıya sorulur.
+
+## Paketler
+
+| Dosya | Kapsam |
+|---|---|
+| `core.test.py` | Kurallar/akış: dağıtım, açma, çift, İşle/Geri Al, yandan-alış, deste sonu, hata yakalama |
+| `layout.test.py` | 8 ekran boyutu: taşma yok, 416 masa yuvası, 34 ıstaka yuvası |
+| `menu.test.py` | Ana menü, duraklat, onaylar, maç özeti, **AdGuard kuralı regresyonu** |
+| `settings.test.py` | Depolama, oyuncu adı, hız, hareket, kontrast, bozuk depo, büyük taş |
+| `drag.test.py` | Sürükle-bırak: reorder, per, çift, çöp, geri bırak, iptal, dokunma |
+| `perf.test.py` | 60 FPS, uzun animasyon zinciri, CPU throttle 4×, reduce-motion |
+
+Ortak yardımcılar: [`lib/common.py`](lib/common.py) (`VERSION`, `BASE_URL`, `chk`).
+
+## Çıktılar
+
+Ekran görüntüleri `tests/artifacts/` altına yazılır (git dışı).
+Vitrin görselleri kalıcı olarak [`../docs/screenshots/`](../docs/screenshots/) altındadır.
