@@ -11,3 +11,8 @@ tests/artifacts/
 *.log
 .DS_Store
 Thumbs.db
+
+# Python / build
+__pycache__/
+*.pyc
+dist/

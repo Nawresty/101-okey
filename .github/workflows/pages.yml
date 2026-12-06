@@ -21,11 +21,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Site dosyalarını hazırla
+      - name: Güncel sürümü siteye hazırla
         run: |
+          CUR="$(tr -d '[:space:]' < versions/CURRENT)"
+          test -n "$CUR" || { echo "versions/CURRENT boş"; exit 1; }
+          test -d "versions/$CUR" || { echo "versions/$CUR yok"; exit 1; }
           mkdir -p _site
-          cp index.html _site/
-          cp -r patch4dhotfix2 _site/
+          cp -r "versions/$CUR/." _site/
+          echo "Yayınlanan sürüm: $CUR"
 
       - name: Pages yapılandır
         uses: actions/configure-pages@v5

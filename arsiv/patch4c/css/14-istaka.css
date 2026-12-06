@@ -1,0 +1,255 @@
+/* ==========================================================
+   101 Okey — 14-istaka.css
+   Istaka
+   ========================================================== */
+
+/* ---------- Istaka ---------- */
+.rack-area {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 7px 7px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.42));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.rack-area.is-active {
+  border-color: rgba(217, 180, 91, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 14px rgba(217, 180, 91, 0.22);
+}
+
+.rack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 22px;
+}
+
+.you-count {
+  color: var(--ivory-dim);
+  font-size: 10px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.hand-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tool-btn {
+  padding: 3px 8px;
+  border: 1px solid rgba(244, 236, 216, 0.18);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  color: rgba(244, 236, 216, 0.82);
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tool-btn:active {
+  transform: translateY(1px);
+  border-color: rgba(217, 180, 91, 0.6);
+  background: rgba(217, 180, 91, 0.16);
+}
+
+.tool-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tool-btn:focus-visible {
+  outline: 2px solid var(--gold-strong);
+  outline-offset: 2px;
+}
+
+/* Ahşap ıstaka gövdesi */
+.rack {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(17, minmax(0, 1fr));
+  grid-auto-rows: var(--rack-slot-h);
+  gap: var(--rack-gap) 2px;
+  width: 100%;
+  max-width: calc(17 * var(--rack-slot-w) + 16 * 2px + 18px);
+  margin: 0 auto;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid #3a2413;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 45%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 9px),
+    linear-gradient(175deg, var(--wood-light) 0%, var(--wood-mid) 42%, var(--wood-dark) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Satırlar arasında ıstaka çentiği */
+.rack::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: calc(6px + var(--rack-slot-h) + var(--rack-gap) / 2);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(255, 255, 255, 0.1));
+  pointer-events: none;
+}
+
+/* Her slot bir yuva; taşlar buraya oturur */
+.rack-slot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: auto;
+  height: var(--rack-slot-h);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.rack-slot.is-filled {
+  box-shadow: none;
+}
+
+/* Boş yuvalar: oyulmuş çentik görünümü */
+.rack-slot:not(.is-filled) {
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.rack-slot .tile {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.rack-slot .tile-num {
+  font-size: calc(var(--rack-slot-w) * 0.62);
+}
+
+.rack-slot .tile::after {
+  inset: 2px;
+  border-radius: 3px;
+}
+
+
+/* Seçim: taş yuvadan kalkar */
+.rack-slot .tile.is-selected {
+  transform: translateY(-7px);
+  z-index: 4;
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 8px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Islek tas gostergesi (3c-2bhotfix) ----
+   HER ZAMAN gorunur: sag ust kosede kucuk kirmizi nokta.
+   Secildiginde belirgin cerceve + buyuk "!" rozetine donusur.
+   Boylece hangi tasin atilirsa +101 ceza getirecegi onceden belli olur. */
+.rack-slot .tile.is-islek::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: clamp(3px, 13%, 6px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9c9c 0%, #d94848 60%, #a82727 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 0 5px rgba(197, 52, 52, 0.85);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Seciliyken: kirmizi cerceve + buyuk "!" rozeti */
+.rack-slot .tile.is-islek.is-selected {
+  box-shadow:
+    0 0 0 2px #e05a5a,
+    0 8px 14px rgba(224, 90, 90, 0.4);
+}
+
+.rack-slot .tile.is-islek.is-selected::before {
+  content: "!";
+  top: -5px;
+  right: auto;
+  left: -5px;
+  width: 13px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c53434;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  text-indent: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.rack.is-dealing .rack-slot .tile {
+  animation: deal-in 0.3s cubic-bezier(0.22, 0.9, 0.3, 1.1) backwards;
+  animation-delay: calc(var(--i, 0) * 12ms);
+}
+
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Boş slotlarda hafif çentik dokusu */
+.rack-slot:not(.is-filled)::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+/* ---------- Okey taşı: tamamen beyaz (yazısız) ---------- */
+/* Gerçek okeyde taşın arkası düz beyazdır. Yazısız olması tek işarettir. */
+.tile-okey {
+  border-color: #d5c9ab;
+  background: linear-gradient(160deg, #fffefa 0%, #fbf7ec 55%, #f2ebd9 100%);
+  box-shadow:
+    0 2px 0 #ddd2b8,
+    0 4px 8px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.tile-okey::after {
+  content: none;
+}

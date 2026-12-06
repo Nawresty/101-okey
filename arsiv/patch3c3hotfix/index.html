@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#06281a" />
+  <meta name="description" content="101 Okey — tarayıcıda oynanan, mobil öncelikli Türk okey oyunu. Patch 3a: yeni masa geometrisi, ıstaka ve dört çöp." />
+  <title>101 Okey · Patch 3a · Masa Yenileme</title>
+  <!-- CSS: dosya sirasi kaskadi korur; DEGISTIRMEYIN -->
+  <link rel="stylesheet" href="css/01-temel.css" />
+  <link rel="stylesheet" href="css/02-rakip-tas-yiginlari.css" />
+  <link rel="stylesheet" href="css/03-taslar.css" />
+  <link rel="stylesheet" href="css/04-masaustu-ince-ayarlari.css" />
+  <link rel="stylesheet" href="css/05-kisa-yatay-ekranlar-telefon-yatay.css" />
+  <link rel="stylesheet" href="css/06-deste-atilan-butonlari.css" />
+  <link rel="stylesheet" href="css/07-pencereler.css" />
+  <link rel="stylesheet" href="css/08-masadaki-per-seridi.css" />
+  <link rel="stylesheet" href="css/09-patch-2a-duyarli-ayarlar.css" />
+  <link rel="stylesheet" href="css/10-patch-2-duyarli-ayarlar.css" />
+  <link rel="stylesheet" href="css/11-duyarli.css" />
+  <link rel="stylesheet" href="css/12-rakip-el-yelpazesi-adedi-belli-etmez.css" />
+  <link rel="stylesheet" href="css/13-cekme-seridi.css" />
+  <link rel="stylesheet" href="css/14-istaka.css" />
+  <link rel="stylesheet" href="css/15-butonlar.css" />
+  <link rel="stylesheet" href="css/16-kirilim-yatay-telefon.css" />
+  <link rel="stylesheet" href="css/17-uygulama-iskeleti-landscape-odakli.css" />
+  <link rel="stylesheet" href="css/18-istaka-basligi-durum-metni-buraya-ta.css" />
+  <link rel="stylesheet" href="css/19-flip-animasyon.css" />
+  <link rel="stylesheet" href="css/20-geri-bildirim.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">101</span>
+        <div class="brand-text">
+          <span class="brand-title">Okey</span>
+          <span class="brand-sub">patch 3a · yeni masa</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="hand-chip" id="handChip">El 1/5</span>
+        <span class="score-chip" id="scoreChip" title="Toplam puanın">0 puan</span>
+        <button type="button" class="icon-btn" id="rulesBtn" aria-label="Kurallar" title="Kurallar">?</button>
+        <button type="button" class="icon-btn" id="restartBtn" aria-label="Yeniden dağıt" title="Yeniden dağıt">↻</button>
+      </div>
+    </header>
+
+    <main class="table-grid">
+      <!-- Masa yüzeyi: koltuklar, masa ortası ve dört köşe çöp -->
+      <section class="table-surface" aria-label="Oyun masası">
+        <!-- Köşe çöpleri: her oyuncunun sağındaki atık destesi -->
+        <button type="button" class="discard-pile" data-seat="top" id="discardTop" aria-label="Kerem'in atıkları: boş">
+          <span class="discard-owner">K</span>
+          <span class="discard-slot" aria-hidden="true"><span class="discard-empty"></span></span>
+        </button>
+        <button type="button" class="discard-pile" data-seat="right" id="discardRight" aria-label="Zeynep'in atıkları: boş">
+          <span class="discard-owner">Z</span>
+          <span class="discard-slot" aria-hidden="true"><span class="discard-empty"></span></span>
+        </button>
+        <button type="button" class="discard-pile" data-seat="left" id="discardLeft" aria-label="Elif'in atıkları: boş">
+          <span class="discard-owner">E</span>
+          <span class="discard-slot" aria-hidden="true"><span class="discard-empty"></span></span>
+        </button>
+        <button type="button" class="discard-pile" data-seat="you" id="discardYou" aria-label="Senin atıkların: boş">
+          <span class="discard-owner">S</span>
+          <span class="discard-slot" aria-hidden="true"><span class="discard-empty"></span></span>
+        </button>
+
+        <section class="seat seat-top" data-seat="top" aria-label="Karşı oyuncu Kerem">
+          <div class="nameplate">
+            <span class="avatar" aria-hidden="true">K</span>
+            <span class="pname">Kerem</span>
+            <span class="open-chip" id="openTop" hidden>Açtı</span>
+            <span class="turn-dot" aria-hidden="true"></span>
+          </div>
+          <div class="hand-fan" id="fanTop" aria-hidden="true"></div>
+        </section>
+
+        <section class="seat seat-left" data-seat="left" aria-label="Sol oyuncu Elif">
+          <div class="nameplate nameplate-col">
+            <span class="avatar" aria-hidden="true">E</span>
+            <span class="pname">Elif</span>
+            <span class="open-chip" id="openLeft" hidden>Açtı</span>
+            <span class="turn-dot" aria-hidden="true"></span>
+          </div>
+          <div class="hand-fan hand-fan-side" id="fanLeft" aria-hidden="true"></div>
+        </section>
+
+        <section class="seat seat-right" data-seat="right" aria-label="Sağ oyuncu Zeynep">
+          <div class="nameplate nameplate-col">
+            <span class="avatar" aria-hidden="true">Z</span>
+            <span class="pname">Zeynep</span>
+            <span class="open-chip" id="openRight" hidden>Açtı</span>
+            <span class="turn-dot" aria-hidden="true"></span>
+          </div>
+          <div class="hand-fan hand-fan-side" id="fanRight" aria-hidden="true"></div>
+        </section>
+
+        <section class="center" aria-label="Masa ortası">
+          <!-- Seri/per alanı: 2 sütun × 13 satır × 13 yuva -->
+          <div class="meld-grid meld-grid-series" id="seriesGrid" aria-label="Seri masa alanı"></div>
+
+          <!-- Deste, gösterge ve okey (alanların arasında, ıstakaya yakın) -->
+          <div class="draw-strip" aria-label="Deste ve gösterge">
+            <button type="button" class="draw-deck" id="drawPile" title="Desteden taş çek" aria-label="Desteden taş çek">
+              <span class="deck-stack" aria-hidden="true">
+                <span class="deck-layer" style="--d:6"></span>
+                <span class="deck-layer" style="--d:5"></span>
+                <span class="deck-layer" style="--d:4"></span>
+                <span class="deck-layer" style="--d:3"></span>
+                <span class="deck-layer" style="--d:2"></span>
+                <span class="deck-layer" style="--d:1"></span>
+                <span class="deck-layer deck-layer-top" style="--d:0"></span>
+              </span>
+              <span class="deck-badge" id="deckBadge">21</span>
+            </button>
+            <div class="draw-gosterge">
+              <div class="gosterge-slot" id="gostergeSlot" aria-label="Gösterge taşı"></div>
+              <span class="draw-label">Gösterge</span>
+            </div>
+            <div class="okey-line">
+              <span class="okey-label">Okey</span>
+              <b id="okeyText">—</b>
+            </div>
+          </div>
+
+          <!-- Çift alanı: 3 sütun × 13 satır × 2 yuva -->
+          <div class="meld-grid meld-grid-pairs" id="pairsGrid" aria-label="Çift masa alanı"></div>
+        </section>
+      </section>
+
+      <!-- Istaka -->
+      <section class="rack-area" data-seat="you" aria-label="Senin elin">
+        <div class="rack-head">
+          <div class="nameplate nameplate-you">
+            <span class="avatar avatar-you" aria-hidden="true">S</span>
+            <span class="pname">Sen</span>
+            <span class="open-chip" id="openYou" hidden>Açtı</span>
+            <span class="turn-dot" aria-hidden="true"></span>
+          </div>
+          <p class="status" id="status" aria-live="polite">Taşlar karıştırılıyor…</p>
+          <div class="hand-tools">
+            <button type="button" class="tool-btn" id="sortPairsBtn" title="Çiftleri yan yana diz">Çift Diz</button>
+            <button type="button" class="tool-btn" id="sortRunsBtn" title="Serileri yan yana diz">Seri Diz</button>
+          </div>
+          <span class="you-count" id="countYou">21 taş</span>
+        </div>
+        <div class="rack" id="rack" role="group" aria-label="Istaka"></div>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <button type="button" class="btn btn-primary" id="discardBtn" disabled>Taş At</button>
+      <button type="button" class="btn btn-meld" id="processBtn" disabled>İşle</button>
+      <button type="button" class="btn btn-gold" id="openBtn" disabled>Aç</button>
+      <button type="button" class="btn btn-pair" id="pairOpenBtn" disabled>Çift Aç</button>
+      <button type="button" class="btn btn-gold" id="finishBtn" disabled>Bitir</button>
+    </footer>
+  </div>
+
+  <!-- El sonucu -->
+  <div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+    <div class="modal-card">
+      <p class="modal-kicker" id="resultKicker">El bitti</p>
+      <h2 class="modal-title" id="resultTitle">—</h2>
+      <div class="result-melds" id="resultMelds"></div>
+      <div class="score-list" id="scoreList"></div>
+      <button type="button" class="btn btn-primary" id="newRoundBtn">Yeni El</button>
+    </div>
+  </div>
+
+  <!-- Bitiş seçimi -->
+  <div class="modal" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finishTitle" hidden>
+    <div class="modal-card">
+      <p class="modal-kicker">Bitiş</p>
+      <h2 class="modal-title" id="finishTitle">Nasıl bitirmek istersin?</h2>
+      <p class="finish-hint" id="finishHint"></p>
+      <button type="button" class="btn btn-primary" id="finishNormalBtn">Normal bitir (−101)</button>
+      <button type="button" class="btn btn-gold" id="finishOkeyBtn">Okey atarak bitir (−202)</button>
+      <button type="button" class="btn btn-ghost" id="finishCancelBtn">Vazgeç</button>
+    </div>
+  </div>
+
+  <!-- Kurallar -->
+  <div class="modal" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden>
+    <div class="modal-card">
+      <p class="modal-kicker">Patch 2b</p>
+      <h2 class="modal-title" id="rulesTitle">Kurallar</h2>
+      <button type="button" class="modal-close" id="closeRulesX" aria-label="Kuralları kapat">×</button>
+      <div class="rules-body">
+        <p><b>Deste:</b> 106 taş; 4 renk × 13 sayı × 2 kopya + 2 sahte okey.</p>
+        <p><b>Dağıtım:</b> Başlayacak oyuncuya 22, diğerlerine 21 taş. Kalan 21 taştan biri gösterge, 20 taş destede.</p>
+        <p><b>İlk hamle:</b> 22 taşlı oyuncu desteden çekmeden bir taş atarak başlar.</p>
+        <p><b>Okey:</b> Göstergenin aynı renginde bir büyük sayı (13 ise 1). Okey ve iki sahte okey jokerdir.</p>
+        <p><b>Per:</b> Aynı sayıdan farklı renklerde 3–4 taş. <b>Grup:</b> Aynı renkte ardışık en az 3 taş.</p>
+        <p><b>Sıra:</b> Sen → Zeynep → Kerem → Elif. Sırası gelen desteden çeker ya da atılan en üst taşı alır; sonra bir taş atar.</p>
+        <p><b>101 açma:</b> Per toplamı en az 101 olmalı. Açtıktan sonra masadaki perlerine ve rakip perlerine taş işleyebilirsin.</p>
+        <p><b>İşlek taş:</b> Açık bir pere eklenebilecek taşı atarsan +101 ceza yazılır. Bu taşların sağ üst köşesinde <b>kırmızı nokta</b> görünür; taşı seçince uyarı büyür.</p>
+        <p><b>İşle:</b> Elinde masaya eklenebilecek tüm taşları tek dokunuşta yerlerine koyar (çift alanı dahil).</p>
+        <p><b>Per Ekle:</b> Açtıktan sonra <b>Aç</b> düğmesi <b>Per Ekle</b> olur. Seri açan yeni <b>seri</b> ve <b>grup</b> indirebilir; çift açan yalnızca <b>çift</b> indirebilir. Her durumda elde en az 1 bitiş taşı kalır.</p>
+        <p><b>Çift açma:</b> Aynı renk+sayıdan en az 5 çift ile 101 aranmadan açılır. Çift açan yeni per indiremez, yandan taş alamaz; yalnızca başkalarının serilerine işleyip son taşını atarak bitirebilir. Çift açan yoksa kimse çift işleyemez; varsa herkes çift alanına çift işleyebilir.</p>
+        <p><b>Bitişler:</b> Normal (−101), okey atarak (−202), çiftten (−202), elden (−202), elden okey (−404). Rakipler: açan kalan taş × katlama, açmayan 202/404/808, çift açan iki katı.</p>
+        <p><b>Yerdeki okey:</b> Rakip, yerdeki okeyini alırsa okeyi koyana +101; eş alırsa ceza yok.</p>
+        <p><b>Maç:</b> 5 el oynanır; en düşük toplam puan kazanır.</p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="closeRulesBtn">Kapat</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>Bu oyunun çalışması için JavaScript gereklidir.</noscript>
+  <!-- Oyun motoru — sira onemli (bagimliliklar yukaridan asagi) -->
+  <script src="js/engine/00-constants.js"></script>
+  <script src="js/engine/10-tiles.js"></script>
+  <script src="js/engine/20-melds.js"></script>
+  <script src="js/engine/30-solver.js"></script>
+  <script src="js/engine/40-plan.js"></script>
+  <script src="js/engine/50-meld-ops.js"></script>
+  <script src="js/engine/60-ai.js"></script>
+  <script src="js/engine/70-scoring.js"></script>
+  <script src="js/engine/99-api.js"></script>
+  <!-- Oyun akisi — sira onemli (00 -> 99) -->
+  <script src="js/game/00-core.js"></script>
+  <script src="js/game/10-rack.js"></script>
+  <script src="js/game/15-flip.js"></script>
+  <script src="js/game/20-round.js"></script>
+  <script src="js/game/30-ai.js"></script>
+  <script src="js/game/40-human.js"></script>
+  <script src="js/game/50-finish.js"></script>
+  <script src="js/game/60-tiles-ui.js"></script>
+  <script src="js/game/70-melds-grid.js"></script>
+  <script src="js/game/80-status-ui.js"></script>
+  <script src="js/game/90-ui-misc.js"></script>
+  <script src="js/game/99-bootstrap.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#06281a" />
+  <meta name="description" content="101 Okey — tarayıcıda oynanan, mobil öncelikli Türk okey oyunu. Patch 1: temel masa ve rastgele dağıtım." />
+  <title>101 Okey · Patch 1 · Temel Masa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">101</span>
+        <div class="brand-text">
+          <span class="brand-title">Okey</span>
+          <span class="brand-sub">patch 1 · temel masa</span>
+        </div>
+      </div>
+      <div class="setup-chip" title="101 Okey: 106 taş, 4 oyuncu, 2'ye 2">
+        <span class="setup-chip-dot" aria-hidden="true"></span>
+        <span><b>106</b> taş · 4 oyuncu</span>
+      </div>
+    </header>
+
+    <main class="table-grid">
+      <!-- Karşı oyuncu (eş) -->
+      <section class="seat seat-top" aria-label="Karşı oyuncu Kerem">
+        <div class="nameplate">
+          <span class="avatar" aria-hidden="true">K</span>
+          <span class="pname">Kerem</span>
+          <span class="count-chip" id="countTop">21</span>
+        </div>
+        <div class="stack stack-top" id="handTop" aria-hidden="true"></div>
+      </section>
+
+      <!-- Sol oyuncu -->
+      <section class="seat seat-left" aria-label="Sol oyuncu Elif">
+        <div class="nameplate nameplate-col">
+          <span class="avatar" aria-hidden="true">E</span>
+          <span class="pname">Elif</span>
+          <span class="count-chip" id="countLeft">21</span>
+        </div>
+        <div class="stack stack-side" id="handLeft" aria-hidden="true"></div>
+      </section>
+
+      <!-- Masa ortası -->
+      <section class="center" aria-label="Masa ortası">
+        <div class="piles">
+          <div class="pile">
+            <div class="pile-deck" id="drawPile" title="Deste — çekme yığını" role="img" aria-label="Deste: 22 taş">
+              <div class="tile tile-back deck-card deck-card-3"></div>
+              <div class="tile tile-back deck-card deck-card-2"></div>
+              <div class="tile tile-back deck-card deck-card-1">
+                <span class="deck-badge" id="deckBadge">22</span>
+              </div>
+            </div>
+            <span class="pile-label">Deste</span>
+          </div>
+          <div class="pile">
+            <div class="pile-discard" id="discardPile" title="Atılan taşlar" role="img" aria-label="Atılan taş yok">
+              <span class="slot-empty">boş</span>
+            </div>
+            <span class="pile-label">Atılanlar</span>
+          </div>
+        </div>
+        <p class="status" id="status" aria-live="polite">Taşlar karıştırılıyor…</p>
+      </section>
+
+      <!-- Sağ oyuncu -->
+      <section class="seat seat-right" aria-label="Sağ oyuncu Zeynep">
+        <div class="nameplate nameplate-col">
+          <span class="avatar" aria-hidden="true">Z</span>
+          <span class="pname">Zeynep</span>
+          <span class="count-chip" id="countRight">21</span>
+        </div>
+        <div class="stack stack-side" id="handRight" aria-hidden="true"></div>
+      </section>
+
+      <!-- Oyuncunun kendisi -->
+      <section class="you" aria-label="Senin elin">
+        <div class="you-head">
+          <div class="nameplate nameplate-you">
+            <span class="avatar avatar-you" aria-hidden="true">S</span>
+            <span class="pname">Sen</span>
+          </div>
+          <span class="you-count" id="countYou">21 taş</span>
+        </div>
+        <div class="hand" id="hand"></div>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <button type="button" class="btn btn-primary" id="dealBtn">
+        <span class="btn-icon" aria-hidden="true">↻</span>
+        Yeniden Dağıt
+      </button>
+      <button type="button" class="btn btn-ghost" id="nextStepBtn" disabled title="Kurallar 2. adımda eklenecek">
+        Kurallar · 2. adım
+      </button>
+    </footer>
+  </div>
+
+  <noscript>Bu oyunun çalışması için JavaScript gereklidir.</noscript>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -5,13 +5,13 @@
 **Tarayıcıda çift tıkla oynanan, 4 oyunculu (1 insan + 3 YZ) 101 Okey.**
 Saf HTML + CSS + JavaScript · bağımlılıksız · mobil yatay odaklı
 
-[![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=000)](patch4dhotfix2/js)
-[![Bağımlılık](https://img.shields.io/badge/dependencies-0-brightgreen)](patch4dhotfix2/index.html)
+[![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=000)](versions/v0.4.6/js)
+[![Bağımlılık](https://img.shields.io/badge/dependencies-0-brightgreen)](versions/v0.4.6/index.html)
 [![Lisans](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.4.5-2ea043)](docs/SURUMLEME.md)
-[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea043)](https://Nawresty.github.io/101-okey/)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.4.6-2ea043)](CHANGELOG.md)
+[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea043)](https://nawresty.github.io/101-okey/)
 
-[**Oyna**](https://Nawresty.github.io/101-okey/) · [Kurallar](docs/kaynak-kurallar.txt) · [Teknik README](docs/README-teknik.md)
+[**Oyna**](https://nawresty.github.io/101-okey/) · [Sürüm notları](CHANGELOG.md) · [Kurallar](docs/KURALLAR.txt) · [Teknik doküman](docs/TEKNIK.md)
 
 <img src="docs/screenshots/oyun.png" alt="101 Okey oyun masası" width="860">
 
@@ -21,7 +21,7 @@ Saf HTML + CSS + JavaScript · bağımlılıksız · mobil yatay odaklı
 
 - **4 oyunculu masa:** Sen + Kerem (takım 0), Elif + Zeynep (takım 1)
 - **Tam kural seti:** 101 açma, çift açma, işleme, okey takası, işlek taş cezası,
-  yandan alma kuralları, 6 bitiş türü, 5 elli maç
+  yandan alma kuralları, bitiş türleri, 5 elli maç
 - **Sürükle-bırak:** ıstakada taşıma, pere/çifte bırakma, çöpe sürükleyerek atma
   (tıkla-seç alternatifi de var)
 - **Animasyon:** FLIP tabanlı dağıtım/çekme/atma, `prefers-reduced-motion` desteği
@@ -36,9 +36,9 @@ Saf HTML + CSS + JavaScript · bağımlılıksız · mobil yatay odaklı
    ```bash
    git clone https://github.com/Nawresty/101-okey.git
    ```
-2. `patch4dhotfix2/index.html` dosyasını çift tıkla.
+2. `versions/v0.4.6/index.html` dosyasını çift tıkla.
 
-Sunucu gerekmez; `file://` üzerinden çalışır. GitHub Pages demosu için üstteki **Oyna** bağlantısını kullan.
+Sunucu gerekmez; `file://` üzerinden çalışır. Tek tıkla denemek için üstteki **Oyna** bağlantısı.
 
 ## Kontroller
 
@@ -56,53 +56,51 @@ Sunucu gerekmez; `file://` üzerinden çalışır. GitHub Pages demosu için üs
 | Menü / duraklat | Üst bardaki **☰** |
 
 > Yandan aldığın taşı kullanmadan atamazsın; kullanamıyorsan geri bırak.
-> Detaylar: [Kontroller ve kurallar](docs/README-teknik.md)
+> Ayrıntılı kurallar: [docs/TEKNIK.md](docs/TEKNIK.md)
 
-## Yol haritası
+## Sürüm arşivi
 
-- [x] Temel masa, deste, dağıtım
-- [x] Oyun kuralları (101, çift, bitişler, maç)
-- [x] Görsel yenileme + FLIP animasyonları
-- [x] Geri bildirim, geri alma, yandan-alma kuralları
-- [x] Kalıcı test altyapısı + performans ölçümleri
-- [x] Ana menü, ayarlar, sürükle-bırak
-- [x] 4dhotfix: `dvh` kaynaklı menü sıkışması (Zen/Firefox) düzeltildi
-- [x] 4dhotfix2: AdGuard `.menu-btn` çakışması + favicon (v0.4.5)
-- [ ] Dizilimden açma + canlı puan (4e)
-- [ ] Klavye/odak erişilebilirliği, onboarding (4f)
-- [ ] Oturum kaydı / “Devam Et” (4g)
+Eski sürümler **hem yerelde hem GitHub’da** `arsiv/` altında saklanır.
+Tam liste ve açıklamalar: [`arsiv/README.md`](arsiv/README.md)
+
+| Dönem | Klasörler |
+|---|---|
+| 1–2 | `patch1`, `patch2`, `patch2a`, `patch2b` |
+| 3a–3b | `patch3a` … `patch3bhotfix`, `patch3bref1/2` |
+| 3c | `patch3c1`, `patch3c2a/b`, `patch3c3`, `patch3c4`, `patch3c5` |
+| 4a–4d | `patch4a` … `patch4dhotfix` |
+| Güncel | [`versions/v0.4.6`](versions/v0.4.6) + [etiketler](https://github.com/Nawresty/101-okey/tags) |
+
+> Arşiv klasörleri tarihseldir; güncel kuralları/iyileştirmeleri içermez.
+> Canlı demo yalnızca güncel sürümdür.
 
 ## Proje yapısı
 
 ```text
-patch4dhotfix2/            Güncel oynanabilir sürüm (index.html, css/, js/)
-docs/               Teknik README, kaynak kurallar, ekran görüntüleri
-tests/              Playwright test paketi (araçlar repo dışında)
+versions/          Sürüm klasörleri (CURRENT + vX.Y.Z)
+docs/              Teknik doküman, kurallar, yayın kılavuzu, arşiv notları
+arsiv/             patch1 … patch4dhotfix (online yedek)
+tests/             Playwright test paketi
+tools/             publish.sh, release_notes.py
+.github/workflows/ Pages + Release
 ```
-
-Sürüm geçmişi klasör kopyaları yerine **Git etiketleri** ile tutulur (`patch4a`, `patch4b`, …).
-
-## Sürümleme
-
-SemVer (`v0.4.5`, `v0.5.0`, …). Ayrıntı: [docs/SURUMLEME.md](docs/SURUMLEME.md)
-
-## Yayınlama
-
-GitHub Pages kurulumu ve güncelleme komutları: [docs/YAYINLAMA.md](docs/YAYINLAMA.md)
 
 ## Geliştirme / test
 
 Testler Playwright + Chromium ister (repo boyutunu şişirmemek için `test-tools/` git dışında):
 
 ```bash
-PATCH=patch4dhotfix2 ./tests/run.sh
+VERSION=v0.4.6 ./tests/run.sh
 ```
 
 ## Dokümanlar
 
-- [Teknik README (eski ana README)](docs/README-teknik.md)
-- [Kaynak kural dokümanı](docs/kaynak-kurallar.txt)
-- `HANDOFF.md`, `YAPILACAKLAR.md`, `KOD-INCELEME.md` — geliştirici notları
+- [Teknik doküman](docs/TEKNIK.md)
+- [Kaynak kural dokümanı](docs/KURALLAR.txt)
+- [Sürümleme ve yayınlama](docs/YAYINLAMA.md)
+- [Yol haritası](ROADMAP.md)
+- [Değişiklik günlüğü](CHANGELOG.md)
+- [Devralan ajan notları](docs/HANDOFF.md)
 
 ## Lisans
 

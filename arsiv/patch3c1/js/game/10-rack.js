@@ -1,0 +1,179 @@
+/* ==========================================================
+   game/10-rack.js — Istaka
+   ========================================================== */
+(() => {
+  'use strict';
+  const N = (window.OkeyGame = window.OkeyGame || {});
+  const { E, HUMAN, RACK_COLS, RACK_ROWS, RACK_SIZE, dom, state } = N;
+  function refreshPlans() {
+    const me = N.myPlayer();
+    const active = N.canAct();
+    state.openingPlan = active && !me.opened ? E.findOpening(me.hand, state.okey) : null;
+    state.pairPlan = active && !me.opened ? E.findPairOpening(me.hand, state.okey) : null;
+    state.finishPlan = active
+      ? E.findFinishPlan(me.hand, state.okey, {
+          allowOkey: true,
+          openedType: me.openedType || 'normal',
+          melds: state.melds,
+          playerIndex: HUMAN,
+        })
+      : null;
+  }
+
+  function applyRackLayout(mode) {
+    const me = N.myPlayer();
+    state.rackLayout = mode;
+    const groups = E.arrangeHand(me.hand, state.okey, mode === 'pairs' ? 'pairs' : 'runs');
+    const pers = groups.filter((g) => g.kind !== 'loose' && g.tiles.length >= 2);
+    const looseGroup = groups.find((g) => g.kind === 'loose');
+    const rest = looseGroup ? looseGroup.tiles.slice() : [];
+
+    // Her per arası boşluk açık mı? (tam sınır durumunda sondan kapatılır)
+    const gapMask = new Array(Math.max(0, pers.length - 1)).fill(true);
+    let layout = N.buildRackLayout(pers, rest, gapMask);
+
+    for (let i = gapMask.length - 1; i >= 0 && !layout; i -= 1) {
+      if (!gapMask[i]) continue;
+      gapMask[i] = false; // sondan bir boşluğu zorunlu olarak sil
+      layout = N.buildRackLayout(pers, rest, gapMask);
+    }
+
+    state.rackSlots = layout ? layout.slots : new Array(RACK_SIZE).fill(null);
+  }
+
+  function buildRackLayout(pers, restTiles, gapMask) {
+    const slots = new Array(RACK_SIZE).fill(null);
+    let row = 0;
+    let col = 0;
+
+    // 1) Perleri 1 boşlukla yerleştir; sığmayan per tamamen alt satıra iner (b kuralı)
+    for (let i = 0; i < pers.length; i += 1) {
+      const list = pers[i].tiles;
+      const gap = i > 0 && gapMask[i - 1] ? 1 : 0;
+
+      if (row >= RACK_ROWS) return null;
+
+      if (col > 0 && col + gap + list.length > RACK_COLS) {
+        row += 1; // (b) per bölünmez, tamamı alta iner
+        col = 0;
+      }
+      if (row >= RACK_ROWS) return null;
+      if (col > 0) col += gap;
+      if (col + list.length > RACK_COLS) return null;
+
+      for (const tile of list) {
+        slots[row * RACK_COLS + col] = tile.id;
+        col += 1;
+      }
+    }
+
+    let rest = restTiles.slice();
+    if (!rest.length) return { slots };
+
+    const cursorRow = row;
+
+    // 2) Geri dönük doldurma: imleçten ÖNCEKİ ilk uygun boşluğa sığan kadarını koy.
+    //    Uygun = perden 1 yuva boşluk bırakıldığında en az 2 taş sığıyor.
+    for (let r = 0; r < cursorRow && rest.length; r += 1) {
+      let c = 0;
+      let filled = false;
+      while (c < RACK_COLS) {
+        while (c < RACK_COLS && slots[r * RACK_COLS + c] != null) c += 1;
+        if (c >= RACK_COLS) break;
+        const start = c;
+        while (c < RACK_COLS && slots[r * RACK_COLS + c] == null) c += 1;
+        const length = c - start;
+        const skip = start === 0 ? 0 : 1; // per ile 1 boşluk
+        const capacity = length - skip;
+        if (capacity >= 2) {
+          const take = Math.min(capacity, rest.length);
+          for (let k = 0; k < take; k += 1) {
+            slots[r * RACK_COLS + start + skip + k] = rest[k].id;
+          }
+          rest = rest.slice(take);
+          filled = true;
+        }
+        if (filled) break;
+      }
+    }
+
+    if (!rest.length) return { slots };
+
+    // 3) Kalanları imleçten devam ettir (perden 1 boşluk sonra)
+    if (row >= RACK_ROWS) return null;
+    if (col > 0) col += 1;
+    for (const tile of rest) {
+      if (col >= RACK_COLS) {
+        row += 1;
+        col = 0;
+      }
+      if (row >= RACK_ROWS) return null;
+      slots[row * RACK_COLS + col] = tile.id;
+      col += 1;
+    }
+
+    return { slots };
+  }
+
+  function syncRackSlots() {
+    const me = N.myPlayer();
+    const ids = new Set(me.hand.map((tile) => tile.id));
+    const seen = new Set();
+    for (let i = 0; i < RACK_SIZE; i += 1) {
+      const id = state.rackSlots[i];
+      if (id == null) continue;
+      if (!ids.has(id) || seen.has(id)) state.rackSlots[i] = null;
+      else seen.add(id);
+    }
+    // Slotta olmayan taşlar (yeni çekilen vb.) üst satırın ilk boş yuvasına
+    for (const tile of me.hand) {
+      if (seen.has(tile.id)) continue;
+      const empty = state.rackSlots.indexOf(null);
+      if (empty < 0) break;
+      state.rackSlots[empty] = tile.id;
+      seen.add(tile.id);
+    }
+  }
+
+  function makeRackTile(tile, index) {
+    const el = N.createTileEl(tile, { interactive: true });
+    el.style.setProperty('--i', String(index));
+    if (tile.id === state.selectedId) {
+      el.classList.add('is-selected');
+      if (N.canAct() && E.isIslek(tile, state.melds, state.okey)) {
+        el.classList.add('is-islek');
+        el.title = 'İşlek taş: atarsan +101 ceza';
+      }
+    }
+    el.addEventListener('click', () => N.onTileClick(tile));
+    return el;
+  }
+
+  function renderRack() {
+    const me = N.myPlayer();
+    const byId = new Map(me.hand.map((tile) => [tile.id, tile]));
+    N.syncRackSlots();
+
+    for (let i = 0; i < RACK_SIZE; i += 1) {
+      const slot = dom.rack.children[i];
+      if (!slot) continue;
+      const tile = byId.get(state.rackSlots[i]) || null;
+      slot.classList.toggle('is-filled', !!tile);
+      slot.replaceChildren();
+      if (tile) slot.appendChild(N.makeRackTile(tile, i));
+    }
+
+    dom.rack.classList.toggle('is-dealing', state.animateDeal);
+    dom.counts.you.textContent = `${me.hand.length} taş`;
+  }
+
+
+  Object.assign(N, {
+    refreshPlans,
+    applyRackLayout,
+    buildRackLayout,
+    syncRackSlots,
+    makeRackTile,
+    renderRack,
+  });
+})();

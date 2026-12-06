@@ -1,0 +1,262 @@
+/* ==========================================================
+   game/45-drag.js — 4d: sürükle-bırak çekirdeği
+   ----------------------------------------------------------
+   Pointer Events (fare + dokunma). 40-human'dan SONRA yüklenir.
+   - Istaka içi taşıma (yuva takası)
+   - Per satırına / çift alanına bırakma
+   - Kendi çöpüne bırakma (atış)
+   - Geri Bırak kopyasını çöpe sürükleme
+   Tıkla-seç → hedefe tık akışı KORUNUR.
+   ========================================================== */
+(() => {
+  'use strict';
+  const N = (window.OkeyGame = window.OkeyGame || {});
+  const { E, dom, state } = N;
+
+  const THRESHOLD = 6; // px: altında tık sayılır
+  let drag = null;
+  let suppressClick = false;
+
+  function tileName(id) {
+    const me = N.myPlayer();
+    const tile = me.hand.find((t) => t.id === id);
+    return tile ? E.tileName(tile, state.okey) : 'taş';
+  }
+
+  function sourceSlot(index) {
+    const el = dom.rack.children[index];
+    return el ? el.querySelector('.tile') : null;
+  }
+
+  function startDrag(event, kind, tileId, srcIndex) {
+    const srcEl = kind === 'return'
+      ? document.querySelector('#retTile .tile') || dom.returnBtn
+      : sourceSlot(srcIndex);
+    if (!srcEl) return;
+    const rect = srcEl.getBoundingClientRect();
+    const ghost = srcEl.cloneNode(true);
+    ghost.classList.add('drag-ghost');
+    ghost.style.width = `${rect.width}px`;
+    ghost.style.height = `${rect.height}px`;
+    ghost.style.left = `${rect.left}px`;
+    ghost.style.top = `${rect.top}px`;
+    document.body.appendChild(ghost);
+    if (srcEl.classList.contains('tile')) srcEl.classList.add('is-dragging-source');
+    document.body.classList.add('is-dragging');
+
+    drag = {
+      kind, tileId, srcIndex, ghost, srcEl,
+      origin: { x: rect.left, y: rect.top, w: rect.width, h: rect.height },
+      startX: event.clientX, startY: event.clientY,
+      pointerId: event.pointerId,
+      prevSelected: state.selectedId,
+      startedAt: Date.now(),
+    };
+    moveGhost(event.clientX, event.clientY);
+    highlightTargets();
+  }
+
+  function moveGhost(x, y) {
+    if (!drag) return;
+    const { w, h } = drag.origin;
+    drag.ghost.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) scale(1.06)`;
+  }
+
+  function clearHighlights() {
+    for (const el of document.querySelectorAll('.is-drag-target')) {
+      el.classList.remove('is-drag-target');
+    }
+  }
+
+  function highlightTargets() {
+    if (!drag) return;
+    clearHighlights();
+    if (drag.kind === 'return') {
+      dom.discards.you.classList.add('is-drag-target');
+      return;
+    }
+    const me = N.myPlayer();
+    const tile = me.hand.find((t) => t.id === drag.tileId);
+    if (!tile || !N.canAct()) return;
+    state.selectedId = drag.tileId;
+    N.updateMeldTargets();
+    for (const index of state.meldTargets) {
+      if (index === -1) {
+        const row = document.querySelector('#pairsGrid .meld-row:not(.is-meld)');
+        if (row) row.classList.add('is-drag-target');
+      } else {
+        const row = document.querySelector(`.meld-row[data-meld="${index}"]`);
+        if (row) row.classList.add('is-drag-target');
+      }
+    }
+    if (!E.isRealOkey(tile, state.okey)) dom.discards.you.classList.add('is-drag-target');
+  }
+
+  function finishDrag(commit) {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    clearHighlights();
+    document.body.classList.remove('is-dragging');
+
+    if (commit) {
+      d.ghost.remove();
+      if (d.srcEl.classList.contains('tile')) d.srcEl.classList.remove('is-dragging-source');
+      return;
+    }
+
+    // İptal: hayaleti kaynağa geri uçur
+    d.ghost.style.transition = 'transform 160ms ease, opacity 160ms ease';
+    const { x, y } = d.origin;
+    d.ghost.style.transform = `translate(${x}px, ${y}px) scale(1)`;
+    d.ghost.style.opacity = '0.4';
+    window.setTimeout(() => {
+      d.ghost.remove();
+      if (d.srcEl.isConnected && d.srcEl.classList.contains('tile')) {
+        d.srcEl.classList.remove('is-dragging-source');
+      }
+    }, 170);
+    if (d.kind === 'rack') state.selectedId = d.prevSelected;
+    N.updateMeldTargets();
+  }
+
+  function dropTargetAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    if (!el) return null;
+    if (el.closest('#discardYou')) return { type: 'discard' };
+    const meldRow = el.closest('.meld-row');
+    if (meldRow) {
+      if (meldRow.dataset.meld !== undefined) {
+        return { type: 'meld', index: Number(meldRow.dataset.meld) };
+      }
+      if (meldRow.closest('#pairsGrid')) return { type: 'meld', index: -1 };
+    }
+    const slot = el.closest('.rack-slot');
+    if (slot && el.closest('#rack')) return { type: 'rack', index: Number(slot.dataset.index) };
+    return null;
+  }
+
+  function commitDrop(target) {
+    if (!drag || !target) return false;
+
+    if (drag.kind === 'return') {
+      if (target.type !== 'discard') return false;
+      N.humanReturnTaken();
+      return true;
+    }
+
+    if (target.type === 'rack') {
+      if (drag.srcIndex === target.index) return false;
+      const a = state.rackSlots[drag.srcIndex];
+      const b = state.rackSlots[target.index];
+      if (a == null) return false;
+      state.rackSlots[target.index] = a;
+      state.rackSlots[drag.srcIndex] = b;
+      N.animHint = { duration: 200 };
+      N.render();
+      return true;
+    }
+
+    if (target.type === 'meld') {
+      state.selectedId = drag.tileId;
+      N.updateMeldTargets();
+      if (!state.meldTargets.includes(target.index)) {
+        N.rejectFlash(
+          document.querySelector(`.meld-row[data-meld="${target.index}"]`) || dom.seriesGrid,
+        );
+        return false;
+      }
+      N.onMeldClick(target.index);
+      return true;
+    }
+
+    if (target.type === 'discard') {
+      state.selectedId = drag.tileId;
+      N.humanDiscard();
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------- Olaylar ---------- */
+  dom.rack.addEventListener('pointerdown', (event) => {
+    suppressClick = false;
+    if (event.button !== undefined && event.button !== 0) return;
+    if (state.over || state.paused) return;
+    const tileEl = event.target.closest('.tile');
+    const slot = tileEl && tileEl.closest('.rack-slot');
+    if (!tileEl || !slot) return;
+    const index = Number(slot.dataset.index);
+    const tileId = state.rackSlots[index];
+    if (tileId == null) return;
+    drag = {
+      pending: true, kind: 'rack', tileId, srcIndex: index,
+      startX: event.clientX, startY: event.clientY, pointerId: event.pointerId,
+      srcEl: tileEl, prevSelected: state.selectedId, ghost: null, origin: null,
+    };
+  });
+
+  dom.returnBtn.addEventListener('pointerdown', (event) => {
+    suppressClick = false;
+    if (event.button !== undefined && event.button !== 0) return;
+    const t = state.takenFromDiscard;
+    if (!t || state.over || state.paused) return;
+    drag = {
+      pending: true, kind: 'return', tileId: t.tile.id, srcIndex: -1,
+      startX: event.clientX, startY: event.clientY, pointerId: event.pointerId,
+      srcEl: null, prevSelected: state.selectedId, ghost: null, origin: null,
+    };
+  });
+
+  document.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    if (drag.pending) {
+      const dx = event.clientX - drag.startX;
+      const dy = event.clientY - drag.startY;
+      if (Math.hypot(dx, dy) < THRESHOLD) return;
+      const kind = drag.kind;
+      const tileId = drag.tileId;
+      const index = drag.srcIndex;
+      drag = null;
+      startDrag(event, kind, tileId, index);
+      return;
+    }
+    moveGhost(event.clientX, event.clientY);
+  });
+
+  document.addEventListener('pointerup', (event) => {
+    if (!drag) return;
+    if (drag.pending) { drag = null; return; }
+    const target = dropTargetAt(event.clientX, event.clientY);
+    const ok = commitDrop(target);
+    suppressClick = true;
+    finishDrag(ok);
+  });
+
+  document.addEventListener('pointercancel', () => {
+    if (!drag) return;
+    if (drag.pending) { drag = null; return; }
+    suppressClick = true;
+    finishDrag(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && drag && !drag.pending) {
+      suppressClick = true;
+      finishDrag(false);
+    }
+  });
+
+  // Sürükleme sonrası tıklama seçim yapmasın
+  document.addEventListener('click', (event) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
+  N.dragDrop = {
+    get active() { return !!(drag && !drag.pending); },
+    THRESHOLD,
+  };
+})();

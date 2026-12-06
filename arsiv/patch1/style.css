@@ -1,0 +1,1018 @@
+/* ==========================================================
+   101 Okey — Patch 1
+   Temel masa, 4 oyuncu ve rastgele taş dağıtımı.
+   Mobil öncelikli, bağımlılıksız.
+   ========================================================== */
+
+/* ---------- Tasarım değişkenleri ---------- */
+:root {
+  --felt-deep: #06281a;
+  --felt-mid: #0b452c;
+  --felt-light: #15603d;
+
+  --gold: #d9b45b;
+  --gold-strong: #f0d48a;
+  --gold-line: rgba(217, 180, 91, 0.32);
+  --ivory: #f4ecd8;
+  --ivory-dim: rgba(244, 236, 216, 0.62);
+
+  --tile-w: clamp(22px, 6.7vw, 40px);
+  --tile-h: calc(var(--tile-w) * 1.36);
+  --hand-gap: 3px;
+
+  --back-w: clamp(21px, 5.8vw, 28px);
+  --back-h: calc(var(--back-w) * 1.38);
+
+  --font: "Segoe UI", "Roboto", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --tile-w: clamp(38px, 3.4vw, 44px);
+    --hand-gap: 5px;
+    --back-w: 30px;
+  }
+}
+
+/* ---------- Temel ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font);
+  color: var(--ivory);
+  background-color: var(--felt-deep);
+  background-image:
+    radial-gradient(130% 95% at 50% 12%, var(--felt-light) 0%, var(--felt-mid) 45%, var(--felt-deep) 100%),
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.4px);
+  background-size: 100% 100%, 7px 7px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------- Üst bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-badge {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 244, 214, 0.7);
+  background: linear-gradient(180deg, #f2d996 0%, #d9b45b 45%, #b98a2c 100%);
+  color: #33230a;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.05;
+}
+
+.brand-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.brand-sub {
+  margin-top: 2px;
+  color: var(--ivory-dim);
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.setup-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: rgba(244, 236, 216, 0.85);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.setup-chip b {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.setup-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 7px rgba(217, 180, 91, 0.8);
+}
+
+/* ---------- Masa yerleşimi ---------- */
+.table-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 74px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top top"
+    "left center right"
+    "you you you";
+  gap: 6px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4px 10px 8px;
+}
+
+.seat {
+  display: flex;
+  min-width: 0;
+}
+
+.seat-top {
+  grid-area: top;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+.seat-left,
+.seat-right {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 0;
+}
+
+.seat-left {
+  grid-area: left;
+}
+
+.seat-right {
+  grid-area: right;
+}
+
+/* ---------- İsim plakaları ---------- */
+.nameplate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid rgba(244, 236, 216, 0.1);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.nameplate-col {
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 6px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.nameplate-col .pname {
+  font-size: 11px;
+}
+
+.nameplate-you {
+  padding: 4px 10px 4px 4px;
+  border-color: rgba(217, 180, 91, 0.4);
+  background: rgba(217, 180, 91, 0.14);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #e9cd85, #b0832a);
+  color: #2a1d05;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.avatar-you {
+  background: linear-gradient(160deg, #f7e3a8, #c99a2e);
+  box-shadow: 0 0 0 1px rgba(255, 244, 214, 0.35);
+}
+
+.pname {
+  overflow: hidden;
+  color: var(--ivory);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.count-chip {
+  min-width: 22px;
+  padding: 2px 6px;
+  border: 1px solid rgba(217, 180, 91, 0.28);
+  border-radius: 999px;
+  background: rgba(217, 180, 91, 0.12);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Rakip taş yığınları ---------- */
+.stack {
+  display: flex;
+  min-height: var(--back-h);
+}
+
+.stack-top {
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 8px;
+}
+
+.stack-top .tile-back {
+  width: var(--back-w);
+  height: var(--back-h);
+  margin-left: calc(var(--back-w) * -0.46);
+  border-radius: calc(var(--back-w) * 0.18);
+}
+
+.stack-top .tile-back:first-child {
+  margin-left: 0;
+}
+
+.stack-side {
+  flex-direction: column;
+  align-items: center;
+}
+
+.stack-side .tile-back {
+  width: calc(var(--back-w) * 0.92);
+  height: calc(var(--back-w) * 1.26);
+  margin-top: calc(var(--back-w) * -0.98);
+  border-radius: 5px;
+  box-shadow:
+    0 1px 0 #34070d,
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.stack-side .tile-back:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Masa ortası ---------- */
+.center {
+  position: relative;
+  grid-area: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+.center::before {
+  content: "101";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(244, 236, 216, 0.045);
+  font-size: clamp(76px, 17vw, 180px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.piles {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(20px, 7vw, 64px);
+}
+
+.pile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pile-label {
+  color: rgba(244, 236, 216, 0.5);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.pile-deck {
+  position: relative;
+  width: calc(var(--tile-w) * 1.35);
+  height: calc(var(--tile-h) * 1.35);
+}
+
+.pile-deck .deck-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--tile-w) * 0.18);
+}
+
+.deck-card-3 {
+  transform: translate(3px, 3px) rotate(3deg);
+}
+
+.deck-card-2 {
+  transform: translate(1px, 1px) rotate(-2deg);
+}
+
+.pile-deck .deck-card-1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deck-badge {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid rgba(217, 180, 91, 0.65);
+  border-radius: 999px;
+  background: rgba(6, 20, 12, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pile-deck.is-empty .deck-card {
+  opacity: 0.16;
+}
+
+.pile-deck.is-empty .deck-badge {
+  display: none;
+}
+
+.pile-discard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--tile-w) * 1.35);
+  height: calc(var(--tile-h) * 1.35);
+  border: 1.5px dashed rgba(244, 236, 216, 0.22);
+  border-radius: calc(var(--tile-w) * 0.2);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.pile-discard .tile {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--tile-w) * 0.2);
+}
+
+.slot-empty {
+  color: rgba(244, 236, 216, 0.35);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.status {
+  position: relative;
+  z-index: 1;
+  max-width: 32ch;
+  margin: 0;
+  color: var(--ivory-dim);
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- Oyuncunun alanı ---------- */
+.you {
+  grid-area: you;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px 10px;
+  border: 1px solid rgba(217, 180, 91, 0.16);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.32));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 -8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.you-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.you-count {
+  color: var(--ivory-dim);
+  font-size: 11px;
+}
+
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--hand-gap);
+  min-height: calc(var(--tile-h) + 4px);
+  max-width: calc(11 * var(--tile-w) + 10 * var(--hand-gap) + 6px);
+  margin: 0 auto;
+  padding: 4px 2px 2px;
+}
+
+/* ---------- Taşlar ---------- */
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  border: 1px solid #b9a267;
+  border-radius: calc(var(--tile-w) * 0.17);
+  background: radial-gradient(120% 90% at 50% 0%, #fffdf6 0%, #f7eed9 55%, #ecdbb6 100%);
+  box-shadow:
+    0 2px 0 #a9905a,
+    0 4px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border: 1px solid rgba(120, 95, 40, 0.18);
+  border-radius: calc(var(--tile-w) * 0.13);
+  pointer-events: none;
+}
+
+.tile-num {
+  color: #23262b;
+  font-family: var(--font);
+  font-size: calc(var(--tile-w) * 0.6);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  transform: translateY(-1px);
+}
+
+.tile-red .tile-num {
+  color: #c22a2a;
+}
+
+.tile-black .tile-num {
+  color: #23262b;
+}
+
+.tile-blue .tile-num {
+  color: #1553c7;
+}
+
+.tile-yellow .tile-num {
+  color: #a87708;
+}
+
+.tile-joker .tile-num {
+  color: #7b3fa0;
+}
+
+.tile-back {
+  border: 1px solid rgba(217, 180, 91, 0.55);
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 7px),
+    radial-gradient(120% 100% at 50% 10%, #8e2a35 0%, #611822 55%, #3d0c14 100%);
+  box-shadow:
+    0 2px 0 #34070d,
+    0 3px 7px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.tile-back::after {
+  inset: 24%;
+  border: 1px solid rgba(217, 180, 91, 0.5);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+/* ---------- Animasyonlar ---------- */
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stack-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hand .tile {
+  animation: deal-in 0.34s cubic-bezier(0.22, 0.9, 0.3, 1.15) backwards;
+  animation-delay: calc(var(--i, 0) * 14ms);
+}
+
+.stack .tile-back {
+  animation: stack-in 0.45s ease backwards;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hand .tile {
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .hand .tile:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 2px 0 #a9905a,
+      0 9px 16px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+}
+
+/* ---------- Alt bar ---------- */
+.bottombar {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 14px calc(12px + env(safe-area-inset-bottom));
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--gold-strong);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-primary {
+  flex: 1.4;
+  border-color: rgba(255, 244, 214, 0.65);
+  background: linear-gradient(180deg, #f2d996 0%, #d9b45b 55%, #bf8f2f 100%);
+  color: #2c1e06;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-icon {
+  display: inline-block;
+  font-size: 17px;
+  line-height: 1;
+  transition: transform 0.35s ease;
+}
+
+#dealBtn.is-spinning .btn-icon {
+  transform: rotate(-220deg);
+}
+
+.btn-ghost {
+  flex: 1;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(244, 236, 216, 0.85);
+}
+
+/* ---------- Erişilebilirlik / tercihler ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hand .tile,
+  .stack .tile-back {
+    animation: none;
+  }
+
+  .btn-icon {
+    transition: none;
+  }
+}
+
+noscript {
+  display: block;
+  padding: 12px;
+  background: #7d1d28;
+  color: #f4ecd8;
+  font-family: var(--font);
+  text-align: center;
+}
+
+/* ---------- Masaüstü ince ayarları ---------- */
+@media (min-width: 1024px) {
+  .topbar {
+    padding: calc(14px + env(safe-area-inset-top)) 28px 10px;
+  }
+
+  .brand-badge {
+    width: 48px;
+    height: 39px;
+    font-size: 18px;
+  }
+
+  .brand-title {
+    font-size: 20px;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+  }
+
+  .setup-chip {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .table-grid {
+    grid-template-columns: 150px minmax(0, 1fr) 150px;
+    gap: 14px;
+    padding: 10px 28px 14px;
+  }
+
+  .seat-top {
+    gap: 10px;
+  }
+
+  .nameplate {
+    gap: 8px;
+    padding: 5px 10px 5px 5px;
+  }
+
+  .nameplate-col {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px 8px;
+    border-radius: 14px;
+  }
+
+  .nameplate-col .pname {
+    font-size: 13px;
+  }
+
+  .avatar {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .pname {
+    font-size: 14px;
+  }
+
+  .count-chip {
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+
+  .center {
+    gap: 16px;
+  }
+
+  .pile-label {
+    font-size: 10px;
+  }
+
+  .deck-badge {
+    min-width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+
+  .status {
+    max-width: 46ch;
+    font-size: 12.5px;
+  }
+
+  .you {
+    gap: 8px;
+    padding: 12px 16px 14px;
+    border-radius: 18px;
+  }
+
+  .hand {
+    max-width: none;
+    padding-top: 6px;
+  }
+
+  .you-count {
+    font-size: 12.5px;
+  }
+
+  .bottombar {
+    justify-content: center;
+    padding: 12px 28px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .btn {
+    flex: 0 0 auto;
+    min-width: 190px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- Kısa / yatay ekranlar (telefon yatay) ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --tile-w: clamp(24px, 3.8vw, 32px);
+    --hand-gap: 3px;
+    --back-w: 24px;
+  }
+
+  .topbar {
+    padding: calc(4px + env(safe-area-inset-top)) 14px 2px;
+  }
+
+  .brand-badge {
+    width: 36px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  .brand-title {
+    font-size: 15px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .setup-chip {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .setup-chip b {
+    font-size: 11px;
+  }
+
+  .table-grid {
+    grid-template-columns: 84px minmax(0, 1fr) 84px;
+    gap: 4px;
+    padding: 2px 10px 4px;
+  }
+
+  .seat-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .stack-top {
+    width: auto;
+    min-height: 0;
+  }
+
+  .stack-top .tile-back {
+    width: 22px;
+    height: 30px;
+    border-radius: 4px;
+  }
+
+  .avatar {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+
+  .pname {
+    font-size: 11px;
+  }
+
+  .nameplate {
+    gap: 5px;
+    padding: 3px 6px 3px 3px;
+  }
+
+  .nameplate-col {
+    gap: 2px;
+    padding: 4px;
+    border-radius: 9px;
+  }
+
+  .nameplate-col .pname {
+    font-size: 10px;
+  }
+
+  .count-chip {
+    min-width: 18px;
+    padding: 1px 4px;
+    font-size: 9px;
+  }
+
+  .seat-left,
+  .seat-right {
+    gap: 5px;
+  }
+
+  .stack-side .tile-back:nth-child(n + 6) {
+    display: none;
+  }
+
+  .stack-side .tile-back {
+    width: 21px;
+    height: 28px;
+    margin-top: -26px;
+  }
+
+  .center {
+    gap: 4px;
+    padding: 0;
+  }
+
+  .center::before {
+    font-size: 84px;
+  }
+
+  .piles {
+    gap: 22px;
+  }
+
+  .pile {
+    gap: 3px;
+  }
+
+  .pile-label {
+    font-size: 8px;
+  }
+
+  .deck-badge {
+    min-width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+
+  .status {
+    max-width: 52ch;
+    font-size: 9.5px;
+  }
+
+  .you {
+    gap: 3px;
+    padding: 4px 10px 6px;
+    border-radius: 12px;
+  }
+
+  .you-head .nameplate {
+    padding: 2px 8px 2px 2px;
+  }
+
+  .you-count {
+    font-size: 10px;
+  }
+
+  .hand {
+    max-width: none;
+    min-height: 0;
+    padding: 2px;
+  }
+
+  .bottombar {
+    padding: 4px 14px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .btn {
+    min-height: 38px;
+    border-radius: 10px;
+    font-size: 12.5px;
+  }
+
+  .btn-icon {
+    font-size: 14px;
+  }
+}
+
+/* Çok küçük yatay ekranlar: 21 taş tek sırada kalsın */
+@media (max-width: 620px) and (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --tile-w: 22px;
+    --hand-gap: 2px;
+  }
+
+  .hand {
+    flex-wrap: nowrap;
+  }
+
+  .status {
+    font-size: 9px;
+  }
+
+  .bottombar {
+    padding-top: 2px;
+  }
+
+  .btn {
+    min-height: 36px;
+  }
+}

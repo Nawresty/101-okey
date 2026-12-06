@@ -1,0 +1,190 @@
+/* ==========================================================
+   101 Okey — 12-rakip-el-yelpazesi-adedi-belli-etmez.css
+   Rakip el yelpazesi (adedi belli etmez)
+   ========================================================== */
+
+/* ---------- Rakip el yelpazesi (adedi belli etmez) ---------- */
+.hand-fan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+}
+
+.hand-fan .fan-tile {
+  width: 15px;
+  height: 21px;
+  margin-left: -7px;
+  border-radius: 3px;
+  border: 1px solid #d5c9ab;
+  background: linear-gradient(160deg, #fffefa 0%, #fbf7ec 55%, #f2ebd9 100%);
+  box-shadow:
+    0 1px 0 #ddd2b8,
+    0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hand-fan .fan-tile:first-child {
+  margin-left: 0;
+}
+
+.hand-fan-side {
+  flex-direction: column;
+  height: auto;
+}
+
+.hand-fan-side .fan-tile {
+  margin-left: 0;
+  margin-top: -15px;
+}
+
+.hand-fan-side .fan-tile:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Masa ortası ---------- */
+.center {
+  grid-area: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 0;
+}
+
+.center::before {
+  content: "101";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(244, 236, 216, 0.04);
+  font-size: clamp(64px, 15vw, 150px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* ---------- Köşe çöpleri (her oyuncunun sağı) ---------- */
+.discard-pile {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: calc(var(--discard-w) + 8px);
+  padding: 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.discard-pile[data-seat="top"] {
+  top: 0;
+  left: 0;
+}
+
+.discard-pile[data-seat="right"] {
+  top: 0;
+  right: 0;
+}
+
+.discard-pile[data-seat="left"] {
+  bottom: 0;
+  left: 0;
+}
+
+.discard-pile[data-seat="you"] {
+  bottom: 0;
+  right: 0;
+}
+
+.discard-owner {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(244, 236, 216, 0.14);
+  color: rgba(244, 236, 216, 0.8);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.discard-pile[data-seat="you"] .discard-owner {
+  background: linear-gradient(160deg, #f2d996, #bf8f2f);
+  color: #2c1e06;
+}
+
+.discard-slot {
+  position: relative;
+  display: block;
+  width: var(--discard-w);
+  height: var(--discard-h);
+}
+
+.discard-empty {
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed rgba(244, 236, 216, 0.16);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.discard-stack-tile {
+  position: absolute;
+  inset: 0;
+  width: var(--discard-w);
+  height: var(--discard-h);
+  border-radius: 4px;
+}
+
+.discard-stack-tile.back-2 {
+  transform: translate(-2px, -2px);
+}
+
+.discard-stack-tile.back-1 {
+  transform: translate(-1px, -1px);
+}
+
+.discard-stack-tile.top {
+  box-shadow:
+    0 2px 0 #a9905a,
+    0 4px 7px rgba(0, 0, 0, 0.4);
+}
+
+.discard-pile.is-target {
+  cursor: pointer;
+}
+
+.discard-pile.is-target .discard-slot {
+  animation: discard-pulse 1.2s ease-in-out infinite;
+}
+
+.discard-pile.is-target .discard-slot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(217, 180, 91, 0.6);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+@keyframes discard-pulse {
+  0%,
+  100% {
+    filter: none;
+  }
+  50% {
+    filter: drop-shadow(0 0 6px rgba(217, 180, 91, 0.75));
+  }
+}

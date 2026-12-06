@@ -1,0 +1,199 @@
+﻿101 Okey Rehberi: Standart Kurallar, Dağıtım, Puanlama ve Mahalle Varyasyonları
+101 Okey, dört oyuncuyla (bireysel veya karşılıklı ikişer kişilik eşli takımlar halinde) çoklu turlar üzerinden oynanan, eldeki taşları en az 101 puanlık geçerli kombinasyonlarla masaya açmaya ve tur sonunda en düşük ceza puanında kalmaya dayalı bir strateji ve ceza oyunudur1. Klasik 14 taşlı okeyde oyuncular ellerini gizli tutarak tek hamlede bitip puan kazanmayı hedeflerken; 101 Okey birkaç elden oluşan bir maraton gibidir: taşlar masaya aşamalı olarak açılır, oyuncular hem kendi hem de rakiplerinin açtığı perlere taş işleyebilir ve her elin sonunda ıstakada kalan taşların sayısal toplamı ceza olarak yazboza işlenir2.
+Oyunun temel omurgası sabit olsa da kurallar Türkiye Barolar Birliği tarafından yayımlanan Eşli 101 Turnuvası Oyun Kuralları belgesinde, popüler dijital platformlarda (örneğin 101 Okey Plus, ÇiftOkey, Çetin's Game ve Okey 101 Çetele) ve mahalle arası veya kahvehane masalarında kritik noktalarda birbirinden ayrılır2. Özellikle 12-13-1 serisinin geçerliliği, işlek taş cezasının sabit 101 mi yoksa taşın değerinin 10 katı mı yazılacağı, çift okeyle ("devam") bitişin kabul edilip edilmeyeceği ve ortadaki taşlar tükendiğinde elin sayılıp sayılmayacağı gibi konular masadan masaya değişir2. Yerel veya mahalle arası kuralları düzenleyen tek bir resmi metin bulunmadığından, bu esnek kurallar genellikle klasik okeyden veya bölgesel oyunlardan ödünç alınarak masa başında sözlü mutabakatla belirlenir.
+Oyun Ekipmanı, Oturma Düzeni ve Taşların Dağıtımı
+Standart bir 101 Okey takımı toplam 106 taştan oluşur2. Bu taşların 104 adedi kırmızı, sarı, mavi ve siyah olmak üzere dört renkte 1'den 13'e kadar numaralandırılmış sayıların ikişer kopyasından meydana gelir; kalan 2 taş ise üzerinde sayı bulunmayan sahte okeylerdir2. Oyuncular ellerindeki taşları rakiplerin göremeyeceği şekilde önlerindeki ıstakalara dizerler7.
+Oyun dört kişiyle oynanır2. Oturma düzeni konusunda oyuncular kendi aralarında anlaşamazsa zar atılır; en yüksek zarı atan oyuncu ilk olarak istediği yere oturur ve diğer oyuncular zar büyüklüğüne göre büyükten küçüğe doğru saat yönünün tersine sıralanır4. Eşli oyunda aynı takımdaki iki oyuncu karşılıklı, rakipler ise yan yana oturur ve oyun bitmeden yerler değiştirilemez4. İlk elde taşları puan cetvelini tutan oyuncunun sağındaki kişi dağıtır; sonraki ellerde dağıtıcılık sırası bir sonraki oyuncuya geçer4.
+101 Okey'de taş dağıtımı yedili balya (deste) düzenine göre yapılır7. Taşların hazırlanması, okeyin belirlenmesi ve dağıtımı şu adımlarla gerçekleştirilir:
+1. Taşlar yüzleri kapalı şekilde iyice karıştırıldıktan sonra üst üste yedişerli 15 balya (105 taş) dizilir ve 1 taş artar (101 Kuralları gibi bazı internet kaynaklarında 14 deste ifadesi geçse de 106 taşın yedili tam bölümü 15 balya ve 1 fazla taş şeklindedir)7.
+2. Geleneksel iki zar yönteminde dağıtıcı iki kez zar atar9. İlk zar hangi yedili balyanın seçileceğini belirler, ikinci zar ise o balyada alttan yukarıya doğru kaçıncı taşın çekilip çevrileceğini gösterir9. Bir blog kaynağında fazla taşın bir sonraki balyanın üzerine, çevrilen taşın ise kendi balyasının üstüne konduğu belirtilirken; bir video anlatımında fazla taşın doğrudan ilk zarın gösterdiği balyanın üstüne konduğu aktarılır9.
+3. Resmi eşli turnuva uygulamasında (Eşli 101 Turnuvası Oyun Kuralları) ise tek zar atılır; gelen zarın olduğu yedili balyanın en altındaki taş açık vaziyette bir sonraki balyaya eklenir ve dağıtım sonunda yerde kalan üç balyadan taş dağıtanın en solundakinin en üstünde bulunan taş okeyi belirlemede esas alınır4.
+4. Açılan bu taşa "gösterge" adı verilir; göstergenin aynı renkteki bir üst sayısı o elin gerçek "okey" (joker) taşı olur (örneğin gösterge sarı 7 ise okey sarı 8'dir; gösterge 13 çıkarsa okey aynı renkteki 1 olur)2.
+5. Gösterge olarak sahte okey açılırsa, turnuva kurallarında bir alttaki taş çevrilerek yeni gösterge belirlenir; Okey 101 Çetele standardına göre ise sahte okey aynı balyada başka bir yere konur ve yerine yeni bir taş açılır4.
+6. Dağıtım, belirlenen balyadan sonraki balyalardan başlanarak oyunculara üçer balya (21 taş) ve oyuna ilk başlayacak olan dağıtıcının sağındaki oyuncuya fazladan 1 taş (toplam 22 taş) verilecek şekilde yapılır1.
+7. Geriye kalan 3 balya (1 açık gösterge taşı ve ortada çekilmek üzere bekleyen 20 adet kapalı taş) masanın ortasına alınır ve oyun başlar3.
+Gösterge taşının kendisi standart 101 Okey'de, turnuva yönergelerinde ve dijital platformlarda herhangi bir ek puan ya da ceza getirmez ve çift olarak da kullanılamaz4. Sahte okey taşları ise her elde belirlenen gerçek okey hangi sayı ve renge karşılık geliyorsa yalnızca o taşın değerini temsil eder1.
+Oyunun Başlangıcı, Tur Akışı ve Taş Alma Kuralları
+Oyun saat yönünün tersine (sağdan sola) ilerler1. Eline 22 taş dağıtılmış olan dağıtıcının sağındaki ilk oyuncu, ilk turunda ortadaki kapalı desteden taş çekmeden doğrudan elinden bir taşı sağ tarafındaki rakibine (çöp destesine) atarak oyunu başlatır1. Sonraki her oyuncunun sırası geldiğinde elinde 21 taş bulunur; oyuncu tur başında bir taş alarak elini 22'ye çıkarır, uygun durumda elini açar veya masadaki perlere taş işler, ardından mutlaka elinden 1 taş atarak sırasını tamamlar1. Tüm elini açmış veya işlemiş olsa dahi turunu bitirmek için yere atacağı en az 1 bitiş taşı bırakması zorunludur1.
+Sırası gelen oyuncunun taş almak için iki seçeneği vardır: masanın ortasındaki kapalı desteden taş çekmek veya hemen solundaki önceki oyuncunun yeni attığı açık taşı (yandan taş) almak1. Eğer oyuncu henüz elini açmamışsa ve soldaki oyuncunun attığı taşı almayı tercih ederse, o tur içinde mutlaka elini yere açmak ve aldığı taşı (veya elinde varsa birebir eşini) açtığı perlerden birinin içinde kullanmak zorundadır1. Yandan alınan taş ileriki turlarda kullanılmak üzere ıstakada bekletilemez; kapalı taş çekildikten sonra da yandan taş alınamaz1. Standart, turnuva ve cezalı masa kurallarında yandan taşı alıp elini açamadan geri bırakan oyuncuya 101 ceza puanı yazılır2; buna karşılık bazı dijital platformların yardımlı veya cezasız modlarında ve Wikipedia kural özetinde oyuncunun "Geri Bırak" yoluyla ceza yemeden ortadan taş çekmesine izin verilir1.
+Elini açmış oyuncuların yandan taş alma kuralları ise seçilen açılış türüne göre farklılık gösterir. Çetin's Game kuralına göre seriyle el açmış bir oyuncu da yandan taş alabilir, ancak aldığı taşı aynı turda masaya indirmek veya işlemek zorundadır; çiftten açan oyuncu ise soldan taş alamaz3. Eşli Turnuva Kuralları belgesinde ise el açmadan önce çifte giden bir oyuncunun el açamayacaksa sırf "çift" diyerek yandan taş alamayacağı, ancak başkasının attığı taşla doğrudan el açabilecekse taşı alabileceği belirtilir4.
+Yana atılan taşlar, altta kalan taşlar görünmeyecek şekilde üst üste istiflenir4. Turnuva kurallarına göre el açmayan veya seriye el açan oyuncular önceki atılmış taşları karıştırıp bakamazlar (seri açan sadece kendi attığı taşa attıktan sonra bakabilir); buna karşılık çift açan oyuncu isterse yere atılmış taşları açtırıp kontrol edebilir4. Yere atılan taşın rengi ve rakamı rakipler tarafından görüldüğü andan itibaren taş geri alınamaz4.
+Per Kuralları, 101 Barajı ve El Açma Yöntemleri
+101 Okey'de masaya açılabilecek geçerli dizilimlere "per" denir ve her per en az 3 taştan oluşur1. İlk tür olan seri (sıralı per), aynı renkteki ardışık en az 3 sayının yan yana dizilmesiyle kurulur (örneğin kırmızı 4-5-6 veya mavi 9-10-11-12)2. Resmi turnuva yönergelerinde ve dijital 101 Okey platformlarının çoğunda (örneğin 101 Okey Plus ve ÇiftOkey) seriler 13'te biter; yani 12-13-1 veya 13-1-2 dizilimleri geçersizdir1. İkinci tür olan grup (set) ise aynı sayının farklı renklerdeki 3 veya 4 taşından oluşur (örneğin kırmızı 9, siyah 9, sarı 9); bir grupta aynı renkten iki taş yan yana bulunamaz1. Gerçek okey taşları her iki per türünde de eksik olan herhangi bir taşın yerine joker olarak kullanılabilir ve o el boyunca yerine geçtiği taşın sayısal değerini alır2. Örneğin bir 13'ün yerine kullanılan okey açılış hesabına 13 puan katkı sağlarken, 2'nin yerine kullanılan okey yalnızca 2 puan kazandırır2.
+Katlamasız, Katlamalı ve Pratik Hesaplama
+Katlamasız (standart) 101 oyununda bir oyuncunun elini yere açabilmesi için oluşturduğu geçerli perlerin sayısal değerleri toplamının en az 101 puana ulaşması şarttır1. Istakada kalan dağınık taşlar veya başkasının açık perine eklenmesi planlanan işlek taşlar bu 101 hesabına dahil edilmez7. Toplamı 100 veya 99'da kalan bir açılış geçersiz sayılır; taşlar geri toplanır ve cezalı masalarda oyuncuya 101 ceza puanı yazılır4. ÇiftOkey gibi platformlarda açılış sırasında "Geri Topla" düğmesinin her kullanımı da ceza doğururken, turnuva kurallarında yere açılan perler 101'i bulmazsa ceza puanı yazıldıktan sonra yerde düzeltme yapılmasına izin verilir4.
+El açarken taşları tek tek toplamak yerine kahvehane ve dijital rehberlerde yaygın kullanılan "orta taş" yöntemi hesaplamayı hızlandırır13. Üçlü bir perin (ister seri ister grup olsun) toplam değeri daima ortadaki taşın 3 katına eşittir13. Bu nedenle yalnızca üçlü perlerden oluşan bir elde ortadaki taşların toplamı 34 yapıyorsa genel toplam 102'ye ulaşır ve el açılır; ortaların toplamı 33 ise genel toplam 99'da kalacağı için en az 2 puanlık ek taşa ihtiyaç duyulur13. Dörtlü veya beşli serilerde ise önce üçlü çekirdeğin ortası alınır, kenardaki 4. ve 5. taşların toplamı 3'e bölünerek tam kısmı orta taş hesabına eklenir; bölmeden artan kalan ise başka bir perin hesabına aktarılabilir14. ÇiftOkey rehberinin verdiği örneğe göre 3-4-5-6-7 serisinde 3-4-5 grubunun ortası 4'tür; kenardaki 6 ve 7'nin toplamı olan 13 sayısı 3'e bölündüğünde tam kısım olan 4 elde edilir ve ortadaki 4'e eklenerek 8 değerine ulaşılır, artan 1 sayı ise diğer perin hesabına katılır14.
+Katlamalı (artırmalı) 101 varyasyonunda ise baraj sabit kalmaz8. İlk açan oyuncu en az 101 puanla elini açtıktan sonra, sonraki her oyuncunun açabilmesi için masada o ana kadar açılmış en yüksek puandan en az 1 puan daha fazlasını toplaması gerekir (örneğin ilk açan 110 ile açtıysa sıradaki oyuncu en az 111 açmalıdır)8. Okey 101 Çetele standardındaki eşli katlamalı oyunda bu yükselen baraj oyuncunun kendi eşini bağlamaz, yalnızca rakip takıma karşı yükselir5.
+Çift Açma Kuralı ve Kısıtlamaları
+Per toplamı 101'e ulaşmayan oyuncular, aynı renk ve aynı sayıdaki ikişer taştan en az 5 çift biriktirdiklerinde sayı şartı aranmaksızın ellerini "çift" olarak açabilirler1. Katlamalı oyunlarda 101 Okey Plus gibi sistemler bir önceki çift açanın 1 fazlası kadar çift açma şartı ararken, ÇiftOkey kurallarında çift açma için artırma kuralı uygulanmaz ve herkes 5 çiftle açabilir14.
+Çift açmanın ciddi kısıtlamaları ve yüksek bir risk-ödül dengesi vardır2. Bir oyuncu aynı elde hem çift hem de seri veya grup açamaz; çift açan bir oyuncu sonrasında elinde seri oluşsa dahi yere yeni seri indiremez1. Çift açan oyuncu yalnızca diğer oyuncuların açtığı serilere taş işleyebilir; kurallara göre 21 taşla oynanan 101'de son taşını bir seriye işlemeden bitmesi mümkün olmadığından, masada hiç seri açan yoksa çift açan birinin kendi başına veya elden bitmesi imkansızdır4. Çift açıp eli bitiremeyen oyuncunun elinde kalan taşların cezası iki katına çıkar; buna karşılık çift açan oyuncu elini bitirmeyi başarırsa rakiplerin cezaları iki katına katlanır2. Masadaki dört oyuncunun dördü de aynı elde çift açarsa, Wikipedia, Baro Birliği ve ÇiftOkey kurallarına göre o el bozulur ve ceza yazılmadan yeniden dağıtılır; Okey 101 Çetele standardında ise 4 çift açılış eli iptal etmez ve oyun devam eder1.
+Taş İşleme, Yerden Okey Alma ve Eşli Oyun İletişimi
+Elini geçerli biçimde yere açmış bir oyuncu, elindeki uygun taşları hem kendi açtığı hem de rakiplerin masaya açtığı geçerli perlere ekleyebilir; bu hamleye "taş işleme" denir2. Örneğin açık bir mavi 5-6-7 serisinin başına mavi 4, sonuna mavi 8; kırmızı, mavi ve siyah 10'lardan oluşan bir gruba ise sarı 10 eklenebilir7. Elini henüz açmamış bir oyuncu yere taş işleyemez1. El açılan o ilk turda hemen taş işleme yapılıp yapılamayacağı ise ortama göre değişir: Wikipedia kuralında el açtığınız aynı turda işleme yapılabilirken, Çetin's Game kuralında el açılan turda işleme yapılmaz ve bir sonraki tur beklenir1.
+Turnuva yönergeleri taş işlemeye denge amaçlı sınırlar koyabilmektedir4. Eşli Turnuva Kuralları belgesine göre çift açan bir oyuncu başkalarının serilerine bir seferde en fazla 2 taş işleyebilir; Okey 101 Çetele standardında ise bir serinin tek ucuna bir turda en fazla 2 taş, iki ucuna birden işlenirse turda toplam en fazla 3 taş eklenebilir4. Ayrıca oyunda en az bir kişi çift açmışsa, seri açmış oyuncular da dahil herkes kendi elindeki çiftleri o oyuncunun çift alanına işleyebilir; ancak çift açan yoksa kimse çift işleyemez4.
+Masada okey taşı (joker) kullanılarak açılmış bir seri veya çift varsa, o okeyin yerine geçtiği gerçek taşa sahip olan bir oyuncu —elini daha önce açmış olması veya aynı turda 101'i tamamlayarak açması şartıyla— gerçek taşı yerine koyarak yerdeki okeyi eline alabilir3. Alınan bu okey hemen kullanılabileceği gibi sonraki turlar için elde de tutulabilir5. Okey 101 Çetele standardına göre yerdeki okey rakip takım tarafından alınırsa okeyi masaya koymuş olan oyuncuya 101 ceza puanı yazılır; ancak kendi eşiniz sizin yerdeki okeyinizi alırsa kimse ceza yemez5. Eşli oyunlarda takım iletişimi konusunda ise Eşli Turnuva Kuralları belgesi, oyuncuların eşleriyle konuşmamak şartıyla işaretle anlaşmalarına izin vermektedir4.
+Oyunun Bitişi ve Bitiş Türleri
+Bir el ya oyunculardan birinin tüm taşlarını bitirmesiyle ya da ortadaki çekme destesinin tükenmesiyle sona erer1. Oyunu bitirmek için elinizdeki tüm taşları açıp işledikten sonra mutlaka elinizde 1 adet bitiş taşı kalmış olmalıdır; bu son taş göstergenin üzerine veya yan tarafa kapalı olarak bırakıldığında el biter4. Elinizdeki son 3 taşı yere açıp elinizde 0 taş bırakırsanız oyunu bitiremezsiniz4.
+Standart kurallar ve turnuva rehberleri altı temel bitiş türü ile yöresel olarak tartışmalı bir bitiş türünü tanımlar4:
+1. Normal bitiş: Elini önceden açmış olan oyuncunun kalan taşlarını açıp işledikten sonra son normal taşını masaya atarak bitmesidir5.
+2. Okey atarak bitiş: Oyuncunun elindeki son taş olan okeyi bitiş taşı olarak atmasıdır; bu hamle rakiplerin cezasını iki katına çıkarır4.
+3. Çiftten bitiş: Çift açan oyuncunun yerdeki bir seriye taş işleyerek son taşını atıp oyunu bitirmesidir; rakiplerin cezasını ikiye katlar4.
+4. Elden bitme ve kafa atma: 101 Okey Plus, ÇiftOkey ve Eşli Turnuva Kuralları belgesindeki tanıma göre "elden bitme", masada henüz hiç kimse el açmamışken bir oyuncunun tüm elini tek seferde açıp son taşını atarak bitirmesidir4. Bu durumda 101 puan barajı aranmaz ve rakiplerin cezası iki katına (açmayanlar 404 puana) çıkar3. Okey 101 Çetele terminolojisinde ise rakipler açmış olsa bile yere hiç taş işlemeden tek seferde tüm eli indirip bitmeye "kafa atmak" denir; burada da Baro kurallarıyla paralel biçimde 101 barajı aranmaz4.
+5. Elden okey (okey kafa) ve çiftten okey bitiş: Hem elden (veya çiftten) bitip hem de son taş olarak okey atılmasıdır; ceza katlamalarını birleştirerek cezaları 4 katına taşır4.
+6. Devam atma (çift okey): İki okeyi birden kullanarak veya ardışık atarak bitme pratiğidir4. Eşli Turnuva Kuralları belgesi ve bazı ceza rehberleri devam atmayı 4 kat (elden devamı 8 kat) ödül ve ceza olarak tanımlarken; ÇiftOkey, Oyna.app ve Okey 101 Çetele gibi modern platformlar 101 Okey'de devam veya elden devam diye bir bitiş türünün kesinlikle bulunmadığını belirtir4.
+Eğer oyunculardan hiçbiri elini bitiremeden ortadaki 20 kapalı çekme taşı tükenirse (son taşı çeken oyuncu bitiremeden taşını atınca), el "kimse bitmedi" olarak kapanır3. Bu durumda kimse bitiş ödülü (-101) almaz; elini açmış olanlara ellerinde kalan taşların toplamı, elini hiç açamamış olanlara ise 202 ceza puanı yazılır3. Dört oyuncunun da hiç el açamadığı nadir bir taş bitimi senaryosunda ise Okey 101 Çetele kuralına göre herkese 202 ceza yazılıp el oynanmış sayılırken; OkeyEvi ve bazı canlı masa kurallarında kimse açamadıysa ceza yazılmadan o el iptal edilip yeniden dağıtılır5.
+Yazboz Sistemi, Puanlama ve Ceza Tabloları
+101 Okey'de puanlar her elin sonunda "yazboz" adı verilen kağıda veya dijital çeteleye kaydedilir2. Belirlenen tur sayısı (yaygın olarak 3, 5, 7, 9 veya 11 el; turnuvalarda 11 el üzerinden 3 maçın 2'sini alan galip sayılır) tamamlandığında toplam puanı en düşük olan oyuncu ya da takım oyunu kazanır1. Okey 101 Çetele turnuva kuralına göre maç berabere biterse ani ölüm niteliğinde tek bir el daha oynanır5. Eşli oyunlarda takım puanı iki ortağın puanlarının toplamından oluşur; ancak eşlerden biri eli bitirdiğinde, diğer eş elini hiç açmamış olsa bile o el için cezası silinir ve hanesine 0 yazılır4.
+Farklı kural setlerindeki el sonu ödül ve ceza katlamaları aşağıdaki tabloda karşılaştırılmıştır:
+
+
+Bitiş Türü
+	Biten Oyuncu Puanı
+	Bitenin Eşi (Eşli)
+	El Açan Rakip Cezası
+	El Açmayan Rakip Cezası
+	Çift Açan Rakip Cezası
+	Kaynak ve Uygulama Farkı
+	Normal Bitiş
+	-101
+	0
+	Kalan taş toplamı
+	202
+	Kalan taş × 2
+	Standart, Baro, Çetele4
+	Elden Bitme / Kafa
+	-202
+	0
+	Kalan taş × 1 veya × 2
+	404 (Eşi açtıysa 202*)
+	Kalan taş × 2 veya × 4
+	*Çetele'de açmış rakibe ×1 uygulanır; Baro/Oyna.app'te ×24
+	Okey Atarak Bitiş
+	-202
+	0
+	Kalan taş × 2
+	404
+	Kalan taş × 4
+	Zynga, ÇiftOkey, Çetele5
+	Çiftten Bitiş
+	-202
+	0
+	Kalan taş × 2
+	404
+	Kalan taş × 4
+	Baro, ÇiftOkey, Çetele4
+	Elden Okey / Okey Kafa
+	-404
+	0
+	Kalan taş × 2 veya × 4
+	808 (Eşi açtıysa 404*)
+	Kalan taş × 4 veya × 8
+	*Çetele'de açmış rakibe ×2; Oyna.app/ÇiftOkey/Baro'da ×44
+	Çiftten Okey Bitiş
+	-404
+	0
+	Kalan taş × 4
+	808
+	Kalan taş × 8
+	Çetele, Baro, ÇiftOkey4
+	Devam (Çift Okey)*
+	-404 (-808 elden)
+	0
+	Kalan taş × 4 (× 8 elden)
+	4 kat (808); elden 8 kat (1616)
+	—
+	*Yalnızca Baro vb. kurallarda geçerlidir4
+	El sonunda elini açmış bir oyuncunun ıstakasında okey taşı kalırsa, okeyin üzerindeki sayı taş toplamına eklenir ve bunun üzerine ayrıca +101 puan ek ceza yazılır4. Çift açıp bitiremeyen oyuncularda ise kalan taşların toplamı 2 ile çarpılırken, Okey 101 Çetele standardında kalan taş toplamı 100'ü geçiyorsa bu çarpıma bir kez daha +101 ceza eklenir (örneğin elde 103 kalırsa 206 + 101 = 307 yazılır)5. Oyna.app hesaplayıcısında belirtildiği üzere, oyun içinde alınan +101 cezalar ile elde kalan okeyin +101 cezası el sonundaki bitiş çarpanlarıyla (×2 veya ×4) katlanmaz, sonuç puanına doğrudan eklenir25.
+Oyun sırasında kural ihlallerinden doğan anlık cezalar ise şu şekilde uygulanır:
+
+
+İhlal Türü
+	Ceza Tutarı
+	Uygulama Koşulu ve İstisnalar
+	Yanlış / Eksik Puanla El Açma
+	+101
+	101 veya 5 çift tutmadan açılırsa taşlar geri toplanır, ceza açan oyuncuya yazılır4.
+	Yandan Taş Alıp Açamama
+	+101
+	Taşı alıp geri bırakınca uygulanır (cezasız veya yardımlı online masalarda uygulanmaz)1.
+	Yere İşlek Taş Atma (Alınmazsa)
+	+101
+	Açılmış perlere eklenebilen taşı atana yazılır; turnuvada rakibin ortadan çekmeden fark etmesi gerekir3.
+	Yere İşlek Taş Atma (Alınırsa)
+	+101 veya Sayı × 10
+	Çevrimiçi platformlarda sabit 1013; Çetele ve Wikipedia'da taşın sayısı × 10 atan kişiye yazılır1.
+	Yanlışlıkla Okey Atma
+	+101 (veya Sayı × 10)
+	Yere hiç per açılmamış olsa bile okey atana ceza yazılır4.
+	Yerdeki Okeyi Rakibe Kaptırma
+	+101
+	Çetele kuralında rakip yerdeki okeyi alırsa okeyi koyana yazılır; eş alırsa ceza yoktur5.
+	Klasik Standart 101, Mahalle Arası Kurallar ve Dijital Platform Farkları
+101 Okey masalarındaki tartışmaların büyük bölümü, klasik 14 taşlı okey alışkanlıklarının mahalle arası (kahvehane) kurallarına taşınmasıyla resmi veya dijital standartların katı kuralları arasındaki farklardan doğar. Dijital yazılımlar her hamleyi anlık denetleyip otomatik ceza uygularken, canlı kahvehane ve mahalle masaları oyunun akışını korumak adına sözlü itiraz ve dikkat esasına dayanır3.
+
+
+Kural Başlığı
+	Resmi Turnuva ve Dijital Standart (Baro, Zynga, Çetele)
+	Mahalle Arası / Kahvehane ve Esnek Varyasyonlar
+	12-13-1 Per Dizilimi
+	Kesinlikle yasaktır; seriler 13'te biter1.
+	Klasik okey etkisiyle bazı genel masalarda geçerli kabul edilebilmektedir2.
+	İşlek Taş Cezası
+	Çevrimiçi platformlarda sabit +1013; Çetele'de alınmazsa 101, alınırsa sayı × 106.
+	Canlı masada rakip ortadan taş çekmeden önce "işlek" diyerek renk ve sayı söylerse ceza kesilir4.
+	İşlek Taşın Alınması
+	Almak serbesttir; alan kişiye asla ceza yazılmaz4.
+	Yerel masalarda zaman zaman tartışılsa da standart kurala göre ceza daima atana yazılır6.
+	Devam Atma (Çift Okey)
+	ÇiftOkey, Çetele ve Oyna.app'te yoktur5; Baro turnuvasında 4× (elden 8×) olarak yer alır4.
+	Kahvehane ve yerel kültürde "okey bir, ikiye devam" diyerek ekstra katlama uygulanabilen bir varyasyondur4.
+	Gösterge Kuralı
+	Gösterge puanı, cezası veya çift işlevi yoktur4.
+	Kaptirik veya renkli okey esintili bölgesel türlerde gösterge rengi el çarpanını büyütebilir13.
+	4 Oyuncu Çift Açarsa
+	Baro, ÇiftOkey ve Wikipedia'da el bozulur ve tekrarlanır1; Çetele'de oyun sürer5.
+	Masaların çoğunda el kilitlendiği için bozulup yeniden dağıtılır1.
+	Ortadaki Taşlar Biterse
+	Çetele ve Çetin's Game'de açanlara kalan taş, açmayanlara 202 yazılır3.
+	Kimse açamadıysa elin iptal edilip tekrarlanması veya atılan taşların yeniden ortaya konması görülebilir13.
+	Hesaplama ve Uyarı
+	"Yardımsız" modda manuel hesap ve ceza vardır; "Yardımlı" mod hataları otomatik engeller3.
+	Tamamen oyuncuların dikkatine ve el hesabına dayanır; "Geri Bırak" koruması yoktur4.
+	Bu ayrışmaların anlaşmazlığa yol açmaması için oyuna başlamadan önce 12-13-1 serisinin, devam bitişinin, işlek taş cezasının ve yandan taş geri bırakmanın nasıl uygulanacağı üzerinde uzlaşılması gerekir; resmi turnuvalarda ise her türlü uyuşmazlıkta tertip komisyonundan bir üye masaya çağrılarak karar verilir4.
+Sık Yapılan Hatalar ve Temel Strateji İlkeleri
+101 Okey'de kuralları bilmek kadar ıstakadaki puan ve ceza riskini doğru yönetmek de sonucu belirler. Masalarda en sık karşılaşılan hatalar; 4-5-6 gibi bir serinin değerini toplam 15 yerine taş adedi olan 3 gibi düşünmek, yandan alınan taşın o tur açılışta kullanılmasının zorunlu olduğunu gözden kaçırmak, el açıldıktan sonra yerdeki açık perlerin uçlarını kontrol etmeden işlek taş atmak ve elde kalacak taşları hesaplamadan erken çift açmaktır2.
+Düşük ceza puanında kalmak için izlenecek ilk stratejik adım, açılış öncesinde 10, 11, 12 ve 13 gibi yüksek sayılı taşları birbiriyle bağlayarak 101 barajını hızla aşmaktır; çünkü elini hiç açamamanın bedeli en az 202 (rakip okeyle veya elden biterse 404–808) puandır2. Buna karşılık elinizi açtıktan hemen sonra bu strateji tersine döner: taşların büyük kısmı dağıtıldığı ve ortada yalnız 20 kapalı taş kaldığı için ellerin önemli bir kısmı kimse bitmeden destenin tükenmesiyle kapanır3. Bu nedenle açılışın ardından eldeki bağlantısız yüksek taşlardan (özellikle 12 ve 13'lerden) hızla kurtulmak el sonu cezasını ciddi ölçüde azaltır2.
+Okey taşının kullanım zamanlaması da kritik bir denge gerektirir. Okeyi 2'li veya 3'lü küçük bir per yerine 12-13'lü yüksek bir perin yerine koymak 101'e ulaşmayı kolaylaştırır2. Öte yandan okeyi son ana saklayarak bitişte atmaya çalışmak ödülü ikiye katlasa da, el başka bir oyuncu tarafından veya desteyle kapandığında elinde okey kalan açmış oyuncuya okeyin sayısı artı +101 ek ceza yazıldığı için okeyi doğru anda yere işlemek daha güvenli olabilir2.
+Çift açma kararı ise el perlere hiç yatkın değilse ve eldeki büyük taşlar erken atılabiliyorsa değerlendirilmelidir3. Çift açan oyuncu başkasının serisine işleme yapmadan bitiremeyeceği ve el sonunda kalan taşlarının iki katını ödeyeceği için, elinde çok sayıda dağınık büyük taş kalacaksa çift açmadan önce iki kez düşünmek gerekir3. Eşli oyunlarda ise rakiplerin aldığı ve attığı taşları izlemenin yanı sıra ortağın temposunu takip etmek belirleyicidir: eşiniz elini bitirmeye çok yakınsa açamamış olsanız bile cezanızın sıfırlanacağını bilerek rakiplere el açtırıcı veya işlek taş atmamaya odaklanmak, eşiniz bitişe uzak görünüyorsa büyük taşları erken boşaltarak takım toplamını korumak gerekir2.
+Alıntılanan çalışmalar
+1. Okey 101 - Vikipedi, https://tr.wikipedia.org/wiki/Okey_101
+2. 101 Okey Nasıl Oynanır? Taş Dağıtımından Ceza Hesabına Rehber, https://www.pttavm.com/blog/101-okey-nasil-oynanir-tas-dagitimindan-ceza-hesabina-rehber/
+3. 101 Okey Oyna - Ücretsiz, Üyeliksiz, Bilgisayara Karşı - CetinsGame, https://cetinsgame.com/oyun/101-okey
+4. EŞLİ 101 TURNUVASI OYUN KURALLARI, https://medya.barobirlik.org.tr/barowebsite/uploads/52/kural1.pdf
+5. Eşli 101 Turnuva Kuralları — Puan, Ceza ve Maç Düzeni, https://okey101cetele.com/blog/esli-101-turnuva-kurallari
+6. İşlek Taş Cezası Kime Yazılır? Atana mı Alana mı? - Okey 101 Çetele, https://okey101cetele.com/blog/islek-tas-cezasi-kime-yazilir
+7. 101 Oyunu Nedir ve Nasıl Oynanır? Başlangıç Rehberi ve Taktikler, https://www.hepsiburada.com/hayatburada/101-oyunu-nedir-ve-nasil-oynanir-baslangic-rehberi-ve-taktikler/
+8. 101 Okey Oyunu Kuralları - Oyun Kılavuzu, https://101kurallari.com/
+9. TAŞ NASIL DAĞITILIR - 101 OKEY - Blogger, http://101okeyy.blogspot.com/p/tas-nasil-dagitilir.html
+10. 101 Taş Dağıtma / 101 Taşları Nasıl Dağıtılır ? - YouTube, https://www.youtube.com/watch?v=7svflYB-wWI
+11. Okey Nasıl Dağıtılır | Okey Taş Dağıtma - YouTube, https://www.youtube.com/watch?v=jvzCB0-GpR4
+12. Blog — Okey, Kafe ve Oyun Kültürü - Okey 101 Çetele, https://okey101cetele.com/blog
+13. Oyun Kuralları - 101, Okey, 34, 51, Batak, Pişti, Okşin, Papaz Kimde, https://www.okeyevi.com.tr/OyunKurallari.aspx
+14. 34 oyunu, 51 oyunu ve 101 oyunu kuralları - ciftokey.com, https://www.ciftokey.com/kurallar.htm
+15. 12 13 1 peri geçerli mi? - Zynga, https://zyngasupport.zendesk.com/hc/tr/articles/115003520151-12-13-1-peri-ge%C3%A7erli-mi
+16. 101 Okey'de En Sık Yapılan 10 Hata ve Cezaları, https://okey101cetele.com/blog/101-okeyde-sik-yapilan-hatalar
+17. Katlamalı oyun nedir? - Zynga, https://zyngasupport.zendesk.com/hc/tr/articles/115003520111-Katlamal%C4%B1-oyun-nedir
+18. Çift açan biri seri açabilir mi? - Zynga, https://zyngasupport.zendesk.com/hc/tr/articles/115003521371-%C3%87ift-a%C3%A7an-biri-seri-a%C3%A7abilir-mi
+19. 101 Okey Nasıl Oynanır? Kurallar, Taş Dizme ve Puanlama Rehberi, https://mgsgroup.com.tr/blog/101-okey-nasil-oynanir-kurallar-tas-dizme-ve-puanlama-rehberi-1
+20. https://zyngasupport.zendesk.com/hc/tr/sections/115000901812-Genel-Bilgilendirme
+21. Seri açan biri çifte işleme yapabilir mi? - Zynga, https://zyngasupport.zendesk.com/hc/tr/articles/115003521251-Seri-a%C3%A7an-biri-%C3%A7ifte-i%C5%9Fleme-yapabilir-mi
+22. Bir oyuncu Okey atarak biterse ne olur? - Zynga, https://zyngasupport.zendesk.com/hc/tr/articles/115003539052-Bir-oyuncu-Okey-atarak-biterse-ne-olur
+23. Elden bitme nedir? - Zynga, https://zyngasupport.zendesk.com/hc/tr/articles/115003521471-Elden-bitme-nedir
+24. Okey - Vikipedi, https://tr.wikipedia.org/wiki/Okey
+25. 101 Okey Hesaplama: Per, Açılış ve El Cezası | oyna.app, https://oyna.app/okey/101-hesaplama/
+26. 101 Okey Cezaları - Üstü Altı Yerden Yanlış Taş Alma, https://www.okeydeyim.net/101-okey-cezalari.html
+27. 101 Okey Nasıl Oynanır: El Açmak, İşlemek, Ceza ve Puan - kawu, https://kawu.com/tr/101-okey/rules
+28. Okey oynarken ortada taş bitersen ne olur, https://www.okeyodalari.net/okey-oynarken-ortada-tas-bitersen-ne-olur/
+29. Eşli oyunlarda cezalar nasıl hesaplanır? - Zynga, https://zyngasupport.zendesk.com/hc/tr/articles/115003521511-E%C5%9Fli-oyunlarda-cezalar-nas%C4%B1l-hesaplan%C4%B1r
+30. ‏‫تطبيق 101 Okey Masası: Yüzbir‬ - App Store, https://apps.apple.com/om/app/101-okey-masas%C4%B1-y%C3%BCzbir/id6747457191?l=ar&platform=ipad
+31. Kerizim 101 Okey - App Store, https://apps.apple.com/cm/app/kerizim-101-okey/id6761394373?platform=tv
+32. 101 Okey Masası: Yüzbir - App Store - Apple, https://apps.apple.com/ga/app/101-okey-masas%C4%B1-y%C3%BCzbir/id6747457191

@@ -1,0 +1,432 @@
+/* ==========================================================
+   game/40-human.js — Oyuncu hamleleri
+   ========================================================== */
+(() => {
+  'use strict';
+  const N = (window.OkeyGame = window.OkeyGame || {});
+  const { E, HUMAN, dom, state, M } = N;
+  function humanDraw(source) {
+    if (state.over || state.turn !== HUMAN || state.phase !== 'draw') return;
+    const me = N.myPlayer();
+    if (source === 'discard' && me.openedType === 'pairs') {
+      N.toast('Çift açan oyuncu yandan taş alamaz.');
+      return;
+    }
+
+    let tile = null;
+    if (source === 'deck') {
+      tile = N.drawFromDeck();
+      if (!tile) {
+        N.endDryRound();
+        return;
+      }
+    } else {
+      const pile = state.discards[N.prevIndex(HUMAN)];
+      if (!pile.length) {
+        N.toast('Alınabilecek taş yok.');
+        return;
+      }
+      tile = pile[pile.length - 1];
+      if (!me.opened) {
+        const probe = E.findOpening([...me.hand, tile], state.okey);
+        if (!probe) {
+          N.toast('Bu taşla 101 açamıyorsun; geri bırakıldı.');
+          return;
+        }
+      }
+      pile.pop();
+    }
+
+    me.hand.push(tile);
+    me.hand = E.sortTiles(me.hand, state.okey);
+    state.phase = 'discard';
+    state.isFirstMove = false;
+    state.mustOpen = !me.opened && source === 'discard';
+    N.refreshPlans();
+    if (state.rackLayout !== 'manual') N.applyRackLayout(state.rackLayout);
+    else N.syncRackSlots();
+
+    // Cekilen tas kaynagindan istakaya ucar (deste ya da yandan alinan cop)
+    const FD = N.flipDurations || {};
+    const sourceEl =
+      source === 'deck'
+        ? dom.drawPile
+        : dom.discards[state.players[N.prevIndex(HUMAN)].key];
+    N.animHint = { from: sourceEl, duration: FD.enter || 430 };
+    N.render();
+  }
+
+  function updateMeldTargets() {
+    state.meldTargets = [];
+    const me = N.myPlayer();
+    const tile = me.hand.find((t) => t.id === state.selectedId);
+    if (!tile || !me.opened) return;
+
+    // Çift alanı: çift açan biri varsa ve elimizde eşi varsa
+    if (state.pairAreaOwner !== null && me.hand.length > 3 && !E.isWild(tile, state.okey)) {
+      const twin = me.hand.find(
+        (t) => t.id !== tile.id && t.color === tile.color && t.num === tile.num,
+      );
+      if (twin) state.meldTargets.push(-1);
+    }
+
+    state.melds.forEach((meld, index) => {
+      if (meld.kind === 'pair' || meld.kind === 'pairArea') return;
+      // Çift açan yalnızca başkalarının serilerine işleyebilir.
+      if (me.openedType === 'pairs') {
+        if (meld.kind !== 'run' || meld.owner === HUMAN) return;
+      }
+      if (E.canAddToMeld(meld, tile, state.okey)) state.meldTargets.push(index);
+    });
+  }
+
+  function onTileClick(tile) {
+    if (!N.canAct()) return;
+    state.selectedId = state.selectedId === tile.id ? null : tile.id;
+    N.updateMeldTargets();
+    N.render();
+  }
+
+  function onMeldClick(index) {
+    if (!N.canAct()) return;
+    if (!state.meldTargets.includes(index)) return;
+    const me = N.myPlayer();
+    const tile = me.hand.find((t) => t.id === state.selectedId);
+    if (!tile) return;
+
+    // Çift alanına çift işleme
+    if (index === -1) {
+      if (state.pairAreaOwner === null) return;
+      if (me.hand.length <= 3) {
+        N.toast('Elinde en az 2 taş kalmalı.');
+        return;
+      }
+      const twin = me.hand.find(
+        (t) => t.id !== tile.id && t.color === tile.color && t.num === tile.num,
+      );
+      if (!twin) return;
+      me.hand = me.hand.filter((t) => t.id !== tile.id && t.id !== twin.id);
+      N.pushMeld(state.pairAreaOwner, {
+        kind: 'pair',
+        color: tile.color,
+        num: tile.num,
+        slots: [
+          { color: tile.color, num: tile.num, tile, wild: false },
+          { color: twin.color, num: twin.num, tile: twin, wild: false },
+        ],
+      });
+      state.melds[state.melds.length - 1].addedBy = HUMAN;
+      state.selectedId = null;
+      state.meldTargets = [];
+      N.refreshPlans();
+      // Isleme animasyonu: 2 tas istakadan cift alanina ucar (olcek kuculur)
+      const FD0 = N.flipDurations || {};
+      N.animHint = { duration: FD0.move || 400, scale: true, stagger: 20 };
+      N.render();
+      N.toast('Çift alanına işlendi.');
+      return;
+    }
+
+    const meld = state.melds[index];
+    const result = E.applyAddToMeld(meld, tile, state.okey);
+    if (!result.ok) return;
+    me.hand = me.hand.filter((t) => t.id !== tile.id);
+    if (result.swapped) {
+      me.hand.push(result.swapped);
+      me.hand = E.sortTiles(me.hand, state.okey);
+      if (meld.owner !== HUMAN && E.TEAMS[meld.owner] !== E.TEAMS[HUMAN]) {
+        state.players[meld.owner].score += 101;
+        N.toast('Yerdeki okeyi aldın: sahibine +101 ceza.');
+      } else {
+        N.toast('Okey eline geçti.');
+      }
+    }
+    state.selectedId = null;
+    state.meldTargets = [];
+    N.refreshPlans();
+    if (state.rackLayout !== 'manual') N.applyRackLayout(state.rackLayout);
+    // Isleme animasyonu: giden tas pere ucar, takas varsa okey istakaya doner
+    const FD1 = N.flipDurations || {};
+    N.animHint = { duration: FD1.move || 400, scale: true };
+    N.render();
+  }
+  /* Elde islenebilir TUM taslari tek seferde yerlerine isler (3c-2b "Isle" dugmesi).
+     Kurallar (101 Okey Kurallari ve Varyasyonlari.txt):
+       - Cift acan yalnizca BASKALARININ serilerine isleyebilir.
+       - Seri acan herkese (kendi dahil) isleyebilir.
+       - Cift alanina isleme: yalnizca cift acan biri varsa (pairAreaOwner != null).
+       - Isleme yeni hedefler acabilecegi icin tur sonuna kadar tekrarlanir. */
+  function humanProcessAll() {
+    if (!N.canAct()) return;
+    const me = N.myPlayer();
+    if (!me.opened) {
+      N.toast('İşlemek için önce elini açmalısın.');
+      return;
+    }
+
+    const FD = N.flipDurations || {};
+    let moved = 0;
+    let swapped = 0;
+    let penalty = 0;
+    let changed = true;
+    let guard = 0;
+
+    while (changed && guard < 60) {
+      changed = false;
+      guard += 1;
+
+      for (const tile of [...me.hand]) {
+        if (!me.hand.some((t) => t.id === tile.id)) continue; // bu turda islendi
+
+        // --- 1) Cift alanina isleme (es varsa) ---
+        if (
+          state.pairAreaOwner !== null &&
+          me.hand.length > 3 &&
+          !E.isWild(tile, state.okey) &&
+          !tile.fake
+        ) {
+          const twin = me.hand.find(
+            (t) => t.id !== tile.id && t.color === tile.color && t.num === tile.num,
+          );
+          if (twin) {
+            me.hand = me.hand.filter((t) => t.id !== tile.id && t.id !== twin.id);
+            N.pushMeld(state.pairAreaOwner, {
+              kind: 'pair',
+              color: tile.color,
+              num: tile.num,
+              slots: [
+                { color: tile.color, num: tile.num, tile, wild: false },
+                { color: twin.color, num: twin.num, tile: twin, wild: false },
+              ],
+            });
+            state.melds[state.melds.length - 1].addedBy = HUMAN;
+            moved += 2;
+            changed = true;
+            continue;
+          }
+        }
+
+        // --- 2) Masadaki perlere isleme ---
+        for (let m = 0; m < state.melds.length; m += 1) {
+          const meld = state.melds[m];
+          if (meld.kind === 'pair' || meld.kind === 'pairArea') continue;
+          // Cift acan yalnizca baskalarinin serilerine isleyebilir
+          if (me.openedType === 'pairs') {
+            if (meld.kind !== 'run' || meld.owner === HUMAN) continue;
+          }
+          const res = E.applyAddToMeld(meld, tile, state.okey);
+          if (!res.ok) continue;
+
+          me.hand = me.hand.filter((t) => t.id !== tile.id);
+          if (res.swapped) {
+            me.hand.push(res.swapped);
+            me.hand = E.sortTiles(me.hand, state.okey);
+            swapped += 1;
+            if (meld.owner !== HUMAN && E.TEAMS[meld.owner] !== E.TEAMS[HUMAN]) {
+              state.players[meld.owner].score += 101;
+              penalty += 101;
+            }
+          }
+          moved += 1;
+          changed = true;
+          break;
+        }
+      }
+    }
+
+    if (!moved) {
+      N.toast('İşlenecek taş yok.');
+      return;
+    }
+
+    state.selectedId = null;
+    state.meldTargets = [];
+    N.refreshPlans();
+    if (state.rackLayout !== 'manual') N.applyRackLayout(state.rackLayout);
+
+    // Tum hareketler ayni karede: istakadan masaya, olcek kuculur
+    N.animHint = { duration: FD.move || 400, scale: true, stagger: 22, maxStagger: 320 };
+    N.render();
+
+    let msg = `${moved} taş işlendi`;
+    if (swapped) msg += ` · ${swapped} okey alındı`;
+    if (penalty) msg += ` · rakip +${penalty} ceza`;
+    N.toast(msg);
+  }
+  /* "Per Ekle" dugmesi (3c-2b).
+     Kurallar:
+       - Seri acan: yeni SERI ve GRUP(per) indirebilir.
+       - Cift acan: yalnizca CIFT indirebilir (yeni seri indiremez).
+     Her zaman elde en az 1 tas kalir (bitis tasi zorunlulugu). */
+  function humanAddMelds() {
+    if (!N.canAct()) return;
+    const me = N.myPlayer();
+    if (!me.opened) return;
+
+    const plan = state.addMeldPlan;
+    if (!plan || !plan.length) {
+      N.toast('Eklenecek per yok.');
+      return;
+    }
+
+    const FD = N.flipDurations || {};
+    let added = 0;
+    let tilesUsed = 0;
+
+    for (const item of plan) {
+      if (item.kind === 'pair') {
+        const { a, b } = item;
+        me.hand = me.hand.filter((t) => t.id !== a.id && t.id !== b.id);
+        N.pushMeld(state.pairAreaOwner, {
+          kind: 'pair',
+          color: a.color,
+          num: a.num,
+          slots: [
+            { color: a.color, num: a.num, tile: a, wild: false },
+            { color: b.color, num: b.num, tile: b, wild: false },
+          ],
+        });
+        state.melds[state.melds.length - 1].addedBy = HUMAN;
+        added += 1;
+        tilesUsed += 2;
+        continue;
+      }
+
+      const used = new Set(
+        (item.slots || []).map((s) => (s.tile ? s.tile.id : null)).filter((x) => x !== null),
+      );
+      if (!used.size) continue;
+      me.hand = me.hand.filter((t) => !used.has(t.id));
+      N.pushMeld(HUMAN, item);
+      added += 1;
+      tilesUsed += used.size;
+    }
+
+    if (!added) {
+      N.toast('Eklenecek per yok.');
+      return;
+    }
+
+    state.selectedId = null;
+    state.meldTargets = [];
+    N.refreshPlans();
+    if (state.rackLayout !== 'manual') N.applyRackLayout(state.rackLayout);
+
+    N.animHint = { duration: FD.move || 400, scale: true, stagger: 24, maxStagger: 360 };
+    N.render();
+    N.toast(`${added} per eklendi · ${tilesUsed} taş`);
+  }
+
+
+
+
+
+  function humanDiscard() {
+    if (!N.canAct() || !state.selectedId) return;
+    if (state.mustOpen) {
+      N.toast('Aldığın taşı kullanmak için önce açmalısın.');
+      return;
+    }
+    const me = N.myPlayer();
+    const tile = me.hand.find((t) => t.id === state.selectedId);
+    if (!tile) return;
+    if (E.isRealOkey(tile, state.okey)) {
+      N.toast('Okey yere atılamaz.');
+      return;
+    }
+    N.discardTile(HUMAN, tile);
+  }
+
+  function humanFinish() {
+    if (!N.canAct() || !state.finishPlan) return;
+    const me = N.myPlayer();
+    if (!me.opened && !N.nobodyOpened()) {
+      N.toast('Önce elini açmalısın.');
+      return;
+    }
+    if (state.mustOpen) {
+      N.toast('Aldığın taşı kullanmak için önce açmalısın.');
+      return;
+    }
+    const plan = state.finishPlan;
+    if (plan.okeyPlan && plan.finishType === 'normal') {
+      state.pendingFinish = plan;
+      dom.finishHint.textContent =
+        'Okey atarak bitirirsen kendi puanın −202 olur, rakiplerin cezası iki katına çıkar.';
+      N.openModal(dom.finishModal);
+      return;
+    }
+    N.doFinish(plan);
+  }
+
+  function doFinish(plan) {
+    const me = N.myPlayer();
+    let type = plan.finishType;
+    if (!me.opened && N.nobodyOpened()) {
+      type = plan.finishType === 'okey' ? 'eldenOkey' : 'elden';
+    } else if (me.openedType === 'pairs') {
+      type = plan.finishType;
+    }
+    state.pendingFinish = null;
+    N.closeModal(dom.finishModal);
+    N.finishRound(HUMAN, plan, type);
+  }
+
+  function discardTile(index, tile) {
+    if (state.over || !tile) return;
+    const player = state.players[index];
+    const pos = player.hand.findIndex((t) => t.id === tile.id);
+    if (pos < 0) return;
+    const islek = E.isIslek(tile, state.melds, state.okey);
+    player.hand.splice(pos, 1);
+    state.discards[index].push(tile);
+    state.selectedId = null;
+    state.meldTargets = [];
+    state.openingPlan = null;
+    state.pairPlan = null;
+    state.finishPlan = null;
+    state.mustOpen = false;
+    state.isFirstMove = false;
+    state.phase = 'draw';
+    if (index === HUMAN) N.syncRackSlots();
+    if (islek) {
+      player.score += 101;
+      N.toast(`${player.name} işlek taş attı: +101 ceza.`);
+    }
+
+    // Atma animasyonu:
+    //  - Insan: tas ayni kimlikle istakadan cope gecer -> FLIP kendisi ucurur
+    //  - YZ: tas gizli elden gelir -> yelpaze ankrajindan cope ucar
+    const FD = N.flipDurations || {};
+    const pileEl = dom.discards[player.key];
+    const seatEl = dom.fans[player.key] || dom.seats[player.key] || pileEl;
+    N.animHint =
+      index === HUMAN
+        ? { to: pileEl, duration: FD.move || 400 }
+        : { from: seatEl, to: pileEl, duration: FD.move || 400, stagger: 24, maxStagger: 320 };
+
+    N.render();
+
+    // Animasyon bitmeden sira degismesin (sinematik)
+    const wait = Math.max(M.turnDelay, (FD.move || 400) + 70);
+    N.schedule(() => {
+      if (state.over) return;
+      state.turn = N.nextIndex(state.turn);
+      N.beginTurn();
+    }, wait);
+  }
+
+
+  Object.assign(N, {
+    humanDraw,
+    updateMeldTargets,
+    onTileClick,
+    onMeldClick,
+    humanProcessAll,
+    humanAddMelds,
+    humanDiscard,
+    humanFinish,
+    doFinish,
+    discardTile,
+  });
+})();

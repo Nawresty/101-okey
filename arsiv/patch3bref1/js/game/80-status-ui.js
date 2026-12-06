@@ -1,0 +1,165 @@
+/* ==========================================================
+   game/80-status-ui.js — Durum cubugu / gosterge
+   ========================================================== */
+(() => {
+  'use strict';
+  const N = (window.OkeyGame = window.OkeyGame || {});
+  const { E, HUMAN, dom, state } = N;
+  function renderDeck() {
+    dom.deckBadge.textContent = String(state.deck.length);
+    dom.drawPile.classList.toggle('is-empty', state.deck.length === 0);
+    dom.drawPile.setAttribute('aria-label', `Desteden taş çek (${state.deck.length} taş)`);
+
+    const canDraw = !state.over && state.turn === HUMAN && state.phase === 'draw';
+    dom.drawPile.classList.toggle('is-target', canDraw && state.deck.length > 0);
+    dom.drawPile.setAttribute('aria-disabled', String(!(canDraw && state.deck.length > 0)));
+    dom.drawPile.disabled = !(canDraw && state.deck.length > 0);
+  }
+
+  function renderGosterge() {
+    if (state.gosterge) {
+      dom.gostergeSlot.replaceChildren(N.createTileEl(state.gosterge));
+      dom.gostergeSlot.setAttribute(
+        'aria-label',
+        `Gösterge: ${E.tileName(state.gosterge, state.okey)}`,
+      );
+    } else {
+      dom.gostergeSlot.replaceChildren();
+    }
+
+    if (state.okey) {
+      dom.okeyText.textContent = `${E.COLOR_NAMES[state.okey.color]} ${state.okey.num}`;
+    } else {
+      dom.okeyText.textContent = '—';
+    }
+  }
+
+  function renderTurn() {
+    for (const key of ['you', 'top', 'left', 'right']) {
+      const seat = dom.seats[key];
+      if (!seat) continue;
+      const index = state.players.findIndex((player) => player.key === key);
+      const active = !state.over && state.turn === index;
+      seat.classList.toggle('is-active', active);
+      const dot = seat.querySelector('.turn-dot');
+      if (dot) dot.classList.toggle('is-on', active);
+      const plate = seat.querySelector('.nameplate');
+      if (plate) plate.classList.toggle('is-active', active);
+      const chip = dom.openChips[key];
+      if (chip) {
+        chip.hidden = !state.players[index].opened;
+        chip.textContent = state.players[index].openedType === 'pairs' ? 'Çift' : 'Açtı';
+      }
+    }
+  }
+
+  function updateActions() {
+    const myDiscard = N.canAct();
+    const me = N.myPlayer();
+    const selected = me.hand.find((t) => t.id === state.selectedId) || null;
+    const discardable = !!selected && !E.isRealOkey(selected, state.okey) && !state.mustOpen;
+    const canOpen = myDiscard && !me.opened && !!state.openingPlan;
+    const canPairOpen = myDiscard && !me.opened && !!state.pairPlan;
+    const canFinish =
+      myDiscard && !!state.finishPlan && (me.opened || N.nobodyOpened()) && !state.mustOpen;
+
+    dom.discardBtn.disabled = !(myDiscard && discardable);
+    dom.openBtn.disabled = !canOpen;
+    dom.openBtn.textContent = me.opened ? 'Açık' : 'Aç';
+    dom.openBtn.classList.toggle('is-ready', canOpen);
+    dom.pairOpenBtn.disabled = !canPairOpen;
+    dom.pairOpenBtn.textContent = me.openedType === 'pairs' ? 'Çift' : 'Çift Aç';
+    dom.pairOpenBtn.classList.toggle('is-ready', canPairOpen);
+    dom.finishBtn.disabled = !canFinish;
+    dom.finishBtn.classList.toggle('is-ready', canFinish);
+    dom.sortPairsBtn.disabled = state.over || me.hand.length < 2;
+    dom.sortRunsBtn.disabled = state.over || me.hand.length < 2;
+  }
+
+  function renderStatus() {
+    if (state.over) {
+      const result = state.result;
+      if (result && result.matchComplete) {
+        dom.status.textContent = 'Maç bitti. "Yeni Maç" ile baştan başla.';
+        return;
+      }
+      if (result && result.winnerIndex >= 0) {
+        dom.status.textContent =
+          result.winnerIndex === HUMAN
+            ? 'Eli bitirdin! "Yeni El" ile devam et.'
+            : `${state.players[result.winnerIndex].name} eli bitirdi. "Yeni El" ile devam et.`;
+      } else {
+        dom.status.textContent = 'Deste bitti. "Yeni El" ile devam et.';
+      }
+      return;
+    }
+
+    const player = state.players[state.turn];
+    if (player.ai) {
+      dom.status.textContent =
+        state.phase === 'draw' ? `${player.name} taş çekiyor…` : `${player.name} düşünüyor…`;
+      return;
+    }
+
+    const me = N.myPlayer();
+    if (state.phase === 'draw') {
+      dom.status.textContent =
+        me.openedType === 'pairs'
+          ? 'Sıra sende: desteden çek (çift açan yandan taş alamaz).'
+          : 'Sıra sende: desteden çek ya da atılan en üst taşı al.';
+      return;
+    }
+    if (state.isFirstMove) {
+      dom.status.textContent = 'İlk atış sende: bir taş seç ve "Taş At".';
+      return;
+    }
+    if (state.mustOpen) {
+      dom.status.textContent = 'Aldığın taşı kullanmak için önce açmalısın: "Aç"a bas.';
+      return;
+    }
+    if (state.selectedId) {
+      const selected = me.hand.find((t) => t.id === state.selectedId);
+      if (selected && E.isIslek(selected, state.melds, state.okey)) {
+        dom.status.textContent = 'Dikkat: işlek taş! Atarsan +101 ceza yazılır.';
+      } else if (state.meldTargets.length) {
+        dom.status.textContent = 'İşlemek için yanan pere dokun ya da "Taş At".';
+      } else {
+        dom.status.textContent = 'Seçili taşı atmak için "Taş At"a bas.';
+      }
+      return;
+    }
+    if (!me.opened && state.pairPlan) {
+      dom.status.textContent = `Çift açabilirsin (${state.pairPlan.count} çift): "Çift Aç"a bas.`;
+      return;
+    }
+    if (!me.opened && state.openingPlan) {
+      dom.status.textContent = `101 açabilirsin (${state.openingPlan.value} puan): "Aç"a bas.`;
+      return;
+    }
+    if (state.finishPlan && (me.opened || N.nobodyOpened())) {
+      dom.status.textContent = 'Elini bitirebilirsin! "Bitir"e bas ya da devam et.';
+      return;
+    }
+    if (me.openedType === 'pairs') {
+      dom.status.textContent =
+        me.hand.length === 2
+          ? 'Çiftten bitirmek için bir taşı seriye işleyip son taşı atmalısın.'
+          : 'Çift açtın: yalnızca başkalarının serilerine işleyebilirsin.';
+      return;
+    }
+    if (!me.opened) {
+      dom.status.textContent = 'Bir taş seç ve at. Açmak için 101 puan topla.';
+      return;
+    }
+    dom.status.textContent = 'Bir taş seç, sonra "Taş At"a bas.';
+  }
+
+
+  Object.assign(N, {
+    renderDeck,
+    renderGosterge,
+    renderTurn,
+    updateActions,
+    renderStatus,
+  });
+})();
