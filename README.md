@@ -79,6 +79,10 @@ tests/              Playwright test paketi (araçlar repo dışında)
 
 Sürüm geçmişi klasör kopyaları yerine **Git etiketleri** ile tutulur (`patch4a`, `patch4b`, …).
 
+## Yayınlama
+
+GitHub Pages kurulumu ve güncelleme komutları: [docs/YAYINLAMA.md](docs/YAYINLAMA.md)
+
 ## Geliştirme / test
 
 Testler Playwright + Chromium ister (repo boyutunu şişirmemek için `test-tools/` git dışında):
