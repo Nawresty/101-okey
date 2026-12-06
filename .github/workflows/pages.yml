@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
-          cp -r patch4dhotfix _site/
+          cp -r patch4dhotfix2 _site/
 
       - name: Pages yapılandır
         uses: actions/configure-pages@v5

@@ -106,6 +106,33 @@ with sync_playwright() as p:
     chk("Yeni Maç sıfırlar", pg2.evaluate("() => [document.getElementById('matchModal').hidden, __okeyDebug.state.match.hand, __okeyDebug.state.matchHistory.length, __okeyDebug.state.players.every((p)=>p.score===0)]").__eq__([True, 1, 0, True]))
     chk("JS hatası yok", not errs and not e2, (errs[:2], e2[:2]))
 
+    print("\n[9] AdGuard kural regresyonu (.menu-btn)")
+    pg3 = b.new_page(viewport={'width': 1366, 'height': 768})
+    e3 = []; pg3.on('pageerror', lambda e: e3.append(str(e)))
+    pg3.goto(BASE_URL, wait_until='load'); pg3.wait_for_timeout(500)
+    # Gerçek AdGuard kuralını birebir enjekte et (Web Annoyances Ultrallist):
+    pg3.add_style_tag(content='.menu-btn { position: absolute !important; }')
+    d3 = pg3.evaluate("""() => {
+      const bs = [...document.querySelectorAll('#startMenu .okey-menu-btn')];
+      return {
+        old: document.querySelectorAll('#startMenu .menu-btn').length,
+        count: bs.length,
+        positions: bs.map((b) => getComputedStyle(b).position),
+        ys: new Set(bs.map((b) => Math.round(b.getBoundingClientRect().y))).size,
+        actsH: Math.round(document.querySelector('#startMenu .menu-actions').getBoundingClientRect().height),
+        icons: [...document.querySelectorAll('link[rel="icon"]')].map((l) => l.getAttribute('href'))
+      };
+    }""")
+    chk("eski .menu-btn sınıfı yok", d3['old'] == 0, d3['old'])
+    chk("5 düğme yeni sınıfta", d3['count'] == 5, d3['count'])
+    chk("AdGuard kuralı etkisiz (static)", all(p == 'static' for p in d3['positions']), d3['positions'])
+    chk("düğmeler ayrı satırlarda", d3["ys"] == 4 and d3["actsH"] > 150, (d3['ys'], d3['actsH']))
+    chk("favicon linkleri var", any('favicon.ico' in (h or '') for h in d3['icons']) and any('favicon.svg' in (h or '') for h in d3['icons']), d3['icons'])
+    pg3.click('#menuNewBtn'); pg3.wait_for_timeout(1200)
+    chk("AdGuard kuralına rağmen tıklanabilir", pg3.evaluate("() => document.getElementById('startMenu').hidden"))
+    chk("JS hatası yok [9]", not e3, e3[:2])
+    pg3.close()
+
     b.close()
 
 print(f"\nSONUC: {sum(RES)}/{len(RES)}")

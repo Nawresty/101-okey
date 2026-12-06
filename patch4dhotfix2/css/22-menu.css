@@ -79,11 +79,11 @@
   gap: 8px;
 }
 
-.menu-row .menu-btn {
+.menu-row .okey-menu-btn {
   flex: 1 1 0;
 }
 
-.menu-btn {
+.okey-menu-btn {
   min-height: 44px;
   padding: 10px 14px;
   border: 1px solid rgba(244, 236, 216, 0.16);
@@ -98,34 +98,34 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.menu-btn small {
+.okey-menu-btn small {
   opacity: 0.55;
   font-size: 10px;
   font-weight: 600;
 }
 
-.menu-btn:active {
+.okey-menu-btn:active {
   transform: scale(0.97);
 }
 
-.menu-btn:disabled {
+.okey-menu-btn:disabled {
   opacity: 0.42;
   cursor: not-allowed;
 }
 
-.menu-btn:not(:disabled):hover {
+.okey-menu-btn:not(:disabled):hover {
   border-color: rgba(217, 180, 91, 0.5);
   background: rgba(217, 180, 91, 0.08);
 }
 
-.menu-btn-primary {
+.okey-menu-btn-primary {
   border-color: rgba(217, 180, 91, 0.55);
   background: linear-gradient(180deg, #d9b45b, #a87b22);
   color: #231803;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
-.menu-btn-primary:not(:disabled):hover {
+.okey-menu-btn-primary:not(:disabled):hover {
   background: linear-gradient(180deg, #e7c673, #b88a2b);
 }
 
@@ -266,8 +266,8 @@ body.is-paused .app {
     margin: 8px 0;
   }
 
-  .menu-actions .menu-btn-primary,
-  .menu-actions .menu-btn:first-child {
+  .menu-actions .okey-menu-btn-primary,
+  .menu-actions .okey-menu-btn:first-child {
     grid-column: 1 / -1;
   }
 
@@ -275,7 +275,7 @@ body.is-paused .app {
     display: contents;
   }
 
-  .menu-actions .menu-btn {
+  .menu-actions .okey-menu-btn {
     min-height: 38px;
     font-size: 12px;
   }

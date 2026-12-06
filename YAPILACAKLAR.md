@@ -3,8 +3,8 @@
 Bu dosya projenin **tek açık iş listesidir**. Bir madde kapandığında buradan
 "Kapalı Maddeler" bölümüne taşınır. Her aşama sonunda güncellenir.
 
-**Son güncelleme:** 4dhotfix teslim edildi (Zen/Firefox menü sıkışması)
-**Güncel sürüm:** `patch4dhotfix/index.html`
+**Son güncelleme:** 4dhotfix2 / **v0.4.5** yayınlandı (AdGuard `.menu-btn` çakışması + favicon)
+**Güncel sürüm:** `patch4dhotfix2/index.html` — **v0.4.5** (SemVer; bkz. `docs/SURUMLEME.md`)
 
 ---
 
@@ -39,6 +39,7 @@ Bu dosya projenin **tek açık iş listesidir**. Bir madde kapandığında burad
 | ├ **4c — Ayarlar + kalıcı depolama** | ✅ **Bitti** |
 | ├ **4d — Sürükle-bırak çekirdeği** | ✅ **Bitti** |
 | ├ **4dhotfix — `dvh` menü sıkışması** | ✅ **Bitti** |
+| ├ **4dhotfix2 — AdGuard `.menu-btn` + favicon (v0.4.5)** | ✅ **Bitti** |
 | ├ 4e — S1 + G9 + sürükleyerek bitiş + düğme emekliliği | ⏳ **Sıradaki** |
 | ├ 4c — Ayarlar + depolama (`storage.js`) | ⏳ |
 | ├ 4d — Sürükle-bırak çekirdeği | ⏳ |
@@ -395,6 +396,7 @@ regresyon **31/31 · 28/28 · 11/11**; API 37 / OkeyGame 101.
 | 4c | Ayarlar + `storage.js` (oyuncu adı, hız, kontrast, ses) | ✅ |
 | 4d | Sürükle-bırak çekirdeği (+ tıkla-seç alternatifi) | ✅ |
 | 4dhotfix | `dvh` → `vh` (menü/modal yükseklik) | ✅ |
+| 4dhotfix2 | AdGuard sınıf çakışması + favicon (v0.4.5) | ✅ |
 | 4e | S1 dizilimden açma + G9 + sürükleyerek bitiş + düğme emekliliği | ⏳ sıradaki |
 | 4f | Klavye/odak/aria + onboarding + portre uyarısı | ⏳ |
 | 4g | Oturum kaydı / “Devam Et” | ⏳ |
@@ -491,10 +493,24 @@ yeni `45-drag.js`, `24-drag.css`.
 **Doğrulama:** tüm paketler geçti (core 19, layout 8, menu 26, settings 24, drag 13, perf 13);
 2560×1440 + resize sonrası kart 460×324, 5 düğme görünür.
 
+### 4dhotfix2 — AdGuard `.menu-btn` çakışması + favicon ✅ BİTTİ (v0.4.5)
+
+> `patch4dhotfix2/` (`patch4dhotfix` kopyası). Yeni sürümleme: **v0.4.5**.
+
+| Sorun | Çözüm |
+| --- | --- |
+| AdGuard “Web Annoyances Ultrallist”, `github.io` üzerinde `.menu-btn` sınıfına `position: absolute !important` uyguluyordu | Sınıf **`.okey-menu-btn`** olarak yeniden adlandırıldı (index 12, 22-menu 11, 23-ayarlar 1) |
+| 5 düğme aynı noktaya yığılıyor, `.menu-actions` yüksekliği 0 oluyordu | AdGuard kuralı artık eşleşmiyor |
+| `favicon.ico` 404 | `favicon.svg` + `favicon.ico` + `apple-touch-icon.png`, `<link rel="icon">` |
+
+**Değişen/eklenen:** `index.html`, `22-menu.css`, `23-ayarlar.css` + 3 favicon dosyası.
+**Test:** menu **33/33** (AdGuard kuralı birebir enjekte edilerek), diğer tüm paketler geçti.
+
 ## 4. Kapalı maddeler (arşiv)
 
 | # | Madde | Nerede kapandı | Kanıt |
 | --- | --- | --- | --- |
+| **4dhotfix2** | **AdGuard `.menu-btn` çakışması + favicon (v0.4.5)** | **4dhotfix2** | menu 33/33 (kural enjeksiyonu), tüm paketler; canlı doğrulama |
 | **4dhotfix** | **`dvh` menü sıkışması (Zen/Firefox)** | **4dhotfix** | 3 CSS dosyası; tüm testler + 2560×1440 resize kontrolü |
 | **4d** | **Sürükle-bırak çekirdeği + tıkla-seç alternatifi** | **4d** | drag 13/13; reorder/per/çift/çöp/geri bırak/iptal/dokunma |
 | **4c** | **Ayarlar + kalıcı depolama** | **4c** | ayarlar 24/24, core 19/19, layout 8/8, menu 26/26, perf 13/13 |

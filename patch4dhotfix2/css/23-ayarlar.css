@@ -129,7 +129,7 @@ html.is-high-contrast .you-count {
 }
 
 html.is-high-contrast .btn,
-html.is-high-contrast .menu-btn,
+html.is-high-contrast .okey-menu-btn,
 html.is-high-contrast .tool-btn {
   border-color: rgba(255, 255, 255, 0.65);
 }
