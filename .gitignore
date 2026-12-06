@@ -1,0 +1,13 @@
+# Test araçları (Chromium ~458 MB; GitHub dosya sınırı)
+test-tools/
+
+# Üretilen test çıktıları
+tests/artifacts/
+
+# Push anahtarı (asla commit edilmez)
+.deploy/
+
+# Sistem / geçici
+*.log
+.DS_Store
+Thumbs.db
