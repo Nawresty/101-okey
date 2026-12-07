@@ -1,0 +1,36 @@
+/* ==========================================================
+   101 Okey — 26-diag.css (v0.6.1)
+   Yalnızca ?diag=1 ile görünen teşhis paneli.
+   ========================================================== */
+.diag-panel {
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+  z-index: 200;
+  max-width: min(420px, 92vw);
+  padding: 8px 10px;
+  border: 1px solid rgba(217, 180, 91, 0.5);
+  border-radius: 8px;
+  background: rgba(2, 12, 8, 0.9);
+  color: #f4ecd8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  line-height: 1.45;
+  pointer-events: auto;
+}
+
+.diag-panel .diag-body {
+  margin: 0 0 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.diag-panel .diag-copy {
+  padding: 3px 10px;
+  border: 1px solid rgba(217, 180, 91, 0.6);
+  border-radius: 6px;
+  background: rgba(217, 180, 91, 0.16);
+  color: #f4ecd8;
+  font: inherit;
+  cursor: pointer;
+}

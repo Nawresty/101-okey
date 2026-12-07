@@ -50,8 +50,8 @@ with sync_playwright() as p:
         api: window.OkeyGame.prefersReducedMotion(), dur: window.OkeyGame.flipDurations.move})""")
     chk("reduced: attr+class+API", red['attr'] == 'reduced' and red['cls'] and red['api'], red)
     chk("reduced: DUR 0", red['dur'] == 0, red['dur'])
-    pg.select_option('#setMotion', 'system'); pg.wait_for_timeout(150)
-    chk("sistem: geri alındı", pg.evaluate("() => !document.documentElement.classList.contains('no-anim')"))
+    pg.select_option('#setMotion', 'on'); pg.wait_for_timeout(150)
+    chk("açık: geri alındı", pg.evaluate("() => !document.documentElement.classList.contains('no-anim')"))
 
     print("\n[5] Görsel tercihler + sıfırla")
     pg.select_option('#setTileSize', 'large'); pg.check('#setContrast'); pg.wait_for_timeout(150)
@@ -95,7 +95,7 @@ with sync_playwright() as p:
     pg = dismiss_onboarding(ctx.new_page())
     pg.goto(BASE_URL, wait_until='load'); pg.wait_for_timeout(300)
     pg.evaluate("""() => localStorage.setItem('okey.settings.v1',
-        JSON.stringify({version:1, name:'Sen', animSpeed:'normal', motion:'system',
+        JSON.stringify({version:1, name:'Sen', animSpeed:'normal', motion:'on',
                         tileSize:'large', contrast:true, sound:true}))""")
     ok = 0
     for w, h in VPS:

@@ -47,7 +47,13 @@ Tümü AA eşiğinin üzerinde. Ek olarak 4c’deki **yüksek kontrast** ayarı
 
 ## Görsel / motor
 
-- `prefers-reduced-motion` tüm katmanlarda (3c-1, 3c-4, 4c, 4f).
+- **Hareket politikası (v0.6.1):** Animasyonlar **işletim sistemi** tercihine bağlı
+  değildir; OS "hareketi azalt" açık olsa bile oyun animasyonları çalışır.
+  Kapatma yalnızca **Ayarlar → Hareket: Azalt** ile yapılır (varsayılan: Açık).
+  CSS'teki eski `prefers-reduced-motion` blokları `html.motion-reduced` sınıfına
+  çevrildi. OS azalt açıksa bir kez bilgi toast'ı gösterilir.
+  > A11y notu: Bu, "azalt" tercihine saygıyı kullanıcı ayarına devretmek anlamına gelir;
+  > duyarlı kullanıcılar ayardan tek dokunuşla kapatabilir.
 - Yüksek kontrast ayarı (4c) + işlek taşta renk dışı işaret.
 - Dokunma hedefleri: `.okey-btn` ve `.icon-btn` en az 44 px yükseklik.
 

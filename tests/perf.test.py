@@ -63,18 +63,23 @@ with sync_playwright() as p:
     chk("throttle altinda animasyon tamamlandi", tfin == 0, tfin)
     cdp.send('Emulation.setCPUThrottlingRate', {'rate': 1})
 
-    print("\n[4] prefers-reduced-motion")
-    pg.emulate_media(reduced_motion="reduce")
+    print("\n[4] Hareketi azalt (uygulama ayarı)")
+    # v0.6.1: OS tercihi animasyonları kapatmaz; kapatma uygulama ayarındadır.
+    pg.evaluate("""() => localStorage.setItem('okey.settings.v1', JSON.stringify(
+        {version:1, name:'Sen', animSpeed:'normal', motion:'reduced',
+         tileSize:'normal', contrast:false, sound:true}))""")
     pg.reload(wait_until='load')
     pg.wait_for_timeout(1200)
-    red = pg.evaluate("() => ({mq: matchMedia('(prefers-reduced-motion: reduce)').matches, api: window.OkeyGame.prefersReducedMotion()})")
-    chk("medya sorgusu + API", red['mq'] and red['api'], red)
+    red = pg.evaluate("""() => ({api: window.OkeyGame.prefersReducedMotion(),
+        cls: document.documentElement.classList.contains('motion-reduced'),
+        dur: window.OkeyGame.flipDurations.move})""")
+    chk("uygulama ayarı: azalt", red['api'] and red['cls'], red)
+    chk("azalt: DUR 0", red['dur'] == 0, red['dur'])
     pg.evaluate("() => window.__okeyDebug.startRound()")
     pg.wait_for_timeout(700)
     rfin = pg.evaluate(FINITE)
-    chk("reduce modda sonlu animasyon yok", rfin == 0, rfin)
+    chk("azalt modda sonlu animasyon yok", rfin == 0, rfin)
     pg.click('#rulesBtn'); pg.wait_for_timeout(120)
-    t0 = pg.evaluate("() => performance.now()")
     pg.click('#closeRulesX')
     hidden = pg.evaluate("() => document.getElementById('rulesModal').hidden")
     chk("modal aninda kapandi", hidden is True)

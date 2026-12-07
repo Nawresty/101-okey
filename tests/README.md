@@ -26,7 +26,8 @@ git’e girmez (458 MB). Yoksa **otomatik kurulum yapılmaz**; kullanıcıya sor
 | `drag.test.py` | Sürükle-bırak: reorder, per, çift, çöp, geri bırak, iptal, dokunma |
 | `rack.test.py` | v0.5.0: dizilimden açma (S1), canlı puan (G9), sürükleyerek bitiş, düğme emekliliği |
 | `a11y.test.py` | v0.6.0: seçim, touch-action, bağlam menüsü, klavye, odak tuzağı, aria-live, namespace, portre, rehber (35 kontrol) |
-| `perf.test.py` | 60 FPS, uzun animasyon zinciri, CPU throttle 4×, reduce-motion |
+| `motion.test.py` | v0.6.1: OS reduce animasyonu kapatmaz, yandan alma animasyonu, `?diag=1` |
+| `perf.test.py` | 60 FPS, uzun animasyon zinciri, CPU throttle 4×, uygulama 'azalt' modu |
 
 Ortak yardımcılar: [`lib/common.py`](lib/common.py) (`VERSION`, `BASE_URL`, `chk`).
 

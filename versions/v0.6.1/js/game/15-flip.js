@@ -1,0 +1,264 @@
+/* ==========================================================
+   game/15-flip.js — FLIP animasyon motoru
+   ----------------------------------------------------------
+   First  : render oncesi taslarin ekran konumlarini kaydet
+   Last   : render sonrasi ayni taslarin yeni konumunu oku
+   Invert : yeni konumdaki tasa eski konumuna goturen ters transform
+   Play   : transform'u sifira animasyonla gotur
+
+   Sadece `transform` ve `opacity` animasyonlanir (GPU).
+   `prefers-reduced-motion: reduce` -> hic animasyon yok.
+   ========================================================== */
+(() => {
+  'use strict';
+  const N = (window.OkeyGame = window.OkeyGame || {});
+
+  /* Sinematik sureler (ms) */
+  const DUR = {
+    deal: 340,        // desteden istakaya dagitim (tas basina)
+    dealStagger: 36,  // dagitimda taslar arasi gecikme
+    move: 400,        // bir yerden bir yere (atma, isleme, takas)
+    enter: 430,       // yeni tas belirme (cekilen tas)
+    exit: 260,        // kaybolan tas (hayalet ucusu)
+    fade: 240,        // konum degistirmeyen yeni tas
+  };
+
+  /* Yumusak, hafif yayli easing */
+  const EASE = 'cubic-bezier(0.22, 0.9, 0.28, 1)';
+  const EASE_IN = 'cubic-bezier(0.4, 0, 0.9, 0.6)';
+
+  let reducedQuery = null;
+
+  function prefersReduced() {
+    /* v0.6.1: Animasyonlar artık İŞLETİM SİSTEMİ tercihine bağlı değil.
+       Yalnızca uygulama içi "Hareketi azalt" ayarı kapatır.
+       (OS'te "hareketleri kaldır" açık olsa bile oyun animasyonları çalışır.) */
+    return N.motionSetting === 'reduced';
+  }
+
+  function centerOf(rect) {
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  }
+
+  /* Kaynak belirteci -> DOMRect
+     Kabul edilenler: Element | DOMRect | null */
+  function rectOf(source) {
+    if (!source) return null;
+    if (typeof source.getBoundingClientRect === 'function') {
+      return source.getBoundingClientRect();
+    }
+    if (typeof source.left === 'number' && typeof source.width === 'number') {
+      return source;
+    }
+    return null;
+  }
+
+  /* Tum taslarin konumunu topla (render ONCESI) */
+  function captureTiles() {
+    const map = new Map();
+    if (prefersReduced()) return map;
+    const nodes = document.querySelectorAll('[data-tile-id]');
+    for (const el of nodes) {
+      const id = el.dataset.tileId;
+      if (!id) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) continue;
+      if (!map.has(id)) map.set(id, rect);
+    }
+    return map;
+  }
+
+  /* Animasyonu calistir (render SONRASI)
+     opts:
+       from       : yeni taslarin geldigi kaynak (deste / koltuk / cop)
+       to         : kaybolan taslarin gittigi hedef (cop kutusu)
+       duration   : hareket suresi
+       stagger    : yeni taslar arasi gecikme (dagitim icin)
+       maxStagger : toplam stagger ust siniri
+       noFade     : kaynaksiz yeni taslari animasyonlama
+       scale      : tas boyutu degisimini de animasyonla
+                    (istakadan masaya gecis: 40px -> ~15px)
+     Donus: animasyonlanan tas sayisi */
+  function playTiles(first, opts = {}) {
+    if (prefersReduced()) return 0;
+
+    const fromRect = rectOf(opts.from);
+    const toRect = rectOf(opts.to);
+    const dur = opts.duration || DUR.move;
+    const stagger = opts.stagger || 0;
+    const maxStagger = opts.maxStagger || 900;
+    const noFade = !!opts.noFade;
+    const useScale = !!opts.scale;
+
+    let animated = 0;
+    let order = 0;
+    const seen = new Set();
+    const nodes = document.querySelectorAll('[data-tile-id]');
+
+    for (const el of nodes) {
+      /* v0.6.1 DÜZELTME: "Geri Bırak" mini kopyası da data-tile-id taşır ve
+         DOM'da ıstakadan ÖNCE gelir. Bu yüzden aynı kimlikteki asıl ıstaka taşı
+         animasyonsuz kalıyordu (taş "aniden beliriyor"). Mini kopya atlanır. */
+      if (el.closest('.return-taken')) continue;
+      const id = el.dataset.tileId;
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+
+      const last = el.getBoundingClientRect();
+      if (last.width === 0 && last.height === 0) continue;
+
+      const prev = first.get(id);
+      let frames = null;
+      let delay = 0;
+      let easing = EASE;
+      let duration = dur;
+
+      if (prev) {
+        /* --- Var olan tas: yer degistirdi mi? ---
+           Merkez farki kullanilir: transform-origin 'center' oldugu icin
+           olcekleme merkezi sabit tutar, boylece translate + scale
+           ayni karede dogru baslangic noktasini verir. */
+        const pc = centerOf(prev);
+        const lc = centerOf(last);
+        const dx = pc.x - lc.x;
+        const dy = pc.y - lc.y;
+
+        let sx = 1;
+        let sy = 1;
+        if (useScale && last.width > 0 && last.height > 0) {
+          // Asiri sapmalari sinirla (ornek: 4x buyume/kuculme)
+          sx = Math.min(Math.max(prev.width / last.width, 0.25), 4);
+          sy = Math.min(Math.max(prev.height / last.height, 0.25), 4);
+        }
+
+        const moved = Math.abs(dx) >= 0.75 || Math.abs(dy) >= 0.75;
+        const scaled = Math.abs(sx - 1) > 0.02 || Math.abs(sy - 1) > 0.02;
+        if (!moved && !scaled) {
+          order += 1;
+          continue; // yerinde duruyor
+        }
+
+        frames = [
+          { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+          { transform: 'translate(0px, 0px) scale(1, 1)' },
+        ];
+        delay = Math.min(order * 6, 120);
+      } else if (fromRect) {
+        /* --- Yeni tas: kaynaktan ucarak gelsin ---
+           Gecikme boyunca TAMAMEN gorunmez (fill: backwards ilk kareyi tutar),
+           boylece destede hayalet tas yigilmasi olmaz. */
+        const from = centerOf(fromRect);
+        const to = centerOf(last);
+        const dx = from.x - to.x;
+        const dy = from.y - to.y;
+        frames = [
+          { transform: `translate(${dx}px, ${dy}px) scale(0.6)`, opacity: '0' },
+          { transform: 'translate(0px, 0px) scale(1)', opacity: '1' },
+        ];
+        delay = stagger ? Math.min(order * stagger, maxStagger) : Math.min(order * 6, 120);
+      } else if (!noFade) {
+        /* --- Yeni tas, kaynak yok: yumusak belir --- */
+        frames = [
+          { opacity: '0', transform: 'scale(0.9)' },
+          { opacity: '1', transform: 'scale(1)' },
+        ];
+        duration = DUR.fade;
+        delay = Math.min(order * 6, 120);
+      }
+
+      if (!frames) {
+        order += 1;
+        continue;
+      }
+
+      try {
+        el.animate(frames, { duration, delay, easing, fill: 'backwards' });
+        animated += 1;
+      } catch (err) {
+        /* Web Animations desteklenmiyorsa sessizce gec */
+      }
+      order += 1;
+    }
+
+    /* --- Kaybolan taslar: hedefe dogru hayalet ucusu --- */
+    if (toRect) {
+      for (const [id, prevRect] of first) {
+        if (seen.has(id)) continue;
+        if (prevRect.width === 0 && prevRect.height === 0) continue;
+        animateGhost(prevRect, toRect, opts.ghostClass);
+        animated += 1;
+      }
+    }
+
+    noteAnimations(animated, dur);
+    return animated;
+  }
+
+  /* Disa acilan: tek bir "ucan tas" kopyasi.
+     AI'nin desteden cekmesi (deste -> koltuk) veya cope atmasi
+     (koltuk -> cop) icin kullanilir; taş DOM'da hic gorunmez.
+     from / to: Element | DOMRect. */
+  function flyGhost(from, to, opts = {}) {
+    if (prefersReduced()) return false;
+    const fromRect = rectOf(from);
+    const toRect = rectOf(to);
+    if (!fromRect || !toRect) return false;
+    if (fromRect.width === 0 || toRect.width === 0) return false;
+    animateGhost(fromRect, toRect, opts.className);
+    return true;
+  }
+
+  /* Kaybolan tas icin gecici bir kopya uc..
+     Gercek DOM'a dokunmaz; isi bitince kendini siler. */
+  function animateGhost(fromRect, toRect, className) {
+    if (prefersReduced()) return;
+
+    const ghost = document.createElement('div');
+    ghost.className = `flip-ghost ${className || ''}`.trim();
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.style.left = `${fromRect.left}px`;
+    ghost.style.top = `${fromRect.top}px`;
+    ghost.style.width = `${fromRect.width}px`;
+    ghost.style.height = `${fromRect.height}px`;
+    document.body.appendChild(ghost);
+
+    const from = centerOf(fromRect);
+    const to = centerOf(toRect);
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+
+    const anim = ghost.animate(
+      [
+        { transform: 'translate(0px, 0px) scale(1)', opacity: '0.95' },
+        { transform: `translate(${dx}px, ${dy}px) scale(0.5)`, opacity: '0' },
+      ],
+      { duration: DUR.exit, easing: EASE_IN, fill: 'forwards' },
+    );
+
+    const cleanup = () => ghost.remove();
+    anim.addEventListener('finish', cleanup);
+    anim.addEventListener('cancel', cleanup);
+    // Emniyet: animasyon olayi gelmezse yine de temizle
+    window.setTimeout(cleanup, DUR.exit + 150);
+  }
+
+  /* --- Disa acilan yardimcilar --- */
+  /* v0.6.1: teşhis/test için animasyon istatistikleri */
+  const animStats = { lastCount: 0, lastDuration: 0, lastAt: 0, total: 0 };
+  function noteAnimations(count, duration) {
+    animStats.lastCount = count;
+    animStats.lastDuration = duration;
+    animStats.lastAt = Date.now();
+    animStats.total += count;
+  }
+
+  Object.assign(N, {
+    animStats: () => ({ ...animStats }),
+    noteAnimations,
+    flipDurations: DUR,
+    prefersReducedMotion: prefersReduced,
+    captureTiles,
+    playTiles,
+    flyGhost,
+  });
+})();

@@ -89,6 +89,28 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] 8 ekran yerleşimi değişmedi; mobil dokunma ve masaüstü fare ile elle test
 - [x] Ekran okuyucu ile tek el provası; klavye ile baştan sona bir el
 
+## 4f.1 — v0.6.1 ✅ (animasyon anahtarı + teşhis)
+
+- [x] Animasyonlar OS `prefers-reduced-motion` tercihinden ayrıldı (uygulama ayarı belirleyici)
+- [x] `motion: system` → `on` göçü; CSS reduce blokları `html.motion-reduced`
+- [x] Yandan alma/desteden çekme animasyonu garantisi (mini kopya FLIP çakışması düzeltildi)
+- [x] `?diag=1` paneli + `animStats()` + `tests/motion.test.py`
+
+## 4f.2 — v0.6.2 ⏳ (genel performans)
+
+- [ ] CSS ağırlığı: `backdrop-filter`, 6 katman gölge, 5 gradient sadeleştirme
+- [ ] `contain: layout paint` ile boyama alanı daraltma
+- [ ] `render()` diff (meldis satırları) ve taş yeniden kullanımı
+- [ ] FLIP okuma/yazma ayrımı, stagger bütçesi
+- [ ] Mobil profil ölçümü: 740×360 CPU 4× p95 < 33 ms
+
+## 4f.3 — v0.6.3 ⏳ (mobil sürükleme)
+
+- [ ] Dokunmada sürükleme başlatma (8 px eşik) + pointer capture
+- [ ] `lostpointercapture` / `pointercancel` iptali
+- [ ] Sürükleme sırasında `touch-action: none` (oyun yüzeyi), jest çakışmaları
+- [ ] `tests/touch.test.py`
+
 ## 4g — v0.7.0
 
 - [ ] Oyun durumu serileştirme + otomatik kayıt (her hamle + çıkış)

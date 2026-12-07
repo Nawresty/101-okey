@@ -1,0 +1,100 @@
+"""v0.6.1 — animasyon anahtarı, yandan alma animasyonu, teşhis paneli."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
+from common import URL, chk, RES, dismiss_onboarding
+from playwright.sync_api import sync_playwright
+
+SETUP = """(o) => { const D = __okeyDebug, E = D.engine, t = (c, n) => E.makeTile(c, n);
+  D.clearTimers(); const st = D.state;
+  st.over = false; st.phase = 'draw'; st.turn = 0; st.paused = false; st.started = true;
+  st.okey = { color: 'black', num: 13 }; st.gosterge = t('black', 12);
+  st.players.forEach((p) => { p.opened = false; p.openedType = null;
+    p.hand = [t('yellow', 1)]; p.score = 0; });
+  st.players[0].hand = [t('blue', 4), t('blue', 5), t('blue', 6)];
+  st.takenFromDiscard = null;
+  st.discards = [[],[t('red', 7)],[],[]];
+  st.deck = []; for (let i = 0; i < 24; i += 1) st.deck.push(t('green', 1 + (i % 13)));
+  D.arrangeRack('runs'); D.refreshPlans(); D.render();
+}"""
+
+with sync_playwright() as p:
+    b = p.chromium.launch(headless=True, args=['--no-sandbox'])
+
+    print("\n[1] OS 'hareketi azalt' animasyonları kapatmaz")
+    pg = dismiss_onboarding(b.new_page(viewport={'width': 1366, 'height': 768}))
+    pg.emulate_media(reduced_motion='reduce')
+    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(URL, wait_until='load'); pg.wait_for_timeout(1400)
+    pg.evaluate("() => { __okeyDebug.clearTimers(); __okeyDebug.setDelays(0, 0, 0); }")
+    o1 = pg.evaluate("""() => ({ os: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        app: window.OkeyGame.motionSetting,
+        api: window.OkeyGame.prefersReducedMotion(),
+        dur: window.OkeyGame.flipDurations.move })""")
+    chk("OS reduce açık", o1['os'], o1)
+    chk("uygulama 'on'", o1['app'] == 'on', o1)
+    chk("API reduced değil", o1['api'] is False, o1)
+    chk("DUR > 0 (animasyon açık)", o1['dur'] > 0, o1['dur'])
+
+    print("\n[2] Yandan alma: kaynaktan uçuş animasyonu")
+    pg.evaluate(SETUP, {}); pg.wait_for_timeout(200)
+    pg.evaluate("() => window.OkeyGame.humanDraw('discard')")
+    pg.wait_for_timeout(120)
+    a1 = pg.evaluate("""() => ({ stats: window.OkeyGame.animStats(),
+        running: document.getAnimations().length })""")
+    chk("animasyon sayacı arttı", a1['stats']['lastCount'] >= 1, a1['stats'])
+    chk("süre >= 180 ms", a1['stats']['lastDuration'] >= 180, a1['stats']['lastDuration'])
+    chk("çalışan animasyon var", a1['running'] >= 1, a1['running'])
+    # yeni taşın ilk karesi kaynağa yakın mı? (transform animasyonu)
+    start = pg.evaluate("""() => { const el = [...document.querySelectorAll('.rack-slot .tile')]
+        .find((n) => n.getAnimations().length); if (!el) return null;
+        const anim = el.getAnimations()[0];
+        return { has: !!anim, transform: getComputedStyle(el).transform }; }""")
+    chk("taşta transform animasyonu", bool(start and start['has']), start)
+
+    print("\n[3] Desteden çekme: animasyon garantisi")
+    pg.evaluate(SETUP, {}); pg.wait_for_timeout(200)
+    pg.evaluate("() => window.OkeyGame.humanDraw('deck')")
+    pg.wait_for_timeout(120)
+    d1 = pg.evaluate("() => window.OkeyGame.animStats()")
+    chk("desteden çekme animasyonlu", d1['lastCount'] >= 1 and d1['lastDuration'] >= 180, d1)
+
+    print("\n[4] Uygulama 'Azalt' gerçekten kapatır")
+    pg.evaluate("""() => localStorage.setItem('okey.settings.v1', JSON.stringify(
+        {version:1, name:'Sen', animSpeed:'normal', motion:'reduced',
+         tileSize:'normal', contrast:false, sound:true}))""")
+    pg.reload(wait_until='load'); pg.wait_for_timeout(1200)
+    pg.evaluate("() => { __okeyDebug.clearTimers(); __okeyDebug.setDelays(0, 0, 0); }")
+    r1 = pg.evaluate("""() => ({ api: window.OkeyGame.prefersReducedMotion(),
+        cls: document.documentElement.classList.contains('motion-reduced'),
+        dur: window.OkeyGame.flipDurations.move })""")
+    chk("azalt: API + sınıf", r1['api'] and r1['cls'], r1)
+    chk("azalt: DUR 0", r1['dur'] == 0, r1['dur'])
+    pg.evaluate(SETUP, {}); pg.wait_for_timeout(150)
+    pg.evaluate("() => window.OkeyGame.humanDraw('discard')")
+    pg.wait_for_timeout(150)
+    chk("azalt: animasyon yok", pg.evaluate("() => window.OkeyGame.animStats().lastCount") == 0)
+    pg.evaluate("""() => localStorage.setItem('okey.settings.v1', JSON.stringify(
+        {version:1, name:'Sen', animSpeed:'normal', motion:'on',
+         tileSize:'normal', contrast:false, sound:true}))""")
+    chk("JS hatası yok [1-4]", not errs, errs[:2])
+    pg.close()
+
+    print("\n[5] Teşhis paneli yalnızca ?diag=1")
+    pg = dismiss_onboarding(b.new_page(viewport={'width': 1366, 'height': 768}))
+    pg.goto(URL, wait_until='load'); pg.wait_for_timeout(800)
+    chk("diag yokken panel yok", pg.evaluate("() => !document.querySelector('.diag-panel')"))
+    pg.goto(URL + '&diag=1', wait_until='load'); pg.wait_for_timeout(900)
+    d = pg.evaluate("""() => { const el = document.querySelector('.diag-panel');
+        const snap = window.OkeyGame.diagSnapshot ? window.OkeyGame.diagSnapshot() : null;
+        return { panel: !!el, copy: !!document.querySelector('.diag-copy'),
+                 fields: snap ? Object.keys(snap) : [] }; }""")
+    chk("panel görünür", d['panel'], d)
+    chk("Kopyala düğmesi var", d['copy'])
+    for key in ['osReduceMotion', 'appMotion', 'animationsRunning', 'events', 'errors']:
+        chk(f"diag alanı: {key}", key in d['fields'], d['fields'])
+    pg.close()
+    b.close()
+
+print(f"\nSONUC: {sum(RES)}/{len(RES)}")
+raise SystemExit(0 if all(RES) else 1)

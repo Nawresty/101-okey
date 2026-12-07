@@ -5,6 +5,29 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.1] - 2026-12-07
+
+### Changed
+- **Animasyonlar işletim sistemi tercihinden ayrıldı.** OS "hareketi azalt" açık olsa
+  bile oyun animasyonları çalışır. Kapatma yalnızca uygulama içi
+  **Ayarlar → Hareket: Açık / Azalt** ile yapılır (varsayılan: Açık).
+- Eski `motion: 'system'` kaydı otomatik `'on'`a taşınır.
+- CSS'teki `prefers-reduced-motion` blokları `html.motion-reduced` sınıfına çevrildi;
+  yani tema geçişleri de OS tercihine değil uygulama ayarına bakar.
+- OS azalt açıkken bir kez bilgi toast'ı: "Sistem hareketi azaltıyor; oyun animasyonları açık."
+
+### Added
+- `?diag=1` teşhis paneli: OS/uygulama hareket tercihi, FPS, çalışan animasyon sayısı,
+  son dokunma olayları, hatalar; **Kopyala** düğmesi + `OkeyGame.diagSnapshot()`.
+- `OkeyGame.animStats()` ve `noteAnimations()` — animasyon sayısı/süresi ölçümü.
+- `tests/motion.test.py` (21 kontrol).
+
+### Fixed
+- **Yandan alınan taşın animasyonu çalışmıyordu.** FLIP, `data-tile-id` çakışması
+  nedeniyle önce "Geri Bırak" mini kopyasını canlandırıyor, asıl ıstaka taşını
+  atlıyordu (taş "aniden beliriyordu"). Mini kopya FLIP'ten çıkarıldı.
+- Çekilen taşın uçuşu artık **en az 180 ms**; kaynak ölçülemezse ıstakaya düşer.
+
 ## [v0.6.0] - 2026-12-07
 
 ### Added
