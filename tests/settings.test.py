@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
-from common import BASE_URL, chk, RES
+from common import BASE_URL, chk, RES, dismiss_onboarding
 from playwright.sync_api import sync_playwright
 
 VPS = [(844,390),(568,320),(932,430),(740,360),(1024,768),(1366,768),(1920,1080),(896,414)]
@@ -13,7 +13,7 @@ with sync_playwright() as p:
 
     print("\n[1] Menüden ayarlar")
     ctx = b.new_context(viewport={'width': 1366, 'height': 768})
-    pg = ctx.new_page(); errs = []
+    pg = dismiss_onboarding(ctx.new_page()); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE_URL, wait_until='load'); pg.wait_for_timeout(500)
     chk("depolama kullanılabilir", pg.evaluate("() => window.OkeyStorage.isPersistent()"))
@@ -67,7 +67,7 @@ with sync_playwright() as p:
 
     print("\n[6] Bozuk depo → varsayılan")
     ctx = b.new_context(viewport={'width': 844, 'height': 390})
-    pg = ctx.new_page(); e2 = []
+    pg = dismiss_onboarding(ctx.new_page()); e2 = []
     pg.on('pageerror', lambda e: e2.append(str(e)))
     pg.goto(BASE_URL, wait_until='load'); pg.wait_for_timeout(300)
     pg.evaluate("() => localStorage.setItem('okey.settings.v1', '{bozuk')")
@@ -79,7 +79,7 @@ with sync_playwright() as p:
     print("\n[7] Depolama engelli → bellek içi")
     ctx = b.new_context(viewport={'width': 844, 'height': 390})
     ctx.add_init_script("Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('blocked'); } });")
-    pg = ctx.new_page(); e3 = []
+    pg = dismiss_onboarding(ctx.new_page()); e3 = []
     pg.on('pageerror', lambda e: e3.append(str(e)))
     pg.goto(BASE_URL, wait_until='load'); pg.wait_for_timeout(500)
     chk("kalıcı değil", pg.evaluate("() => !window.OkeyStorage.isPersistent()"))
@@ -92,14 +92,14 @@ with sync_playwright() as p:
 
     print("\n[8] Büyük taş + kontrast: 8 ekran taşma")
     ctx = b.new_context()
-    pg = ctx.new_page()
+    pg = dismiss_onboarding(ctx.new_page())
     pg.goto(BASE_URL, wait_until='load'); pg.wait_for_timeout(300)
     pg.evaluate("""() => localStorage.setItem('okey.settings.v1',
         JSON.stringify({version:1, name:'Sen', animSpeed:'normal', motion:'system',
                         tileSize:'large', contrast:true, sound:true}))""")
     ok = 0
     for w, h in VPS:
-        q = ctx.new_page(); q.set_viewport_size({'width': w, 'height': h})
+        q = dismiss_onboarding(ctx.new_page()); q.set_viewport_size({'width': w, 'height': h})
         e = []; q.on('pageerror', lambda x: e.append(str(x)))
         q.goto(BASE_URL, wait_until='load'); q.wait_for_timeout(450)
         d = q.evaluate("""() => { const de = document.documentElement;

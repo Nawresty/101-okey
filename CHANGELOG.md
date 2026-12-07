@@ -5,6 +5,34 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.0] - 2026-12-07
+
+### Added
+- **Klavye ile tam oyun:** ıstakada ok tuşları, `Enter`/`Space` seçim,
+  `D`/`A`/`I`/`S`/`P` kısayolları, `Esc` iptal; roving tabindex + `aria-pressed`.
+- **Modal odak tuzağı:** `Tab` pencere içinde döner, açılışta ilk öğe,
+  kapanışta odak açan düğmeye döner.
+- **`aria-live` duyuruları:** durum metni ve toast değişimleri kuyruklu + 900 ms
+  throttle ile okunur; `OkeyGame.announce`, `tableSummary` API’leri.
+- **İlk kullanım rehberi:** 3 adım (çek → diz/aç → at), bir kez gösterilir;
+  Ayarlar → “Tekrar göster”.
+- **Portre kapısı:** “Telefonu yatay çevir”; oyun duraklar, yatayda devam eder.
+- `docs/ERISILEBILIRLIK.md`, `tests/a11y.test.py` (35 kontrol).
+
+### Changed
+- **UI namespace:** arayüz sınıfları `okey-` önekiyle yeniden adlandırıldı
+  (`.okey-modal`, `.okey-btn`, `.okey-toast`, `.okey-menu-*`, `.okey-settings-*` …).
+- Dokunma hedefleri: `.okey-btn` / `.icon-btn` en az 44 px.
+- Odak halkası her yerde görünür (`:focus-visible`).
+
+### Fixed / Hardened
+- **Metin seçimi kapatıldı** (Kurallar ve “Nasıl Oynanır” dahil); yalnızca
+  form alanları seçilebilir.
+- iOS uzun basma menüsü (`-webkit-touch-callout`), metin imleci, hayalet
+  sürükleme, çift dokunma zoom’u, pull-to-refresh ve lastik bant engellendi.
+- Bağlam menüsü yalnızca oyun yüzeyinde engelli; sayfanın kalanında serbest.
+- Alt bar/ikon düğmelerinde 250 ms çift tetikleme kilidi.
+
 ## [v0.5.0] - 2026-12-07
 
 ### Added

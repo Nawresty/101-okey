@@ -264,7 +264,7 @@ with sync_playwright() as p:
 
     print("\n[13] Başlık ve sürüm")
     chk("jenerik başlık", pg.title() == '101 Okey · Oyna', pg.title())
-    chk("menüde sürüm v0.5.0", pg.evaluate("() => document.querySelector('.menu-version').textContent") == 'v0.5.0')
+    chk("menüde sürüm v0.6.0", pg.evaluate("() => document.querySelector('.okey-menu-version').textContent") == 'v0.6.0')
     chk("JS hatası yok", not errs, errs[:3])
 
     b.close()

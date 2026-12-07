@@ -2,12 +2,12 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
-from common import BASE_URL, URL, chk, RES
+from common import BASE_URL, URL, chk, RES, dismiss_onboarding
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True, args=['--no-sandbox'])
-    pg = b.new_page(viewport={'width': 1366, 'height': 768})
+    pg = dismiss_onboarding(b.new_page(viewport={'width': 1366, 'height': 768}))
     errs = []
     dialogs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -67,11 +67,11 @@ with sync_playwright() as p:
     vps = [(844,390),(568,320),(932,430),(740,360),(1024,768),(1366,768),(1920,1080),(896,414)]
     ok = 0
     for w, h in vps:
-        q = b.new_page(viewport={'width': w, 'height': h})
+        q = dismiss_onboarding(b.new_page(viewport={'width': w, 'height': h}))
         e = []; q.on('pageerror', lambda x: e.append(str(x)))
         q.goto(BASE_URL, wait_until='load'); q.wait_for_timeout(350)
         d = q.evaluate("""() => { const de = document.documentElement;
-          const card = document.querySelector('#startMenu .menu-card').getBoundingClientRect();
+          const card = document.querySelector('#startMenu .okey-menu-card').getBoundingClientRect();
           const btn = document.getElementById('menuNewBtn').getBoundingClientRect();
           return {ox: de.scrollWidth - de.clientWidth, oy: de.scrollHeight - de.clientHeight,
                   fits: card.bottom <= innerHeight + 1 && btn.width > 0 && btn.bottom <= innerHeight + 1}; }""")
@@ -101,13 +101,13 @@ with sync_playwright() as p:
     chk("maç özeti açıldı", pg2.evaluate("() => !document.getElementById('matchModal').hidden"))
     chk("sonuç modalı açılmadı", pg2.evaluate("() => document.getElementById('resultModal').hidden"))
     chk("el el tablo", pg2.evaluate("() => document.querySelectorAll('#matchTable tbody tr').length") >= 5)
-    chk("toplam satırı", pg2.evaluate("() => !!document.querySelector('.match-table tr.is-total')"))
+    chk("toplam satırı", pg2.evaluate("() => !!document.querySelector('.okey-match-table tr.is-total')"))
     pg2.click('#matchNewBtn'); pg2.wait_for_timeout(1200)
     chk("Yeni Maç sıfırlar", pg2.evaluate("() => [document.getElementById('matchModal').hidden, __okeyDebug.state.match.hand, __okeyDebug.state.matchHistory.length, __okeyDebug.state.players.every((p)=>p.score===0)]").__eq__([True, 1, 0, True]))
     chk("JS hatası yok", not errs and not e2, (errs[:2], e2[:2]))
 
     print("\n[9] AdGuard kural regresyonu (.menu-btn)")
-    pg3 = b.new_page(viewport={'width': 1366, 'height': 768})
+    pg3 = dismiss_onboarding(b.new_page(viewport={'width': 1366, 'height': 768}))
     e3 = []; pg3.on('pageerror', lambda e: e3.append(str(e)))
     pg3.goto(BASE_URL, wait_until='load'); pg3.wait_for_timeout(500)
     # Gerçek AdGuard kuralını birebir enjekte et (Web Annoyances Ultrallist):
@@ -119,7 +119,7 @@ with sync_playwright() as p:
         count: bs.length,
         positions: bs.map((b) => getComputedStyle(b).position),
         ys: new Set(bs.map((b) => Math.round(b.getBoundingClientRect().y))).size,
-        actsH: Math.round(document.querySelector('#startMenu .menu-actions').getBoundingClientRect().height),
+        actsH: Math.round(document.querySelector('#startMenu .okey-menu-actions').getBoundingClientRect().height),
         icons: [...document.querySelectorAll('link[rel="icon"]')].map((l) => l.getAttribute('href'))
       };
     }""")

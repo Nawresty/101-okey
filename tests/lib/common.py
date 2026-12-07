@@ -28,3 +28,13 @@ def chk(label, cond, extra=""):
     print(f"  {'OK ' if cond else 'XX '} {label}{(' -> ' + str(extra)) if extra else ''}")
     RES.append(bool(cond))
     return bool(cond)
+
+
+# v0.6.0: ilk kullanım rehberi testleri bloke etmesin
+ONB_DONE = "try { localStorage.setItem('okey.onboarding.v1', 'done'); } catch (e) {}"
+
+
+def dismiss_onboarding(page):
+    """Rehberi kalıcı olarak kapatılmış say (init script)."""
+    page.add_init_script(ONB_DONE)
+    return page

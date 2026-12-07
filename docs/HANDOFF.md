@@ -59,10 +59,11 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 /home/berkayk/Desktop/101 okey/
 ├── README.md · CHANGELOG.md · ROADMAP.md · LICENSE
 ├── versions/
-│   ├── CURRENT              # v0.5.0
+│   ├── CURRENT              # v0.6.0
 │   ├── v0.4.5/
 │   ├── v0.4.6/
-│   └── v0.5.0/              # güncel
+│   ├── v0.5.0/
+│   └── v0.6.0/              # güncel
 ├── docs/
 │   ├── HANDOFF.md · TEKNIK.md · YAYINLAMA.md · KURALLAR.txt
 │   ├── arsiv/KOD-INCELEME-4a.md
@@ -76,10 +77,10 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 └── .deploy/                 # (git dışı)
 ```
 
-### Güncel sürüm: `versions/v0.5.0/`
-- **53 dosya** — 4e: S1 + G9 + sürükleyerek bitiş + düğme emekliliği
+### Güncel sürüm: `versions/v0.6.0/`
+- **56 dosya** — 4f: erişilebilirlik + seçim/tıklama korumaları + portre + rehber + `okey-` namespace
 - `index.html` (384 satır) + `css/` (24) + `js/engine/` (9) + `js/game/` (16) + 3 favicon
-- **Yarım kalmış iş yok** — v0.5.0 = dizilimden açma (S1), canlı puan (G9), sürükleyerek bitiş.
+- **Yarım kalmış iş yok** — v0.6.0 = klavye/odak/`aria-live`, portre kapısı, onboarding, korumalar, namespace.
 - Pages: `versions/CURRENT` içeriği sitenin köküne kopyalanır.
 - Release: `v*` etiketinde `okey-vX.Y.Z.zip` + GitHub kaynak arşivleri.
 - Eski `patch*` sürümleri `arsiv/` altında (git’e dahil, Pages dışı).
@@ -101,7 +102,7 @@ Kurallar yalnızca bu oturumdaki kullanıcı talimatlarından ve `ROADMAP.md`'de
 
 ## 3. Dosya ve sembol haritası
 
-### 3.1 `index.html` — `versions/v0.5.0/index.html` (~395 satır)
+### 3.1 `index.html` — `versions/v0.6.0/index.html` (~430 satır; canlı bölge + portre + rehber)
 
 **Yükleme sırası KRİTİK** (klasik `<script>`, bağımlılık sırası):
 
@@ -601,28 +602,23 @@ Chromium: **159.0.8154.6** (headless shell). Gerçek ikili:
 > `esprima` import ediliyor; Chromium `--no-sandbox` ile başlatılıp sayfa açıldı.
 > Testler **env değişkeni olmadan** çalışır (`tests/run.sh` yerel yolları kullanır).
 
-### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (v0.5.0)
+### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (v0.6.0)
 
-Testler: `VERSION=v0.5.0 ./tests/run.sh` (varsayılan `versions/CURRENT`)
+Testler: `VERSION=v0.6.0 ./tests/run.sh` (varsayılan `versions/CURRENT`)
 
 | Paket | Kapsam | Sonuç |
 |---|---|---|
-| `tests/core.test.py` | Kurallar/akış + **global hata yakalama** | **19/19 GEÇTİ** |
-| `tests/menu.test.py` | **4b + 4dhotfix2:** menü, onaylar, maç özeti, 8 ekran, **AdGuard kuralı** | **33/33 GEÇTİ** |
-| `tests/settings.test.py` | **4c:** depolama, ad, hız, hareket, kontrast, bozuk depo, büyük taş 8 ekran | **24/24 GEÇTİ** |
-| `tests/drag.test.py` | **4d:** reorder, per, çift, çöp, geri bırak, iptal, tık, dokunma | **13/13 GEÇTİ** |
+| `tests/core.test.py` | Kurallar/akış + global hata yakalama | **20/20 GEÇTİ** |
+| `tests/rack.test.py` | S1, G9, sürükleyerek bitiş, düğme emekliliği, satır-sonu kuralı | **38/38 GEÇTİ** |
 | `tests/layout.test.py` | 8 ekran, 416 masa + 34 ıstaka yuvası | **8/8 GEÇTİ** |
+| `tests/menu.test.py` | Menü, onaylar, maç özeti, 8 ekran, AdGuard kuralı | **33/33 GEÇTİ** |
+| `tests/settings.test.py` | Depolama, ad, hız, hareket, kontrast, bozuk depo | **24/24 GEÇTİ** |
+| `tests/drag.test.py` | Sürükle-bırak: reorder, per, çift, çöp, iptal, dokunma | **15/15 GEÇTİ** |
+| `tests/a11y.test.py` | **4f:** seçim, touch-action, bağlam menüsü, klavye, odak tuzağı, `aria-live`, namespace, portre, rehber | **35/35 GEÇTİ** |
 | `tests/perf.test.py` | 60 FPS, uzun zincir, CPU throttle 4×, reduce-motion | **13/13 GEÇTİ** |
 
-**`core.test.py` kapsamı:** yükleme/API (37/~121), dağıtım 22/21, Seri Diz = Aç,
-çift açma, İşle→0→Geri Al (+101), okey takası, yandan-alış kuralları, deste sonu (`dry`),
-bitiş modalı, modal kapanışı, `window error` → toast.
-
-**Statik:** CSS 21 dosya **0 hata**; JS esprima **3 bilinen false-positive** (optional chaining).
-
-**Önceki fazların sonuçları (tarihsel):** 3c-5'te perf 13/13, reg 19/19; ondan önce
-`t2h` 43/43, `t3c3_r` 31/31, `reg2_r` 28/28, `th3c3_r` 11/11, `lay2h` 8/8 geçiyordu
-(betikler `/tmp` ile silindi; kapsamları `tests/` içinde yaşıyor).
+**Statik:** CSS 25 dosya **0 hata**; JS esprima **3 bilinen false-positive**
+(optional chaining; `99-bootstrap.js`, `70-melds-grid.js`, `10-tiles.js`).
 
 ### 8.3 Tam çıktılar (kritik satırlar)
 
@@ -1010,4 +1006,4 @@ kalacak; G9 `status` yanında; oyuncu adı ayarlanabilir (takım adı yok); otur
 
 ---
 
-*Bu belge **v0.5.0** (4e) sonrası güncellendi. Satır numaraları `versions/v0.5.0` içindir.*
+*Bu belge **v0.6.0** (4f) sonrası güncellendi. Satır numaraları `versions/v0.6.0` içindir.*

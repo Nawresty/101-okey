@@ -19,7 +19,7 @@ if [ ! -d "$ROOT/versions/$VERSION" ]; then
 fi
 
 fail=0
-for t in core rack layout menu settings drag perf; do
+for t in core rack layout menu settings drag a11y perf; do
   echo "########## $t ##########"
   python3 "$HERE/$t.test.py" || fail=$((fail+1))
 done
