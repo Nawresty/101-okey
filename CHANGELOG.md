@@ -5,6 +5,45 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.4] - 2026-12-07
+
+### Performance — tam ekran boyama maliyeti (asıl darboğaz)
+Ölçüm: `body` çuha dokusu (tam ekran `radial-gradient` + 7 px nokta deseni)
+**her repaint'te yeniden raster ediliyordu**. Sentetik tam ekran boyama:
+
+| Ölçüm (4× yavaşlatma) | v0.6.2 | v0.6.4 |
+|---|---|---|
+| S8 1161×485 tam ekran repaint | 33,3 ms | **16,7 ms** |
+| Masaüstü 2544×1394 tam ekran repaint | 166,7 ms | **66,7 ms** |
+| **Gerçek oyun, 400 kare (masaüstü)** | 108 kare >33 ms | **0 kare >33 ms** |
+| Gerçek oyun toplam süre (masaüstü) | 8.683 ms | **6.617 ms** (−24%) |
+
+- Çuha dokusu `body::before`'a taşındı: `position: fixed`, kendi kompozit
+  katmanı (`will-change: transform`) → bir kez raster edilir, içerik
+  repaint'lerinde yeniden boyanmaz. **Görsel kimlik aynı.**
+- **416 per yuvası:** `radial-gradient` + `inset box-shadow` → düz renk +
+  1 px kenarlık. Önceki durumda her ızgara boyamasında 416 gradient + 416
+  gölge yeniden raster ediliyordu.
+- **Taş gölgesi:** 8 px blur'lu katman kaldırıldı (50 taş × blur).
+  `text-shadow` kaldırıldı.
+- Masaya konmuş per taşları: 3 px blur → yalnız temas çizgisi.
+- `turn-dot`, isim plakası, per hedefi: blur'lu parlama → 1–2 px halka.
+- `.rack-area` vurgusu: 14 px blur → 2 px halka.
+
+### Fixed
+- **`?diag=1` "fps" alanı yanlış etiketlenmişti**: değerler kare **süresi**
+  (ms) idi. "6.1" aslında 164 fps demekti. Artık `fpsMedian`/`fpsP95` ayrı
+  veriliyor ve panel `kare med=16.7ms (60fps)` yazıyor.
+- LoAF/longtask sayaçları **oyun başında sıfırlanıyor**; sayfa yükleme
+  gürültüsü "oyun jank" gibi görünmüyor (1198 ms'lik değer ilk yüklemeden
+  geliyordu).
+
+### Added
+- `tests/bench_repaint.py` — tam ekran repaint maliyeti (S8 + masaüstü profili).
+- `tests/bench_paint.py` — bölge bazlı boyama maliyeti.
+- `tests/bench_gameplay.py` — gerçek oyun akışında 400 kare; drop sayısı.
+- `?diag=1` paneline `repaint≈Nms` satırı (tam ekran boyama maliyeti).
+
 ## [v0.6.3] - 2026-12-07
 
 ### Performance — "nabız" animasyonları compositor'a taşındı

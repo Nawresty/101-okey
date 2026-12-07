@@ -112,7 +112,16 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] `?diag=1` dürüstleşti: medyan/p95/drop oranı/longtask/LoAF/visibility/focus
 - [x] `motion.test.py` §6: paint tetikleyen animasyon yok
 
-## 4f.4 — v0.6.4 ⏳ (mobil sürükleme)
+## 4f.4 — v0.6.4 ✅ (tam ekran boyama + dürüst ölçüm)
+
+- [x] Çuha dokusu `body::before` kompozit katmanına alındı (166,7 → 66,7 ms)
+- [x] 416 per yuvası: gradient + gölge → düz renk
+- [x] Taş/masa/plaka blur gölgeleri kaldırıldı
+- [x] `?diag=1` "fps" etiketi düzeltildi (ms → fps), LoAF oyun başında sıfırlanır
+- [x] `bench_repaint.py`, `bench_paint.py`
+- [x] Gerçek oyun: masaüstünde 108 >33 ms kare → **0**
+
+## 4f.5 — v0.6.5 ⏳ (mobil sürükleme)
 
 - [ ] Dokunmada sürükleme başlatma (8 px eşik) + pointer capture
 - [ ] `lostpointercapture` / `pointercancel` iptali

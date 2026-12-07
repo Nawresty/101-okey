@@ -51,6 +51,9 @@ Tümü AA eşiğinin üzerinde. Ek olarak 4c’deki **yüksek kontrast** ayarı
   `opacity`/`transform` kullanır; `box-shadow`, `border-color`, `filter: drop-shadow`
   veya `background` animasyonu **yoktur** (`css/27-compositor.css`). `motion.test.py`
   bunu zorunlu kılar.
+- **Boyama bütçesi (v0.6.4):** Çuha dokusu `body::before` kompozit
+  katmanındadır; `meld-slot` gradient/gölge kullanmaz; taşlarda blur'lu gölge
+  yoktur. Tam ekran repaint maliyeti 2,5× düştü (166,7 → 66,7 ms).
 - **Hareket politikası (v0.6.1):** Animasyonlar **işletim sistemi** tercihine bağlı
   değildir; OS "hareketi azalt" açık olsa bile oyun animasyonları çalışır.
   Kapatma yalnızca **Ayarlar → Hareket: Azalt** ile yapılır (varsayılan: Açık).

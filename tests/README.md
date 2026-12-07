@@ -34,9 +34,13 @@ Ortak yardımcılar: [`lib/common.py`](lib/common.py) (`VERSION`, `BASE_URL`, `c
 Performans ölçümü (test değil, araç):
 
 ```bash
-taskset -c 0 python3 tests/bench.py v0.6.2 6
+taskset -c 0 python3 tests/bench.py v0.6.4 6          # render + layout/style/script
+taskset -c 0 python3 tests/bench_repaint.py v0.6.4 4  # tam ekran repaint (en kötü durum)
+taskset -c 0 python3 tests/bench_paint.py v0.6.4 4    # bölge bazlı boyama
+taskset -c 0 python3 tests/bench_gameplay.py v0.6.4 4 # gerçek oyun akışı, 400 kare
 ```
-Tek çekirdek + 6× yavaşlatmada `render()` süresi ve layout/style/script metriklerini yazar.
+Tek çekirdek + N× yavaşlatmada ölçer. `bench_repaint`, cihazın "tüm ekran
+boyanırsa kaç ms" sorusunu yanıtlar — mobil jank'in asıl göstergesi.
 
 ## Çıktılar
 

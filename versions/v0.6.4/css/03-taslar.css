@@ -1,0 +1,187 @@
+/* ==========================================================
+   101 Okey — 03-taslar.css
+   Taşlar
+   ========================================================== */
+
+/* ---------- Taşlar ---------- */
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  border: 1px solid #b9a267;
+  border-radius: calc(var(--tile-w) * 0.17);
+  background: radial-gradient(120% 90% at 50% 0%, #fffdf6 0%, #f7eed9 55%, #ecdbb6 100%);
+  /* v0.6.4: blur'lu gölge kaldırıldı (taş başına 8px blur çok pahalı).
+     Temas çizgisi + iç ışık yeterli; derinlik ::after kenarından gelir. */
+  box-shadow:
+    0 2px 0 #a9905a,
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border: 1px solid rgba(120, 95, 40, 0.18);
+  border-radius: calc(var(--tile-w) * 0.13);
+  pointer-events: none;
+}
+
+.tile-num {
+  color: #23262b;
+  font-family: var(--font);
+  font-size: calc(var(--tile-w) * 0.6);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  /* v0.6.4: text-shadow kaldırıldı (taş başına ekstra raster) */
+  transform: translateY(-1px);
+}
+
+.tile-red .tile-num {
+  color: #c22a2a;
+}
+
+.tile-black .tile-num {
+  color: #23262b;
+}
+
+.tile-blue .tile-num {
+  color: #1553c7;
+}
+
+.tile-yellow .tile-num {
+  color: #a87708;
+}
+
+.tile-joker .tile-num {
+  color: #7b3fa0;
+}
+
+.tile-back {
+  border: 1px solid #d5c9ab;
+  background: linear-gradient(160deg, #fffefa 0%, #fbf7ec 55%, #f2ebd9 100%);
+  box-shadow:
+    0 2px 0 #ddd2b8,
+    0 3px 7px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.tile-back::after {
+  content: none;
+}
+
+/* ---------- Animasyonlar ---------- */
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stack-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+.stack .tile-back {
+  animation: stack-in 0.45s ease backwards;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+}
+
+/* ---------- Alt bar ---------- */
+.bottombar {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 14px calc(12px + env(safe-area-inset-bottom));
+}
+
+.okey-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.okey-btn:focus-visible {
+  outline: 2px solid var(--gold-strong);
+  outline-offset: 2px;
+}
+
+.okey-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.okey-btn-primary {
+  flex: 1.4;
+  border-color: rgba(255, 244, 214, 0.65);
+  background: linear-gradient(180deg, #f2d996 0%, #d9b45b 55%, #bf8f2f 100%);
+  color: #2c1e06;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.okey-btn-primary:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+
+
+.okey-btn-ghost {
+  flex: 1;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(244, 236, 216, 0.85);
+}
+
+/* ---------- Erişilebilirlik / tercihler ---------- */
+html.motion-reduced .hand.is-dealing .tile, html.motion-reduced .stack .tile-back {
+    animation: none;
+  }
+
+noscript {
+  display: block;
+  padding: 12px;
+  background: #7d1d28;
+  color: #f4ecd8;
+  font-family: var(--font);
+  text-align: center;
+}

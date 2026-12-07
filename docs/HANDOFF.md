@@ -59,14 +59,15 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 /home/berkayk/Desktop/101 okey/
 ├── README.md · CHANGELOG.md · ROADMAP.md · LICENSE
 ├── versions/
-│   ├── CURRENT              # v0.6.3
+│   ├── CURRENT              # v0.6.4
 │   ├── v0.4.5/
 │   ├── v0.4.6/
 │   ├── v0.5.0/
 │   ├── v0.6.0/
 │   ├── v0.6.1/
 │   ├── v0.6.2/
-│   └── v0.6.3/              # güncel
+│   ├── v0.6.3/
+│   └── v0.6.4/              # güncel
 ├── docs/
 │   ├── HANDOFF.md · TEKNIK.md · YAYINLAMA.md · KURALLAR.txt
 │   ├── arsiv/KOD-INCELEME-4a.md
@@ -80,10 +81,10 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 └── .deploy/                 # (git dışı)
 ```
 
-### Güncel sürüm: `versions/v0.6.3/`
-- **59 dosya** — 4f.3: sürekli animasyonlar compositor'a taşındı + dürüst diag
+### Güncel sürüm: `versions/v0.6.4/`
+- **59 dosya** — 4f.4: çuha dokusu kompozit katmana alındı, 416 yuva düzleştirildi, blur gölgeler kaldırıldı
 - `index.html` (384 satır) + `css/` (24) + `js/engine/` (9) + `js/game/` (16) + 3 favicon
-- **Yarım kalmış iş yok** — v0.6.3 = paint tetikleyen nabızlar `opacity`'e taşındı, `.rack-area` contain, dürüst ölçüm.
+- **Yarım kalmış iş yok** — v0.6.4 = tam ekran boyama 2,5× hızlandı; gerçek oyunda düşük kare 108 → 0.
 - Pages: `versions/CURRENT` içeriği sitenin köküne kopyalanır.
 - Release: `v*` etiketinde `okey-vX.Y.Z.zip` + GitHub kaynak arşivleri.
 - Eski `patch*` sürümleri `arsiv/` altında (git’e dahil, Pages dışı).
@@ -605,9 +606,9 @@ Chromium: **159.0.8154.6** (headless shell). Gerçek ikili:
 > `esprima` import ediliyor; Chromium `--no-sandbox` ile başlatılıp sayfa açıldı.
 > Testler **env değişkeni olmadan** çalışır (`tests/run.sh` yerel yolları kullanır).
 
-### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (v0.6.3)
+### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (v0.6.4)
 
-Testler: `VERSION=v0.6.3 ./tests/run.sh` (varsayılan `versions/CURRENT`)
+Testler: `VERSION=v0.6.4 ./tests/run.sh` (varsayılan `versions/CURRENT`)
 
 | Paket | Kapsam | Sonuç |
 |---|---|---|
@@ -1010,4 +1011,4 @@ kalacak; G9 `status` yanında; oyuncu adı ayarlanabilir (takım adı yok); otur
 
 ---
 
-*Bu belge **v0.6.3** (4f.3) sonrası güncellendi. Satır numaraları `versions/v0.6.3` içindir.*
+*Bu belge **v0.6.4** (4f.4) sonrası güncellendi. Satır numaraları `versions/v0.6.4` içindir.*
