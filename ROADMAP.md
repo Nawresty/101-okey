@@ -28,13 +28,66 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 
 ## 4f — v0.6.0
 
-- [ ] Klavye ile ıstaka gezinme + kısayollar
-- [ ] Modal odak tuzağı, `aria-live`, kontrast ölçümü
-- [ ] İlk açılış rehberi (onboarding)
-- [ ] Portre “telefonu yatay çevir” katmanı
+> Sıra: klavye → odak tuzağı → `aria-live` → **etkileşim korumaları** →
+> portre → onboarding → **namespace** → test/doküman.
+> Namespace en sonda, çünkü bu fazdaki tüm seçicileri de kapsayacak.
+
+### Erişilebilirlik
+
+- [ ] **Klavye ile tam oyun:** ıstakada `←/→/↑/↓` gezinme, `Enter`/`Space` seç-bırak,
+      `D` deste, `A` aç, `I` işle, `S` seri diz, `Esc` iptal
+- [ ] Görünür odak halkası (`:focus-visible`); taşın adı + seçim durumu sesli okunur
+- [ ] **Modal odak tuzağı:** `Tab` yalnız pencere içinde; açılışta ilk öğe,
+      kapanışta odağı açan düğmeye dönüş; `Esc` her zaman kapatır
+- [ ] **`aria-live` duyuruları:** sıra, çekilen taş, açma, ceza, işlek taş, el sonu
+      (kuyruk + 1–2 sn throttle, spam yok)
+- [ ] Kontrast **WCAG AA** (≥ 4.5:1) ölçümü + düzeltme; renk körlüğü için
+      renk dışı işaret (işlek taşta nokta + `!`)
+- [ ] Dokunma hedefleri **≥ 44×44 px**
+- [ ] Ekran okuyucu için masa özeti (“3 seri, 1 çift alanı var”)
+
+### Etkileşim / seçim korumaları
+
+- [ ] **Metin seçimi kapalı:** gövde, taşlar, panolar, menü ve modallarda
+      `user-select: none` + `-webkit-user-select: none`
+- [ ] **Kurallar ve “Nasıl Oynanır” dahil** tüm arayüz metinleri seçilemez
+      (kullanıcı kararı: istisna yok)
+- [ ] Yalnızca `input` / `textarea` / `select` (oyuncu adı) seçilebilir kalır
+- [ ] `-webkit-touch-callout: none` (iOS uzun basma “Kopyala/Paylaş” balonu)
+- [ ] Oyun alanında `caret-color: transparent`
+- [ ] **Hayalet sürükleme engeli:** `draggable="false"`, `dragstart` engeli,
+      `-webkit-user-drag: none`
+- [ ] `touch-action: manipulation` (çift dokunma zoom’u kapalı, sayfa zoom’u açık)
+- [ ] Yalnız taş/Geri Bırak için `touch-action: none`; sürüklemede sayfa kaymaz
+- [ ] `overscroll-behavior: contain` (pull-to-refresh + lastik bant)
+- [ ] `contextmenu` yalnız **oyun yüzeyinde** engelli (tarayıcı menüsü sayfada serbest)
+- [ ] Butonlarda 250 ms çift tetikleme kilidi
+- [ ] Sürükleme sırasında seçim/kopyalama oluşmaz; `pointercancel` → iptal
+- [ ] Kritik bilgi yalnız `:hover` ile verilmez (dokunmada yok)
+
+### Platform / ilk kullanım
+
+- [ ] **Portre uyarısı:** “Telefonu yatay çevir” katmanı; state korunur,
+      yataya dönünce otomatik devam (U1 portre ölçümü de kapanır)
+- [ ] **Onboarding:** 3 adımlı ilk kullanım rehberi (Çek → Diz/Aç → At),
+      “Atla” / “Bir daha gösterme” (`localStorage`), ayarlardan tekrar göster
+
+### Teknik
+
 - [ ] **UI namespace:** tüm sınıf/ID’leri `okey-` önekiyle yeniden adlandır
-      (AdGuard/jenerik filtre çakışmalarına karşı; `HANDOFF` R26)
+      (`.modal` → `.okey-modal`, `#startMenu` → `#okeyStartMenu`, `.btn` → `.okey-btn` …)
+      — AdGuard/jenerik filtre çakışmalarına karşı; `HANDOFF` R26
 - [ ] AdGuard’a `.menu-btn` kuralı için yanlış pozitif bildirimi
+- [ ] `tests/a11y.test.py`: seçim kapalı/açık, `touch-action`, `contextmenu`,
+      odak tuzağı, klavye akışı, çift tetikleme, kontrast
+- [ ] `docs/ERISILEBILIRLIK.md`: kısayollar, ekran okuyucu notları, koruma listesi
+
+### Doğrulama
+
+- [ ] `VERSION=v0.6.0 ./tests/run.sh` → tüm paketler (core, rack, layout, menu,
+      settings, drag, perf) + yeni `a11y`
+- [ ] 8 ekran yerleşimi değişmedi; mobil dokunma ve masaüstü fare ile elle test
+- [ ] Ekran okuyucu ile tek el provası; klavye ile baştan sona bir el
 
 ## 4g — v0.7.0
 
