@@ -14,17 +14,17 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 | 4c — Ayarlar + depolama | ✅ |
 | 4d — Sürükle-bırak | ✅ |
 | 4dhotfix / 4dhotfix2 — dvh + AdGuard/favicon | ✅ |
-| 4e — Dizilimden açma + canlı puan + bitiş | ⏳ sıradaki |
-| 4f — Cila + erişilebilirlik | ⏳ |
+| 4e — Dizilimden açma + canlı puan + bitiş | ✅ |
+| 4f — Cila + erişilebilirlik | ⏳ sıradaki |
 | 4g — Oturum kaydı | ⏳ |
 | 5 — Kalan detaylar | ⏳ |
 
-## 4e — v0.5.0
+## 4e — v0.5.0 ✅
 
-- [ ] **S1:** Açma/puanlama ıstaka düzeninden (`readRackClusters` → `validateMeld`)
-- [ ] **G9:** `status` yanında canlı puan (“87 / 101”)
-- [ ] Son taşı çöpe sürükleyince bitiş
-- [ ] `Bitir` / `Taş At` düğmelerini kaldır (bağlamsal **Geri Al** kalır)
+- [x] **S1:** Açma/puanlama ıstaka düzeninden (`readRackClusters` → `validateMeld`)
+- [x] **G9:** `status` yanında canlı puan (“87 / 101”)
+- [x] Son taşı çöpe sürükleyince bitiş
+- [x] `Bitir` / `Taş At` düğmelerini kaldır (bağlamsal **Geri Al** kalır)
 
 ## 4f — v0.6.0
 

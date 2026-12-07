@@ -69,6 +69,9 @@ with sync_playwright() as p:
     print("\n[3] Cift acma")
     pairs = [["red",1],["red",1],["red",2],["red",2],["red",3],["red",3],["red",4],["red",4],["red",5],["red",5],["yellow",9]]
     pg.evaluate(SETUP, {"hand": pairs, "phase": "discard"})
+    # v0.5.0 (S1): çift açma da ıstaka diziliminden okunur
+    pg.evaluate("() => document.getElementById('sortPairsBtn').click()"); pg.wait_for_timeout(350)
+    chk("çift planı dizilimden", pg.evaluate("() => !!__okeyDebug.state.pairPlan"))
     pg.evaluate("() => window.OkeyGame.humanPairOpen()"); pg.wait_for_timeout(500)
     po = pg.evaluate("() => ({type: __okeyDebug.state.players[0].openedType, owner: __okeyDebug.state.pairAreaOwner, melds: __okeyDebug.state.melds.length})")
     chk("cift acildi (5 cift)", po['type'] == 'pairs' and po['owner'] == 0 and po['melds'] == 5, po)
@@ -78,8 +81,8 @@ with sync_playwright() as p:
         "melds": [{"kind":"run","color":"red","slots":[{"c":"red","n":9},{"c":"red","n":10},{"c":"red","n":11},{"c":"red","n":12}]}],
         "hand": [["red",8],["red",13]]})
     pg.evaluate("() => window.OkeyGame.humanProcessAll()"); pg.wait_for_timeout(500)
-    u = pg.evaluate("() => ({hand: window.OkeyGame.myPlayer().hand.length, undo: !!__okeyDebug.state.undo, btn: document.getElementById('discardBtn').textContent})")
-    chk("el 0 + Geri Al", u['hand'] == 0 and u['undo'] and u['btn'] == 'Geri Al', u)
+    u = pg.evaluate("() => ({hand: window.OkeyGame.myPlayer().hand.length, undo: !!__okeyDebug.state.undo, btnHidden: document.getElementById('undoBtn').hidden, btnText: document.getElementById('undoBtn').textContent})")
+    chk("el 0 + Geri Al görünür", u['hand'] == 0 and u['undo'] and u['btnHidden'] is False and u['btnText'] == 'Geri Al', u)
     pg.evaluate("() => window.OkeyGame.humanUndo()"); pg.wait_for_timeout(400)
     u2 = pg.evaluate("() => ({hand: window.OkeyGame.myPlayer().hand.length, score: __okeyDebug.state.players[0].score, melds: __okeyDebug.state.melds.length})")
     chk("Geri Al: el 2, +101, per duruyor", u2['hand'] == 2 and u2['score'] == 101 and u2['melds'] == 1, u2)

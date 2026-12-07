@@ -59,9 +59,10 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 /home/berkayk/Desktop/101 okey/
 ├── README.md · CHANGELOG.md · ROADMAP.md · LICENSE
 ├── versions/
-│   ├── CURRENT              # v0.4.6
+│   ├── CURRENT              # v0.5.0
 │   ├── v0.4.5/
-│   └── v0.4.6/              # güncel
+│   ├── v0.4.6/
+│   └── v0.5.0/              # güncel
 ├── docs/
 │   ├── HANDOFF.md · TEKNIK.md · YAYINLAMA.md · KURALLAR.txt
 │   ├── arsiv/KOD-INCELEME-4a.md
@@ -75,10 +76,10 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 └── .deploy/                 # (git dışı)
 ```
 
-### Güncel sürüm: `versions/v0.4.6/`
-- **53 dosya / 9801 satır** (v0.4.5 ile **oyun kodu aynı**; yapı sürümü)
+### Güncel sürüm: `versions/v0.5.0/`
+- **53 dosya** — 4e: S1 + G9 + sürükleyerek bitiş + düğme emekliliği
 - `index.html` (384 satır) + `css/` (24) + `js/engine/` (9) + `js/game/` (16) + 3 favicon
-- **Yarım kalmış iş yok** — v0.4.6 = depo düzeni + otomatik Release + tek CHANGELOG.
+- **Yarım kalmış iş yok** — v0.5.0 = dizilimden açma (S1), canlı puan (G9), sürükleyerek bitiş.
 - Pages: `versions/CURRENT` içeriği sitenin köküne kopyalanır.
 - Release: `v*` etiketinde `okey-vX.Y.Z.zip` + GitHub kaynak arşivleri.
 - Eski `patch*` sürümleri `arsiv/` altında (git’e dahil, Pages dışı).
@@ -100,7 +101,7 @@ Kurallar yalnızca bu oturumdaki kullanıcı talimatlarından ve `ROADMAP.md`'de
 
 ## 3. Dosya ve sembol haritası
 
-### 3.1 `index.html` — `versions/v0.4.6/index.html` (384 satır)
+### 3.1 `index.html` — `versions/v0.5.0/index.html` (~395 satır)
 
 **Yükleme sırası KRİTİK** (klasik `<script>`, bağımlılık sırası):
 
@@ -600,9 +601,9 @@ Chromium: **159.0.8154.6** (headless shell). Gerçek ikili:
 > `esprima` import ediliyor; Chromium `--no-sandbox` ile başlatılıp sayfa açıldı.
 > Testler **env değişkeni olmadan** çalışır (`tests/run.sh` yerel yolları kullanır).
 
-### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (v0.4.6)
+### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (v0.5.0)
 
-Testler: `VERSION=v0.4.6 ./tests/run.sh` (varsayılan `versions/CURRENT`)
+Testler: `VERSION=v0.5.0 ./tests/run.sh` (varsayılan `versions/CURRENT`)
 
 | Paket | Kapsam | Sonuç |
 |---|---|---|
@@ -1009,4 +1010,4 @@ kalacak; G9 `status` yanında; oyuncu adı ayarlanabilir (takım adı yok); otur
 
 ---
 
-*Bu belge **v0.4.6** (depo düzeni) sonrası güncellendi. Satır numaraları `versions/v0.4.6` içindir.*
+*Bu belge **v0.5.0** (4e) sonrası güncellendi. Satır numaraları `versions/v0.5.0` içindir.*

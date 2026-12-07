@@ -115,11 +115,13 @@ with sync_playwright() as p:
 
     print("\n[9] Tıkla-seç alternatifi")
     drag(pg, tile_box(pg, 'red', 5), {'x': 700, 'y': 300}); pg.wait_for_timeout(300)
+    slots_before = pg.evaluate("() => __okeyDebug.state.rackSlots.slice()")
     tb = tile_box(pg, 'red', 5)
     pg.mouse.click(tb['x'], tb['y']); pg.wait_for_timeout(150)
     chk("tıkla seçildi", pg.evaluate("() => !!__okeyDebug.state.selectedId"))
-    pg.click('#discardBtn'); pg.wait_for_timeout(300)
-    chk("düğmeyle atıldı", pg.evaluate("() => __okeyDebug.state.discards[0].length") == 1)
+    chk("düzen bozulmadı (tık seçim yapar)", pg.evaluate("() => __okeyDebug.state.rackSlots.slice()") == slots_before)
+    chk("Taş At düğmesi yok", pg.evaluate("() => !document.getElementById('discardBtn')"))
+    chk("Bitir düğmesi yok", pg.evaluate("() => !document.getElementById('finishBtn')"))
 
     print("\n[10] Dokunma (sentetik pointer)")
     pg.evaluate(SETUP, {"hand": [["yellow",6],["blue",9],["red",3]]}); pg.wait_for_timeout(150)

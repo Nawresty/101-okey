@@ -5,6 +5,40 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.5.0] - 2026-12-07
+
+### Added
+- **S1 — Açma/puanlama ıstaka diziliminden:** `Aç` ve `Çift Aç` artık solver yerine
+  ıstakadaki kümelerden (`readRackClusters` + `validateMeld`) okunur. Görünen = açılan.
+- **G9 — Canlı puan:** ıstaka başlığında `87 / 101` rozeti; 101'e ulaşınca yeşil,
+  açtıktan sonra `kalan N`.
+- **Sürükleyerek bitiş:** son taşı kendi çöpüne sürükleyince el biter (okey seçimi korunur).
+- Bağlamsal **Geri Al** düğmesi (yalnızca el 0'a düşünce görünür).
+- `tests/rack.test.py`: S1/G9/bitiş/düğme regresyonu (22 kontrol).
+
+### Changed
+- Jenerik başlık: `101 Okey · Oyna`, üst bar `4 oyunculu`, menüde sürüm `v0.5.0`.
+- **Dizme:** satır sonunda yalnızca **1 yuva** kalıyorsa çöp taş oraya konmaz,
+  alt satırdan devam eder (sağ kenarda tek başına sıkışmaz). 2+ yuva varsa doldurulur.
+- "Seri Diz"/"Çift Diz" sonrası planlar anında yenilenir.
+
+### Removed
+- **`Taş At` ve `Bitir` düğmeleri** (atış ve bitiş sürükleyerek yapılır).
+
+### Fixed
+- Sürükleme sonrası **bir sonraki gerçek tıklama yutuluyordu** (4d'den kalma hata);
+  bastırma artık 250 ms'lik pencereyle sınırlı ve yeni `pointerdown` ile sıfırlanıyor.
+- **Canlı puan bayatlıyordu:** ıstakada taş sürükleyip per bozulduğunda `rackValue` ve
+  `Aç` planı güncellenmiyordu. Yuva değişiminde (`drag` takası ve `syncRackSlots`)
+  `refreshPlans()` çağrılıyor; rozet ve açma planı anında tazeleniyor.
+- **Canlı puan sıraya bağlıydı:** rakip sırasında ve kendi turunda henüz taş
+  çekmeden rozet `0 / 101` gösteriyordu. `rackValue` artık sıradan bağımsız
+  hesaplanır; yalnızca `Aç`/`Çift Aç` planları sıraya bağlı kalır.
+- **"Per Ekle" yandan alınan taşı kullanmış saymıyordu:** `humanAddMelds` içinde
+  `syncTakenUsage()` çağrılmadığı için, taş masaya konduğu hâlde atış
+  "yandan aldığın taşı kullanmalısın" diye engelleniyordu. Çağrı eklendi.
+  ("Per Ekle"/dizme hâlâ **en yüksek puanlı** planı uygular; sıralama değiştirilmez.)
+
 ## [v0.4.6] - 2026-12-07
 
 ### Changed

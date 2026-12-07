@@ -24,6 +24,7 @@ git’e girmez (458 MB). Yoksa **otomatik kurulum yapılmaz**; kullanıcıya sor
 | `menu.test.py` | Ana menü, duraklat, onaylar, maç özeti, **AdGuard kuralı regresyonu** |
 | `settings.test.py` | Depolama, oyuncu adı, hız, hareket, kontrast, bozuk depo, büyük taş |
 | `drag.test.py` | Sürükle-bırak: reorder, per, çift, çöp, geri bırak, iptal, dokunma |
+| `rack.test.py` | v0.5.0: dizilimden açma (S1), canlı puan (G9), sürükleyerek bitiş, düğme emekliliği |
 | `perf.test.py` | 60 FPS, uzun animasyon zinciri, CPU throttle 4×, reduce-motion |
 
 Ortak yardımcılar: [`lib/common.py`](lib/common.py) (`VERSION`, `BASE_URL`, `chk`).
