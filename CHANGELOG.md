@@ -5,60 +5,6 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
-## [v0.6.5] - 2026-12-08
-
-### Fixed — kırpma (en görünür hata)
-v0.6.2'de boyama alanını daraltmak için `.rack-area`, `.rack`, `.meld-grid`,
-`.center`, `.discard-pile`, `.seat`'e `contain: layout paint` eklenmişti.
-**`paint` kırpar**: FLIP ile uçan taşlar kapsayıcı sınırını aştığında kesiliyordu
-("animasyonlar yeşil alanın altından geliyor"). `contain: layout style`'a geçildi
-(layout izolasyonu korunur, kırpma yok). `paint` yalnız `.meld-slot`'ta kaldı.
-
-### Fixed — tüm taşların animasyona girmesi
-`renderMelds` imzası `meldTargets`/`pairAreaOwner` içeriyordu; her taş
-seçiminde/atışında imza değişip **tüm ızgara yeniden kuruluyordu** (ölçüm: 9 taşın
-9'u yeniden oluşturuldu). FLIP hepsini "yeni taş" sanıp uçuruyordu.
-- Hedef artık imzaya dahil değil; `syncMeldTargets()` yalnız `classList` günceller.
-- Sonuç: hedef değişiminde yeniden kurulan taş **0**.
-
-### Performance
-| Metrik (4× yavaş, S8 profili) | v0.6.4 | v0.6.5 |
-|---|---|---|
-| `render()` | 1,24 ms | **0,31 ms** (−75%) |
-| `refreshPlans()` | 0,665 ms | **0,005 ms** (değişmediyse hesaplanmaz) |
-| Hedef değişiminde yeniden kurulan meld taşı | 9/9 | **0/9** |
-
-- **`will-change: transform` kaldırıldı.** v0.6.3'te FLIP sırasında her uçan taşa
-  ekleniyordu; el açmada 28 taş → 28 GPU katmanı. S8/Opera'da bellek baskısı
-  yapıp kareyi 749 ms'ye çıkarıyordu (diag `loaf.worst`).
-- **FLIP `animate()` batch:** 28 ayrı senkron çağrı yerine tek yığın.
-- **`render()` yeniden giriş koruması:** render içinden render çağrılırsa yutulur.
-- **`refreshPlans` debounce:** ıstaka/okey/açma durumu değişmedikçe hesaplanmaz.
-- **`resize` debounce (150 ms):** adres barı gizlenince tetiklenen resize her
-  seferinde ızgarayı yeniden ölçeklemiyor (yalnız yükseklik değiştiyse).
-- Uçan taş `z-index: 40` + `position: relative` (her şeyin üstünde, kırpılmadan).
-
-### Added — tam ekran + otomatik yatay
-- `js/game/98-fullscreen.js`: `requestFullscreen({navigationUI:'hide'})` +
-  `screen.orientation.lock('landscape')`.
-- **Portre kapısında “Tam ekran + yan çevir” düğmesi** (adres barı yüksekliği
-  tarayıcıya göre değiştiği için UI ölçeği tutarsız kalıyordu; tam ekranda sabit).
-- **Ayarlar → Tam ekran** düğmesi.
-- Desteklenmeyen tarayıcıda (ör. iOS Safari `orientation.lock`) sessizce ikincil
-  yola düşer, kullanıcıya bilgi verir.
-- `html.is-fullscreen` → `100vh` sabit, `dvh` oynaması biter; portre kapısı gizlenir.
-
-### Added — teşhis (GPU / LoAF kaynağı)
-`?diag=1` panelinde:
-- `gpu=` → WebGL `UNMASKED_RENDERER_WEBGL`; **“SwiftShader” → ⚠ YAZILIM RASTER (CPU)**
-- `will-change=` → sayfadaki toplam `will-change` öğe sayısı
-- `loafTop=` → en uzun karenin süresi + render + style/layout + kaynak script
-
-### Added — testler
-- `tests/v065.test.py` (19 kontrol): kırpma yok, `contain:paint` yok, meld yeniden
-  kurulmuyor, uçan taş z-index, `will-change` sıfır, tam ekran API + gerçek
-  aç/kapa, diag alanları, resize debounce.
-
 ## [v0.6.4] - 2026-12-07
 
 ### Performance — tam ekran boyama maliyeti (asıl darboğaz)

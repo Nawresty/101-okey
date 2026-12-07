@@ -59,7 +59,7 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 /home/berkayk/Desktop/101 okey/
 ├── README.md · CHANGELOG.md · ROADMAP.md · LICENSE
 ├── versions/
-│   ├── CURRENT              # v0.6.5
+│   ├── CURRENT              # v0.6.4
 │   ├── v0.4.5/
 │   ├── v0.4.6/
 │   ├── v0.5.0/
@@ -67,8 +67,7 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 │   ├── v0.6.1/
 │   ├── v0.6.2/
 │   ├── v0.6.3/
-│   ├── v0.6.4/
-│   └── v0.6.5/              # güncel
+│   └── v0.6.4/              # güncel
 ├── docs/
 │   ├── HANDOFF.md · TEKNIK.md · YAYINLAMA.md · KURALLAR.txt
 │   ├── arsiv/KOD-INCELEME-4a.md
@@ -82,10 +81,10 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 └── .deploy/                 # (git dışı)
 ```
 
-### Güncel sürüm: `versions/v0.6.5/`
-- **60 dosya** — 4f.5: kırpma hatası, meld diff, FLIP batch, tam ekran + otomatik yatay, GPU teşhisi
+### Güncel sürüm: `versions/v0.6.4/`
+- **59 dosya** — 4f.4: çuha dokusu kompozit katmana alındı, 416 yuva düzleştirildi, blur gölgeler kaldırıldı
 - `index.html` (384 satır) + `css/` (24) + `js/engine/` (9) + `js/game/` (16) + 3 favicon
-- **Yarım kalmış iş yok** — v0.6.5 = uçan taş kırpılması bitti, meld yeniden kurulmuyor, tam ekran geldi, render 4× hızlandı.
+- **Yarım kalmış iş yok** — v0.6.4 = tam ekran boyama 2,5× hızlandı; gerçek oyunda düşük kare 108 → 0.
 - Pages: `versions/CURRENT` içeriği sitenin köküne kopyalanır.
 - Release: `v*` etiketinde `okey-vX.Y.Z.zip` + GitHub kaynak arşivleri.
 - Eski `patch*` sürümleri `arsiv/` altında (git’e dahil, Pages dışı).
@@ -607,9 +606,9 @@ Chromium: **159.0.8154.6** (headless shell). Gerçek ikili:
 > `esprima` import ediliyor; Chromium `--no-sandbox` ile başlatılıp sayfa açıldı.
 > Testler **env değişkeni olmadan** çalışır (`tests/run.sh` yerel yolları kullanır).
 
-### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (v0.6.5)
+### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (v0.6.4)
 
-Testler: `VERSION=v0.6.5 ./tests/run.sh` (varsayılan `versions/CURRENT`)
+Testler: `VERSION=v0.6.4 ./tests/run.sh` (varsayılan `versions/CURRENT`)
 
 | Paket | Kapsam | Sonuç |
 |---|---|---|
@@ -621,7 +620,6 @@ Testler: `VERSION=v0.6.5 ./tests/run.sh` (varsayılan `versions/CURRENT`)
 | `tests/drag.test.py` | Sürükle-bırak: reorder, per, çift, çöp, iptal, dokunma | **15/15 GEÇTİ** |
 | `tests/a11y.test.py` | **4f:** seçim, touch-action, bağlam menüsü, klavye, odak tuzağı, `aria-live`, namespace, portre, rehber | **35/35 GEÇTİ** |
 | `tests/motion.test.py` | **4f.1–3:** OS reduce kapamaz, yandan alma, tekrar sıçrama yok, **paint tetikleyen animasyon yok**, `?diag=1` | **28/28 GEÇTİ** |
-| `tests/v065.test.py` | **4f.5:** kırpma yok, `contain:paint` yok, meld yeniden kurulmuyor, uçan taş z-index, tam ekran, diag | **19/19 GEÇTİ** |
 | `tests/perf.test.py` | 60 FPS, uzun zincir, CPU throttle 4×, uygulama 'azalt' | **14/14 GEÇTİ** |
 
 **Statik:** CSS 25 dosya **0 hata**; JS esprima **3 bilinen false-positive**
@@ -1013,4 +1011,4 @@ kalacak; G9 `status` yanında; oyuncu adı ayarlanabilir (takım adı yok); otur
 
 ---
 
-*Bu belge **v0.6.5** (4f.5) sonrası güncellendi. Satır numaraları `versions/v0.6.5` içindir.*
+*Bu belge **v0.6.4** (4f.4) sonrası güncellendi. Satır numaraları `versions/v0.6.4` içindir.*
