@@ -104,7 +104,15 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] FLIP okuma/yazma ayrımı, stagger bütçesi
 - [x] Mobil profil ölçümü: 740×360 CPU 4× p95 < 33 ms
 
-## 4f.3 — v0.6.3 ⏳ (mobil sürükleme)
+## 4f.3 — v0.6.3 ✅ (boyama animasyonları → compositor)
+
+- [x] `rack-area`, çöp/deste hedefi, düğme nabzı, drop-hint, reject/accept → yalnız `opacity`
+- [x] `filter: drop-shadow` nabızları kaldırıldı
+- [x] `.rack-area` için `contain: layout paint`; FLIP'te `will-change` (bitince kalkar)
+- [x] `?diag=1` dürüstleşti: medyan/p95/drop oranı/longtask/LoAF/visibility/focus
+- [x] `motion.test.py` §6: paint tetikleyen animasyon yok
+
+## 4f.4 — v0.6.4 ⏳ (mobil sürükleme)
 
 - [ ] Dokunmada sürükleme başlatma (8 px eşik) + pointer capture
 - [ ] `lostpointercapture` / `pointercancel` iptali

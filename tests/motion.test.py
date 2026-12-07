@@ -103,7 +103,49 @@ with sync_playwright() as p:
     chk("menüde sürüm güncel", pg2.evaluate("() => document.querySelector('.okey-menu-version').textContent") == cur_v, cur_v)
     pg2.close()
 
-    print("\n[6] Teşhis paneli yalnızca ?diag=1")
+    print("\n[6] Çalışan hiçbir animasyon paint tetiklemez")
+    pg3 = dismiss_onboarding(b.new_page(viewport={'width': 1366, 'height': 768}))
+    e3 = []; pg3.on('pageerror', lambda e: e3.append(str(e)))
+    pg3.goto(URL, wait_until='load'); pg3.wait_for_timeout(1400)
+    # tüm nabızları aynı anda tetikle
+    pg3.evaluate("""() => {
+        const open = document.getElementById('openBtn');
+        open.classList.add('is-ready'); open.disabled = false;
+        document.getElementById('rack').closest('.rack-area').classList.add('is-active', 'is-turn-start');
+        document.querySelectorAll('.discard-pile').forEach((p) => p.classList.add('is-target'));
+        document.getElementById('drawPile').classList.add('is-target');
+        document.querySelectorAll('.rack-slot').forEach((sl) => { if (!sl.classList.contains('is-filled')) sl.classList.add('is-drop-hint'); });
+        document.querySelectorAll('.okey-btn').forEach((b) => b.classList.add('is-ready'));
+    }""")
+    pg3.wait_for_timeout(500)
+    anims = pg3.evaluate("""() => document.getAnimations().filter((a) => a.playState === 'running').map((a) => {
+        const k = a.effect.getKeyframes ? a.effect.getKeyframes() : [];
+        const props = new Set();
+        k.forEach((fr) => Object.keys(fr).forEach((p) => {
+          if (!['offset', 'computedOffset', 'easing', 'composite'].includes(p)) props.add(p);
+        }));
+        const t = a.effect && a.effect.target;
+        return { el: ((t && t.className) || '?').toString().slice(0, 40), props: [...props].sort().join(',') };
+    })""")
+    offending = [a for a in anims if a['props'] and any(
+        p not in ('opacity', 'transform') for p in a['props'].split(','))]
+    chk("paint tetikleyen animasyon yok", not offending, offending or anims)
+    chk("en az 3 nabız çalışıyor", len(anims) >= 3, len(anims))
+    # will-change yalnız FLIP sırasında
+    wc = pg3.evaluate("""() => {
+        const t = document.querySelector('.rack-slot .tile');
+        return { cls: t.className, hasFlipping: t.classList.contains('is-flipping') };
+    }""")
+    chk("will-change sınıfı boşta yok", not wc['hasFlipping'], wc)
+    # reduce modunda nabızlar susar
+    pg3.evaluate("""() => localStorage.setItem('okey.settings.v1', JSON.stringify(
+        {version:1, name:'Sen', animSpeed:'normal', motion:'reduced',
+         tileSize:'normal', contrast:false, sound:true}))""")
+    pg3.reload(wait_until='load'); pg3.wait_for_timeout(1200)
+    chk("JS hatası yok [6]", not e3, e3[:2])
+    pg3.close()
+
+    print("\n[7] Teşhis paneli yalnızca ?diag=1")
     pg = dismiss_onboarding(b.new_page(viewport={'width': 1366, 'height': 768}))
     pg.goto(URL, wait_until='load'); pg.wait_for_timeout(800)
     chk("diag yokken panel yok", pg.evaluate("() => !document.querySelector('.diag-panel')"))

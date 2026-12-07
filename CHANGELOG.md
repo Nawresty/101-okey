@@ -5,6 +5,50 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.3] - 2026-12-07
+
+### Performance — "nabız" animasyonları compositor'a taşındı
+Sürekli çalışan (infinite) animasyonlar **boyama (paint)** tetikleyen özellikleri
+hareket ettiriyordu: `box-shadow`, `border-color`, `filter: drop-shadow`, `background`.
+Bu yüzden ana iş parçacığı boş görünse bile (Chrome'da `rAF` 60) kareler compositor'da
+düşüyordu; Zen/Linux'ta 6 fps'e kadar iniyordu.
+
+Yeni `css/27-compositor.css` katmanı hepsini **yalnız `opacity`** animasyonlu
+`::after` halkalarına çevirdi:
+
+| Öğe | Önce | Sonra |
+|---|---|---|
+| `.rack-area.is-active` | `border-color` + `box-shadow` | `::after` opacity |
+| `.rack-area.is-turn-start` | `box-shadow` | `::after` opacity (tek atış) |
+| `.discard-pile.is-target .discard-slot` | `filter: drop-shadow` | `::after` opacity |
+| `.draw-deck.is-target` | `filter: drop-shadow` | `::after` opacity |
+| `.okey-btn.is-ready` | `box-shadow` | `::after` opacity |
+| `.rack-slot.is-drop-hint` | `background` | `::after` opacity |
+| `.is-reject` / `.is-accept` | `box-shadow` | `::after` opacity |
+
+Ek olarak `.rack-area`'ya `contain: layout paint`; FLIP animasyonu sırasında taşa
+`will-change: transform` (bitince kaldırılır). Görsel kimlik korundu (halka/parlama aynı).
+
+### Changed — dürüst ölçüm
+- `?diag=1`: `fps` artık **son 30 karenin medyanı** + `p95` + **drop oranı**
+  (`>20ms`, `>33ms`), `longTasks`, **LoAF** (`long-animation-frame`), `visibilityState`,
+  `hasFocus`. Sekme odağı/ görünürlüğü değişince örnekler sıfırlanır.
+  Eski sürüm yalnızca 90 örneğin ortalamasını gösteriyordu; arka plan kısıtlaması
+  ve eski yavaş dönem sayıyı yanıltıyordu.
+
+### Added
+- `motion.test.py` §6: çalışan **hiçbir** animasyonun `opacity`/`transform` dışında
+  özellik kullanmadığını doğrular (22 nabız aynı anda tetiklenir).
+
+### Ölçüm (tek çekirdek + 6× yavaşlatma, 1161×485)
+
+| Metrik | v0.6.2 | v0.6.3 |
+|---|---|---|
+| `TaskDuration` (8 s) | 228 ms | **84 ms** (−63%) |
+| `RecalcStyleDuration` | 23 ms | **9 ms** |
+| `LayoutDuration` | 20 ms | **6 ms** |
+| `render()` | 1,94 ms | **1,84 ms** |
+
 ## [v0.6.2] - 2026-12-07
 
 ### Performance

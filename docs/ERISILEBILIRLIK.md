@@ -47,6 +47,10 @@ Tümü AA eşiğinin üzerinde. Ek olarak 4c’deki **yüksek kontrast** ayarı
 
 ## Görsel / motor
 
+- **Animasyon maliyeti (v0.6.3):** Tüm sürekli ("nabız") animasyonlar yalnızca
+  `opacity`/`transform` kullanır; `box-shadow`, `border-color`, `filter: drop-shadow`
+  veya `background` animasyonu **yoktur** (`css/27-compositor.css`). `motion.test.py`
+  bunu zorunlu kılar.
 - **Hareket politikası (v0.6.1):** Animasyonlar **işletim sistemi** tercihine bağlı
   değildir; OS "hareketi azalt" açık olsa bile oyun animasyonları çalışır.
   Kapatma yalnızca **Ayarlar → Hareket: Azalt** ile yapılır (varsayılan: Açık).
