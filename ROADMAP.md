@@ -96,13 +96,13 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] Yandan alma/desteden çekme animasyonu garantisi (mini kopya FLIP çakışması düzeltildi)
 - [x] `?diag=1` paneli + `animStats()` + `tests/motion.test.py`
 
-## 4f.2 — v0.6.2 ⏳ (genel performans)
+## 4f.2 — v0.6.2 ✅ (genel performans)
 
-- [ ] CSS ağırlığı: `backdrop-filter`, 6 katman gölge, 5 gradient sadeleştirme
-- [ ] `contain: layout paint` ile boyama alanı daraltma
-- [ ] `render()` diff (meldis satırları) ve taş yeniden kullanımı
-- [ ] FLIP okuma/yazma ayrımı, stagger bütçesi
-- [ ] Mobil profil ölçümü: 740×360 CPU 4× p95 < 33 ms
+- [x] CSS ağırlığı: `backdrop-filter`, 6 katman gölge, 5 gradient sadeleştirme
+- [x] `contain: layout paint` ile boyama alanı daraltma
+- [x] `render()` diff (meldis satırları) ve taş yeniden kullanımı
+- [x] FLIP okuma/yazma ayrımı, stagger bütçesi
+- [x] Mobil profil ölçümü: 740×360 CPU 4× p95 < 33 ms
 
 ## 4f.3 — v0.6.3 ⏳ (mobil sürükleme)
 

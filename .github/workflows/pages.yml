@@ -28,6 +28,9 @@ jobs:
           test -d "versions/$CUR" || { echo "versions/$CUR yok"; exit 1; }
           mkdir -p _site
           cp -r "versions/$CUR/." _site/
+          # v0.6.2: menüdeki sürüm etiketi her zaman CURRENT ile eşleşsin
+          sed -i -E "s|(okey-menu-version\">)v[0-9]+(\.[0-9]+)*<|\1${CUR}<|" _site/index.html
+          grep -o 'okey-menu-version">[^<]*' _site/index.html || true
           echo "Yayınlanan sürüm: $CUR"
 
       - name: Pages yapılandır

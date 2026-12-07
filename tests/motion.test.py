@@ -80,7 +80,30 @@ with sync_playwright() as p:
     chk("JS hatası yok [1-4]", not errs, errs[:2])
     pg.close()
 
-    print("\n[5] Teşhis paneli yalnızca ?diag=1")
+    print("\n[5] Yandan alınan taş, dizme sonrası tekrar uçmaz")
+    pg2 = dismiss_onboarding(b.new_page(viewport={'width': 1161, 'height': 485}))
+    e2 = []; pg2.on('pageerror', lambda e: e2.append(str(e)))
+    pg2.goto(URL, wait_until='load'); pg2.wait_for_timeout(1400)
+    pg2.evaluate("() => { __okeyDebug.clearTimers(); __okeyDebug.setDelays(0, 0, 0); }")
+    pg2.evaluate(SETUP, {}); pg2.wait_for_timeout(200)
+    pg2.evaluate("() => window.OkeyGame.humanDraw('discard')"); pg2.wait_for_timeout(700)
+    jumps = []
+    for _ in range(2):
+        pg2.click('#sortRunsBtn'); pg2.wait_for_timeout(120)
+        jumps.append(pg2.evaluate("""() => document.getAnimations()
+            .map((a) => { const k = a.effect.getKeyframes ? a.effect.getKeyframes() : [];
+                          const t = (k[0] && k[0].transform) || '';
+                          const m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(t);
+                          return m ? Math.max(Math.abs(+m[1]), Math.abs(+m[2])) : 0; })
+            .filter((v) => v > 0)"""))
+        pg2.wait_for_timeout(400)
+    chk("dizme sonrası uzun sıçrama yok", all(not j or max(j) < 120 for j in jumps), jumps)
+    chk("JS hatası yok [5]", not e2, e2[:2])
+    cur_v = (Path(__file__).resolve().parents[1] / 'versions' / 'CURRENT').read_text(encoding='utf-8').strip()
+    chk("menüde sürüm güncel", pg2.evaluate("() => document.querySelector('.okey-menu-version').textContent") == cur_v, cur_v)
+    pg2.close()
+
+    print("\n[6] Teşhis paneli yalnızca ?diag=1")
     pg = dismiss_onboarding(b.new_page(viewport={'width': 1366, 'height': 768}))
     pg.goto(URL, wait_until='load'); pg.wait_for_timeout(800)
     chk("diag yokken panel yok", pg.evaluate("() => !document.querySelector('.diag-panel')"))

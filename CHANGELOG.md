@@ -5,6 +5,39 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.2] - 2026-12-07
+
+### Performance
+- **Taş gölgesi 6 → 3 katman**, per yuvası 3 → 1 inset, ıstaka 5 → 3 gradient,
+  masa çuhası 5 → 2 gradient. 416 yuva + ~50 taşın boyama maliyeti düştü.
+- **`backdrop-filter` kaldırıldı** (3 yer) — mobil GPU'da en pahalı efekt.
+- `.meld-grid`, `.rack`, `.seat`, `.center`, `.discard-pile` için
+  `contain: layout paint` (boyama alanı daraldı).
+- **`render()` diff:** per yapısı değişmediyse ızgara yeniden kurulmuyor;
+  ıstaka yuvaları aynı taşta yeniden yazılmıyor; mini kopya aynı taşta yeniden üretilmiyor.
+- **FLIP iki geçiş:** önce tüm ölçümler, sonra tüm yazımlar (layout thrash yok).
+
+### Fixed
+- **"Seri Diz"e her basışta tekrar eden uçuş:** `captureTiles()` da "Geri Bırak" mini
+  kopyasını kaydediyordu; taşın önceki konumu çöpün yanı çıkıyordu (468 px sıçrama).
+  Mini kopya artık `captureTiles`'tan da atlanıyor.
+- Menüdeki sürüm etiketi `v0.6.0` kalmıştı → `v0.6.2`; `pages.yml` artık etiketi
+  `versions/CURRENT`'dan otomatik yazıyor (bir daha elle güncelleme gerekmez).
+
+### Added
+- `tests/bench.py` — tek çekirdek + N× yavaşlatmada `render()` süresi ve
+  CDP `LayoutDuration` / `RecalcStyleDuration` / `ScriptDuration` ölçümü.
+- `motion.test.py`: dizme sonrası uzun sıçrama olmadığını doğrulayan regresyon (24 kontrol).
+
+### Ölçüm (tek çekirdek, 6× yavaşlatma, 1161×485)
+
+| Metrik | v0.6.1 | v0.6.2 |
+|---|---|---|
+| `render()` | 4,26 ms | **2,24 ms** |
+| LayoutDuration (8 s) | 28 ms | **7–12 ms** |
+| ScriptDuration (8 s) | 13 ms | **1–8 ms** |
+| TaskDuration (8 s) | 604 ms | **524–646 ms** |
+
 ## [v0.6.1] - 2026-12-07
 
 ### Changed

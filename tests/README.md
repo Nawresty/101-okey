@@ -26,10 +26,17 @@ git’e girmez (458 MB). Yoksa **otomatik kurulum yapılmaz**; kullanıcıya sor
 | `drag.test.py` | Sürükle-bırak: reorder, per, çift, çöp, geri bırak, iptal, dokunma |
 | `rack.test.py` | v0.5.0: dizilimden açma (S1), canlı puan (G9), sürükleyerek bitiş, düğme emekliliği |
 | `a11y.test.py` | v0.6.0: seçim, touch-action, bağlam menüsü, klavye, odak tuzağı, aria-live, namespace, portre, rehber (35 kontrol) |
-| `motion.test.py` | v0.6.1: OS reduce animasyonu kapatmaz, yandan alma animasyonu, `?diag=1` |
+| `motion.test.py` | v0.6.1–2: OS reduce kapamaz, yandan alma animasyonu, tekrar sıçrama yok, `?diag=1` |
 | `perf.test.py` | 60 FPS, uzun animasyon zinciri, CPU throttle 4×, uygulama 'azalt' modu |
 
 Ortak yardımcılar: [`lib/common.py`](lib/common.py) (`VERSION`, `BASE_URL`, `chk`).
+
+Performans ölçümü (test değil, araç):
+
+```bash
+taskset -c 0 python3 tests/bench.py v0.6.2 6
+```
+Tek çekirdek + 6× yavaşlatmada `render()` süresi ve layout/style/script metriklerini yazar.
 
 ## Çıktılar
 
