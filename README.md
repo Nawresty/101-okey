@@ -5,10 +5,10 @@
 **Tarayıcıda çift tıkla oynanan, 4 oyunculu (1 insan + 3 YZ) 101 Okey.**
 Saf HTML + CSS + JavaScript · bağımlılıksız · mobil yatay odaklı
 
-[![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=000)](versions/v0.6.4/js)
-[![Bağımlılık](https://img.shields.io/badge/dependencies-0-brightgreen)](versions/v0.6.4/index.html)
+[![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=000)](versions/v0.6.5/js)
+[![Bağımlılık](https://img.shields.io/badge/dependencies-0-brightgreen)](versions/v0.6.5/index.html)
 [![Lisans](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.6.4-2ea043)](CHANGELOG.md)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.6.5-2ea043)](CHANGELOG.md)
 [![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea043)](https://nawresty.github.io/101-okey/)
 
 [**Oyna**](https://nawresty.github.io/101-okey/) · [Sürüm notları](CHANGELOG.md) · [Kurallar](docs/KURALLAR.txt) · [Teknik doküman](docs/TEKNIK.md)
@@ -37,7 +37,7 @@ Saf HTML + CSS + JavaScript · bağımlılıksız · mobil yatay odaklı
    ```bash
    git clone https://github.com/Nawresty/101-okey.git
    ```
-2. `versions/v0.6.4/index.html` dosyasını çift tıkla.
+2. `versions/v0.6.5/index.html` dosyasını çift tıkla.
 
 Sunucu gerekmez; `file://` üzerinden çalışır. Tek tıkla denemek için üstteki **Oyna** bağlantısı.
 
@@ -70,7 +70,7 @@ Tam liste ve açıklamalar: [`arsiv/README.md`](arsiv/README.md)
 | 3a–3b | `patch3a` … `patch3bhotfix`, `patch3bref1/2` |
 | 3c | `patch3c1`, `patch3c2a/b`, `patch3c3`, `patch3c4`, `patch3c5` |
 | 4a–4d | `patch4a` … `patch4dhotfix` |
-| Güncel | [`versions/v0.6.4`](versions/v0.6.4) + [etiketler](https://github.com/Nawresty/101-okey/tags) |
+| Güncel | [`versions/v0.6.5`](versions/v0.6.5) + [etiketler](https://github.com/Nawresty/101-okey/tags) |
 
 > Arşiv klasörleri tarihseldir; güncel kuralları/iyileştirmeleri içermez.
 > Canlı demo yalnızca güncel sürümdür.
@@ -91,7 +91,7 @@ tools/             publish.sh, release_notes.py
 Testler Playwright + Chromium ister (repo boyutunu şişirmemek için `test-tools/` git dışında):
 
 ```bash
-VERSION=v0.6.4 ./tests/run.sh
+VERSION=v0.6.5 ./tests/run.sh
 ```
 
 ## Dokümanlar

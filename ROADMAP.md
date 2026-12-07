@@ -121,7 +121,17 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] `bench_repaint.py`, `bench_paint.py`
 - [x] Gerçek oyun: masaüstünde 108 >33 ms kare → **0**
 
-## 4f.5 — v0.6.5 ⏳ (mobil sürükleme)
+## 4f.5 — v0.6.5 ✅ (kırpma + meld diff + tam ekran)
+
+- [x] `contain: paint` → `layout style` (uçan taşlar kırpılmıyor)
+- [x] `meldsSig` düzeltmesi: hedef değişimi ızgarayı yeniden kurmuyor
+- [x] `will-change` kaldırıldı, FLIP `animate()` batch
+- [x] `render()` yeniden giriş koruması, `refreshPlans` debounce, `resize` debounce
+- [x] Tam ekran + `orientation.lock('landscape')` (portre kapısı + ayarlar)
+- [x] `?diag=1`: `gpu=`, `will-change=`, `loafTop=`
+- [x] `tests/v065.test.py` (19 kontrol)
+
+## 4f.6 — v0.6.6 ⏳ (mobil sürükleme)
 
 - [ ] Dokunmada sürükleme başlatma (8 px eşik) + pointer capture
 - [ ] `lostpointercapture` / `pointercancel` iptali
