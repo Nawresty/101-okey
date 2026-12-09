@@ -5,6 +5,157 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.52] - 2026-12-10
+
+### Fixed — çift açan oyuncunun kural eşitliği
+Çift açan oyuncu, seri açanla aynı kurallara tabi olmalı. Üç yerde zorlanmış
+kısıt vardı; üçü de kaldırıldı:
+
+| Yer | Eski kısıt | Sonuç |
+|---|---|---|
+| `humanDraw` | “Çift açan oyuncu yandan taş alamaz.” | Yandan çekme **engelleniyordu** |
+| `canProcessAny` / `updateMeldTargets` | Yalnız `run` + yalnız başkasının peri | **Renk perleri (set)** ve **kendi perleri** işlenemiyordu |
+| `computeAddMelds` (pairs dalı) | Yalnız çift planı üretiyordu | Per planı hiç hesaplanmıyordu → “İşle”/“Per Ekle” **pasif** kalıyordu |
+| `humanProcessAll` | Aynı `run`/`owner` kısıtı | Taş yerleştirilmiyordu |
+
+Örnek (artık çalışıyor): çift açmışsın, elinde **siyah 1**; masada
+**kırmızı 1 + mavi 1 + sarı 1** (renk peri/set) → “İşle” aktif, taş 4. renk
+olarak ekleniyor.
+
+### Fixed — `meld-slot` kırpması (animasyon yuvada beliriyordu)
+`.meld-slot { contain: paint }` içeriği kırpıyordu; ıstakadan yuvaya uçan taş
+yuvanın dışındayken görünmüyor, yalnız yuvaya girince beliriyordu
+(“masanın altından kayarak geliyor”). `contain: layout` yapıldı.
+
+### Added — `tests/pairs.test.py` (13 kontrol)
+Çift açan kural eşitliği: yandan çekme, set'e işleme, kendi perine işleme,
+“İşle” aktifliği, gerçek yerleştirme + animasyon, seri açanın davranışının
+değişmediği.
+
+### Fixed — `settings.test.py` flaky
+`reload` sonrası sabit 500 ms yerine `wait_for_function` ile uygulamanın
+hazır olması bekleniyor (3 ardışık çalıştırmada kararlı).
+
+### Test altyapısı
+- **Playwright Firefox 159** kuruldu (`test-tools/browsers/firefox-1572`).
+  Kurulum/kullanım: `tests/README-FIREFOX.md` (sandbox `TMPDIR` notu ile).
+  Doğrulama: Firefox’ta da açma animasyonu 16 taş ile çalışıyor.
+- `tests/anim.test.py`: üst sınırın yanına **alt sınır** (`finite ≥ 1`),
+  `contain: paint` taraması ve kırpma hit-test’i eklendi (26 → 37 kontrol).
+
+## [v0.6.51] - 2026-12-09
+
+### Fixed — "taş atınca ıstakadaki tüm taşlar çöpe uçuyor"
+`js/game/15-flip.js` içinde v0.6.2'de eklenen "iki geçiş" optimizasyonu tek bir
+`seen` seti kullanıyor ve ikinci geçişten **önce** `seen.clear()` çağırıyordu.
+Bu yüzden "kaybolan taş" döngüsünde set boş görünüyor, ıstakadaki **22 taşın
+tamamı "kayboldu"** sanılıp her biri için çöpe uçan `flip-ghost` üretiliyordu.
+
+Ölçüm (22 taşlı ıstakada 1 taş atışı):
+
+| | v0.6.5 | v0.6.51 |
+|---|---|---|
+| `flip-ghost` düğümü | **23** | **0** |
+| Toplam animasyon | **27** | **4** |
+| `discard` süresi (4× yavaş) | 2,9–3,8 ms | **2,3–2,4 ms** |
+
+- `presentIds` (bu render'da DOM'da olan taşlar, **temizlenmez**) ve
+  `animatedIds` (animasyon alanlar) ayrıldı.
+- `GHOST_LIMIT = 6` savunma sınırı: bir karede en fazla 6 hayalet.
+
+### Fixed — uçan taşın ızgarayı bozması
+v0.6.5'te eklenen `.tile.is-flipping { position: relative }` kaldırıldı:
+`.meld-slot .tile` zaten `position: absolute` olduğu için relative'e zorlamak
+taşı yuvasından çıkarıp ızgarayı dağıtıyordu. Artık yalnız `z-index`.
+
+### Fixed — isim plakası ve ıstaka geçişlerinde paint
+- `.nameplate` → `border-color`/`background`/`box-shadow` geçişleri kaldırıldı;
+  aktif vurgu `::after` halkası + **opacity** geçişi.
+- `.rack-area` ve `.rack-slot .tile` → `box-shadow` geçişleri kaldırıldı,
+  yalnız `transform` kaldı.
+- Ölçüm: sıra değişiminde 20 paint animasyonu → **2 opacity**.
+
+### Fixed — uçan taşın yuvada kırpılması ("masanın altından kayarak geliyor")
+v0.6.5'te `.meld-slot { contain: paint }` eklenmişti. `paint` **kırpar**:
+ıstakadan yuvaya uçan taş, yuvanın dışındayken görünmüyor, yalnız yuvaya
+girince beliriyordu. Bu yüzden işleme/açma animasyonları "anında geliyor"
+gibi görünüyordu. `.meld-slot` artık `contain: layout` (kırpma yok).
+
+Kanıt: yuvanın 70 px soluna konan taş `clipped: true` → `clipped: false`.
+
+### Added — `tests/anim.test.py` (37 kontrol)
+"HİÇBİR FİLTRE UYGULAMAYAN" animasyon bütçesi testi. Eylem yolları: deste
+çekme, yandan alma, insan/YZ atışı, seri/çift dizme, işle, aç. Her eylemden
+sonra ölçer:
+
+- `.flip-ghost` sayısı (≤ 1–2)
+- **tek seferlik** animasyon sayısı (sonsuz CSS nabızları ayrı sayılır)
+- animasyon hedeflerinin sınıfı (yanlış taş animasyona girmesin)
+- DOM düğümü sızıntısı (eylem öncesi/sonrası)
+- taş kimliği çakışması (model bütünlüğü)
+- ardışık 5 atışta hayalet birikmemesi
+- **animasyon VAR mı** (alt sınır) — v0.6.51'de açma/işleme `finite: 0`
+  çıktığı hâlde test "geçiyordu"; artık her eylemde `≥ 1` şartı var
+- **hiçbir kapsayıcıda `contain: paint` yok** + yuvadan dışarı taşan taşın
+  gerçekten görünür olduğu (hit-test)
+
+> Bu testin varlık nedeni: önceki paketler `target.classList.contains('tile')`
+> filtresi kullandığı için `flip-ghost` sınıfındaki 23 hayaleti **görmüyordu**.
+
+## [v0.6.5] - 2026-12-08
+
+### Fixed — kırpma (en görünür hata)
+v0.6.2'de boyama alanını daraltmak için `.rack-area`, `.rack`, `.meld-grid`,
+`.center`, `.discard-pile`, `.seat`'e `contain: layout paint` eklenmişti.
+**`paint` kırpar**: FLIP ile uçan taşlar kapsayıcı sınırını aştığında kesiliyordu
+("animasyonlar yeşil alanın altından geliyor"). `contain: layout style`'a geçildi
+(layout izolasyonu korunur, kırpma yok). `paint` yalnız `.meld-slot`'ta kaldı.
+
+### Fixed — tüm taşların animasyona girmesi
+`renderMelds` imzası `meldTargets`/`pairAreaOwner` içeriyordu; her taş
+seçiminde/atışında imza değişip **tüm ızgara yeniden kuruluyordu** (ölçüm: 9 taşın
+9'u yeniden oluşturuldu). FLIP hepsini "yeni taş" sanıp uçuruyordu.
+- Hedef artık imzaya dahil değil; `syncMeldTargets()` yalnız `classList` günceller.
+- Sonuç: hedef değişiminde yeniden kurulan taş **0**.
+
+### Performance
+| Metrik (4× yavaş, S8 profili) | v0.6.4 | v0.6.5 |
+|---|---|---|
+| `render()` | 1,24 ms | **0,31 ms** (−75%) |
+| `refreshPlans()` | 0,665 ms | **0,005 ms** (değişmediyse hesaplanmaz) |
+| Hedef değişiminde yeniden kurulan meld taşı | 9/9 | **0/9** |
+
+- **`will-change: transform` kaldırıldı.** v0.6.3'te FLIP sırasında her uçan taşa
+  ekleniyordu; el açmada 28 taş → 28 GPU katmanı. S8/Opera'da bellek baskısı
+  yapıp kareyi 749 ms'ye çıkarıyordu (diag `loaf.worst`).
+- **FLIP `animate()` batch:** 28 ayrı senkron çağrı yerine tek yığın.
+- **`render()` yeniden giriş koruması:** render içinden render çağrılırsa yutulur.
+- **`refreshPlans` debounce:** ıstaka/okey/açma durumu değişmedikçe hesaplanmaz.
+- **`resize` debounce (150 ms):** adres barı gizlenince tetiklenen resize her
+  seferinde ızgarayı yeniden ölçeklemiyor (yalnız yükseklik değiştiyse).
+- Uçan taş `z-index: 40` + `position: relative` (her şeyin üstünde, kırpılmadan).
+
+### Added — tam ekran + otomatik yatay
+- `js/game/98-fullscreen.js`: `requestFullscreen({navigationUI:'hide'})` +
+  `screen.orientation.lock('landscape')`.
+- **Portre kapısında “Tam ekran + yan çevir” düğmesi** (adres barı yüksekliği
+  tarayıcıya göre değiştiği için UI ölçeği tutarsız kalıyordu; tam ekranda sabit).
+- **Ayarlar → Tam ekran** düğmesi.
+- Desteklenmeyen tarayıcıda (ör. iOS Safari `orientation.lock`) sessizce ikincil
+  yola düşer, kullanıcıya bilgi verir.
+- `html.is-fullscreen` → `100vh` sabit, `dvh` oynaması biter; portre kapısı gizlenir.
+
+### Added — teşhis (GPU / LoAF kaynağı)
+`?diag=1` panelinde:
+- `gpu=` → WebGL `UNMASKED_RENDERER_WEBGL`; **“SwiftShader” → ⚠ YAZILIM RASTER (CPU)**
+- `will-change=` → sayfadaki toplam `will-change` öğe sayısı
+- `loafTop=` → en uzun karenin süresi + render + style/layout + kaynak script
+
+### Added — testler
+- `tests/v065.test.py` (19 kontrol): kırpma yok, `contain:paint` yok, meld yeniden
+  kurulmuyor, uçan taş z-index, `will-change` sıfır, tam ekran API + gerçek
+  aç/kapa, diag alanları, resize debounce.
+
 ## [v0.6.4] - 2026-12-07
 
 ### Performance — tam ekran boyama maliyeti (asıl darboğaz)

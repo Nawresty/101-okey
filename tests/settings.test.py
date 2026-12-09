@@ -27,7 +27,13 @@ with sync_playwright() as p:
     chk("isim plakası", pg.evaluate("() => document.getElementById('youName').textContent") == 'Berkay')
     stored = json.loads(pg.evaluate("() => localStorage.getItem('okey.settings.v1')"))
     chk("depoya yazıldı", stored.get('name') == 'Berkay', stored)
-    pg.reload(wait_until='load'); pg.wait_for_timeout(500)
+    pg.reload(wait_until='load')
+    # v0.6.52: sabit süre yerine uygulamanın hazır olmasını bekle (flaky idi)
+    pg.wait_for_function(
+        "() => window.OkeyGame && document.getElementById('setName')"
+        " && document.getElementById('setName').value === 'Berkay'",
+        timeout=8000,
+    )
     chk("yenilemede korundu", pg.evaluate("() => document.getElementById('youName').textContent") == 'Berkay')
     chk("form yeniden dolu", pg.evaluate("() => document.getElementById('setName') && document.getElementById('setName').value") == 'Berkay')
 

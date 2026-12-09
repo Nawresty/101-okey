@@ -121,7 +121,34 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] `bench_repaint.py`, `bench_paint.py`
 - [x] Gerçek oyun: masaüstünde 108 >33 ms kare → **0**
 
-## 4f.5 — v0.6.5 ⏳ (mobil sürükleme)
+## 4f.5 — v0.6.5 ✅ (kırpma + meld diff + tam ekran)
+
+- [x] `contain: paint` → `layout style` (uçan taşlar kırpılmıyor)
+- [x] `meldsSig` düzeltmesi: hedef değişimi ızgarayı yeniden kurmuyor
+- [x] `will-change` kaldırıldı, FLIP `animate()` batch
+- [x] `render()` yeniden giriş koruması, `refreshPlans` debounce, `resize` debounce
+- [x] Tam ekran + `orientation.lock('landscape')` (portre kapısı + ayarlar)
+- [x] `?diag=1`: `gpu=`, `will-change=`, `loafTop=`
+- [x] `tests/v065.test.py` (19 kontrol)
+
+## 4f.5.1 — v0.6.51 ✅ (hayalet uçuşu + paint geçişleri)
+
+- [x] `presentIds`/`animatedIds` ayrımı (tüm elin çöpe uçması bitti: 23 → 0 hayalet)
+- [x] `.tile.is-flipping` position kaldırıldı
+- [x] `GHOST_LIMIT` savunma sınırı
+- [x] nameplate / rack-area / tile box-shadow geçişleri kaldırıldı
+- [x] `tests/anim.test.py` (26 kontrol, filtresiz animasyon bütçesi)
+
+## 4f.5.2 — v0.6.52 ✅ (çift açan kural eşitliği)
+
+- [x] Çift açan yandan taş çekebilir
+- [x] Çift açan renk perlerine (set) işleyebilir
+- [x] Çift açan kendi perine işleyebilir
+- [x] `computeAddMelds` çift dalında per planı
+- [x] `.meld-slot` kırpması (contain: paint → layout)
+- [x] `tests/pairs.test.py` (13), `anim` alt sınır (37), Firefox kurulumu
+
+## 4f.6 — v0.6.6 ⏳ (mobil sürükleme)
 
 - [ ] Dokunmada sürükleme başlatma (8 px eşik) + pointer capture
 - [ ] `lostpointercapture` / `pointercancel` iptali

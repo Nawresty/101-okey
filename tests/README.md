@@ -27,6 +27,8 @@ git’e girmez (458 MB). Yoksa **otomatik kurulum yapılmaz**; kullanıcıya sor
 | `rack.test.py` | v0.5.0: dizilimden açma (S1), canlı puan (G9), sürükleyerek bitiş, düğme emekliliği |
 | `a11y.test.py` | v0.6.0: seçim, touch-action, bağlam menüsü, klavye, odak tuzağı, aria-live, namespace, portre, rehber (35 kontrol) |
 | `motion.test.py` | v0.6.1–3: OS reduce kapamaz, yandan alma, tekrar sıçrama yok, **paint tetikleyen animasyon yok**, `?diag=1` |
+| `anim.test.py` | **v0.6.51:** filtresiz animasyon bütçesi — hayalet, finite/infinite, **alt sınır**, kırpma (hit-test), hedef, sızıntı, model bütünlüğü |
+| `v065.test.py` | v0.6.5: kırpma yok, meld yeniden kurulmuyor, uçan taş z-index, tam ekran, diag |
 | `perf.test.py` | 60 FPS, uzun animasyon zinciri, CPU throttle 4×, uygulama 'azalt' modu |
 
 Ortak yardımcılar: [`lib/common.py`](lib/common.py) (`VERSION`, `BASE_URL`, `chk`).
