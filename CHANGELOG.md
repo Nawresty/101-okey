@@ -5,6 +5,48 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.53] - 2026-12-10
+
+### Fixed — çift açan işleme sınırı (yön başına 2 taş)
+Çift açan oyuncu, başkasının perine **yalnız uzatma** yapabilir:
+perin **başından en fazla 2**, **sonundan en fazla 2** taş (yön başına ayrı;
+set'te toplam 2). 2'den fazlası yeni bir per kurmakla aynı olurdu
+(4‑5‑6'ya 7‑8‑9 eklemek = kendi perini indirmek).
+
+Örnek (test): masada `kırmızı 4‑5‑6`
+- elde 7‑8‑9‑10 → yalnız **7‑8** işlenir
+- elde 3‑2‑1 → yalnız **3‑2** (sola 2) işlenir
+- elde 3‑2 + 7‑8‑9 → **sol 2 + sağ 2** (toplam 4)
+
+### Fixed — çift açan yeni set/per indiremez
+v0.6.52'de `computeAddMelds` çift dalı, çift planı yoksa per planına düşüyordu;
+bu yüzden çift açan "Per Ekle" ile yeni per indirebiliyordu. Artık **yalnız çift
+planı** üretilir; "Per Ekle" çift açan için pasiftir. Seri açan davranışı aynı.
+
+### Fixed — sürükleme hayaleti imleci takip etmiyordu
+`45-drag.js`: ghost'un `left/top` değeri zaten taşın ekran konumuydu, ama
+`translate(clientX, clientY)` konumu **ikinci kez** ekliyordu. Taş imlecin
+`rect.left` kadar sağında, `rect.top` kadar altında kalıyordu; fare yukarı
+çekilince taş ekranın altından çıkıyordu.
+
+| | v0.6.52 | v0.6.53 |
+|---|---|---|
+| Hayalet – imleç farkı | **+408 px / +377 px** | **0 / 0** |
+
+İptal animasyonundaki çift ofset de düzeltildi (`translate(0,0)`).
+
+### Verified — okey cezası kuralı (değişiklik yok, test eklendi)
+- İşleme ve perden okey almada **takım/rakip ayrımı yok**
+- Perden okey alırken: **rakip** perinden → **+101, peri açana**;
+  **takım arkadaşı** perinden → **ceza yok**
+
+### Added — testler
+- `tests/rules.test.py` (15 kontrol): yön başına 2 taş (sağ/sol/iki yön),
+  seri açanda sınırsız, çift açanda per planı yok, seri açanda var,
+  rakip/takım okey cezası.
+- `tests/drag.test.py` §V: hayalet imleci tam takip ediyor mu (`|dx|,|dy| ≤ 2`).
+  15 → **19 kontrol**.
+
 ## [v0.6.52] - 2026-12-10
 
 ### Fixed — çift açan oyuncunun kural eşitliği

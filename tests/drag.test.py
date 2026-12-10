@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
-from common import URL, chk, RES
+from common import RES, URL, chk, dismiss_onboarding
 from playwright.sync_api import sync_playwright
 
 SETUP = """(o) => { const D = __okeyDebug, E = D.engine, t = (c, n) => E.makeTile(c, n);
@@ -138,6 +138,28 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     chk("dokunmayla atıldı", pg.evaluate("() => __okeyDebug.state.discards[0].length") == 1)
     chk("JS hatası yok", not errs, errs[:3])
+
+    print("\n[V] Surukleme hayaleti imleci tam takip eder (v0.6.53)")
+    pg2 = dismiss_onboarding(b.new_page(viewport={'width': 1161, 'height': 485}))
+    e2 = []
+    pg2.on('pageerror', lambda e: e2.append(str(e)))
+    pg2.goto(URL, wait_until='load')
+    pg2.wait_for_timeout(1500)
+    pg2.evaluate("() => { __okeyDebug.clearTimers(); __okeyDebug.setDelays(0, 0, 0); __okeyDebug.startRound(); }")
+    pg2.wait_for_timeout(700)
+    box = pg2.evaluate("() => { const t = document.querySelector('.rack-slot .tile'); const r = t.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }")
+    pg2.mouse.move(box['x'], box['y'])
+    pg2.mouse.down()
+    pg2.mouse.move(box['x'] + 8, box['y'] - 120, steps=4)
+    pg2.wait_for_timeout(120)
+    off = pg2.evaluate("(pt) => { const g = document.querySelector('.drag-ghost'); if (!g) return null; const r = g.getBoundingClientRect(); return { dx: Math.round(r.x + r.width / 2 - pt[0]), dy: Math.round(r.y + r.height / 2 - pt[1]) }; }", [box['x'] + 8, box['y'] - 120])
+    pg2.mouse.up()
+    chk("hayalet var", off is not None, off)
+    if off:
+        chk("hayalet yatay imlecte (|dx| <= 2)", abs(off['dx']) <= 2, off)
+        chk("hayalet dikey imlecte (|dy| <= 2)", abs(off['dy']) <= 2, off)
+    chk("JS hatasi yok [V]", not e2, e2[:2])
+    pg2.close()
 
     b.close()
 

@@ -59,7 +59,7 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 /home/berkayk/Desktop/101 okey/
 ├── README.md · CHANGELOG.md · ROADMAP.md · LICENSE
 ├── versions/
-│   ├── CURRENT              # v0.6.52
+│   ├── CURRENT              # v0.6.53
 │   ├── v0.4.5/
 │   ├── v0.4.6/
 │   ├── v0.5.0/
@@ -70,7 +70,8 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 │   ├── v0.6.4/
 │   ├── v0.6.5/
 │   ├── v0.6.51/
-│   └── v0.6.52/             # güncel
+│   ├── v0.6.52/
+│   └── v0.6.53/             # güncel
 ├── docs/
 │   ├── HANDOFF.md · TEKNIK.md · YAYINLAMA.md · KURALLAR.txt
 │   ├── arsiv/KOD-INCELEME-4a.md
@@ -84,7 +85,7 @@ Mobil **yatay** öncelikli, optimize ve görsel olarak tatmin edici.
 └── .deploy/                 # (git dışı)
 ```
 
-### Güncel sürüm: `versions/v0.6.52/`
+### Güncel sürüm: `versions/v0.6.53/`
 - **60 dosya** — 4f.5.1: hayalet uçuşu (23 → 0), paint geçişleri, animasyon bütçesi testi
 - `index.html` (384 satır) + `css/` (24) + `js/engine/` (9) + `js/game/` (16) + 3 favicon
 - **Yarım kalmış iş yok** — v0.6.51 = tüm elin çöpe uçması bitti (23 ghost → 0), paint geçişleri temizlendi.
@@ -609,9 +610,9 @@ Chromium: **159.0.8154.6** (headless shell). Gerçek ikili:
 > `esprima` import ediliyor; Chromium `--no-sandbox` ile başlatılıp sayfa açıldı.
 > Testler **env değişkeni olmadan** çalışır (`tests/run.sh` yerel yolları kullanır).
 
-### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (v0.6.52)
+### 8.2 Çalıştırılan testler — TÜMÜ GEÇTİ (v0.6.53)
 
-Testler: `VERSION=v0.6.52 ./tests/run.sh` (varsayılan `versions/CURRENT`)
+Testler: `VERSION=v0.6.53 ./tests/run.sh` (varsayılan `versions/CURRENT`)
 
 | Paket | Kapsam | Sonuç |
 |---|---|---|

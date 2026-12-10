@@ -148,6 +148,14 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] `.meld-slot` kırpması (contain: paint → layout)
 - [x] `tests/pairs.test.py` (13), `anim` alt sınır (37), Firefox kurulumu
 
+## 4f.5.3 — v0.6.53 ✅ (işleme kuralları + sürükleme ofseti)
+
+- [x] Çift açan: yön başına en fazla 2 taş (baş 2 / son 2; set'te 2)
+- [x] Çift açan yeni set/per indiremez ("Per Ekle" pasif)
+- [x] Sürükleme hayaleti imleci tam takip eder (408/377 px kayma → 0)
+- [x] Okey cezası doğrulandı: rakip +101 (peri açana), takım arkadaşı 0
+- [x] `tests/rules.test.py` (15), `drag` 15 → 19 kontrol
+
 ## 4f.6 — v0.6.6 ⏳ (mobil sürükleme)
 
 - [ ] Dokunmada sürükleme başlatma (8 px eşik) + pointer capture
