@@ -5,6 +5,91 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.57] - 2026-12-10
+
+### Fixed — sahte okey (★) semantiği
+**Kural:** gösterge kırmızı 5 ise okey = kırmızı 6'dır. Kırmızı 6 taşı okey olur
+ve her taşın yerine geçer; oyun bu taşı "eksik" bıraktığı için **sahte okey (★)
+kırmızı 6'nın yerini doldurur** — ama joker gibi her taşın yerine geçmez.
+
+| Taş | Davranış |
+|---|---|
+| Gerçek okey (kırmızı 6) | **wild** — her taşın yerine geçer |
+| Sahte okey (★) | **kırmızı 6 kimliğinde NORMAL taş** — joker değil |
+
+- `isWild()`: `!tile.fake && isRealOkey(...)` → sahte okey wild **değil**
+- Sahte okey kimliği `bindFakeOkeyValues` ile gösterge+1'e bağlanır (zaten vardı)
+- `readRackClusters` çift doğrulamasındaki `!a.fake && !b.fake` kısıtı kaldırıldı:
+  iki sahte okey aynı kimlikte olduğu için **çift olur**
+- `findPairOpening` / `arrangeHand` içindeki özel `fake` dalları kaldırıldı
+  (normal taş gibi davranır)
+
+Sonuç: sahte okey kendi renginde/sayısında per ve çift oluşturur; **başka renge
+joker olarak girmez** (kırmızı pere siyah sahte okey girmez).
+
+### Fixed — seri perler sıralı dizilmeli
+`validateMeld` run kontrolü yalnız **sayı kümesine** bakıyordu:
+`4-6-5` dizilse bile `sorted = [4,5,6]`, `span 3 ≤ 3` → geçerli sayılıp puana
+giriyordu.
+
+Artık ıstakadaki **diziliş sırası** küçükten büyüğe olmalı; wild'lar boşluğu
+doldurur:
+
+| Diziliş | Sonuç |
+|---|---|
+| 4-5-6 | ✔ geçerli |
+| 4-6-5 | ✘ “Seri taşları küçükten büyüğe sıralı olmalı.” |
+| 6-4-5 | ✘ |
+| 4-★-6 | ✔ (wild boşluk doldurur) |
+| Setler (renk sırası serbest) | ✔ şart yok |
+
+Istaka planı testi: sıralı diziliş puan **15**, karışık diziliş puan **0**.
+
+### Added
+- `tests/okey2.test.py` (12 kontrol): sahte okey wild, 2 sahte okey çifti,
+  seri sıra kuralı (4 senaryo), set serbestliği, plan puanına yansıma.
+
+## [v0.6.56] - 2026-12-10
+
+### Fixed — okey çift olarak kullanılmıyordu
+Üç ayrı yerde engelleniyordu:
+
+| Yer | Sorun | Düzeltme |
+|---|---|---|
+| `readRackClusters` (`40-plan.js`) | Çift doğrulaması yalnız `color+num`, `isWild` yok | Okey yanına konan taşla **çift** sayılır (iki wild bir arada olmaz) |
+| `findPairOpening` (`60-ai.js`) | Okey döngüden tamamen atılıyordu | Okey **wild** olarak kullanılır; çifti olmayan **en yüksek sayılı** boşta taşın yanına konur |
+| `openWith(type='pairs')` (`20-round.js`) | Slot `wild: false` sabit | `wild: isWild(tile, okey)` |
+
+Sonuç: elinde 4 çift + okey + serbest taş varsa **5. çift** kurulur ve
+“Çift Aç” aktif olur (test: `count: 5`, `withWild: 1`).
+
+### Fixed — çift dizerken okey kenarda kalıyordu
+`arrangeHand(mode='pairs')`: okey artık **çifti olmayan en yüksek sayılı taşın
+yanına** yerleşir ve birlikte çift per olarak dizilir. Örnek test:
+`red5×2, blue7×2, yellow9×2, green2 + okey` → 4 çift (`5,7,9,2`), boşta taş yok.
+
+### Fixed — seri açan oyuncu çift indiremiyordu
+`computeAddMelds` (normal dal) yalnız ıstaka perlerine bakıyordu; çift alanı
+varsa elindeki çiftler de plana ekleniyor.
+
+### Fixed — “Per Ekle” ele bakıyordu, dizilime bakmıyordu
+`computeAddMelds` normal dalı `planHand(me.hand)` kullanıyordu; taşlar dağınık
+olsa bile uygun per varsa düğme aktif oluyordu. Artık **ıstaka diziliminden**
+(`buildRackPlan()`) okunur — v0.5.0 “S1” kuralının devamı.
+Test: dizili perde aktif, dağınık dizilimde **pasif**.
+
+### Fixed — işlek (×) göstergesi anında güncellenmiyordu
+`renderRack` yeniden kullanım koşulu yalnız **taş kimliği + seçim** bakıyordu;
+`is-islek` sınıfı değişse bile DOM’a dokunulmuyordu. Bu yüzden işaret ancak
+taşa tıklayınca veya dizme düğmesine basınca güncelleniyordu.
+`computeIslek()` / `applyIslekMark()` tek yere toplandı ve **her render’da**
+DOM yeniden kurulmadan sınıf güncelleniyor.
+
+### Added
+- `tests/okey.test.py` (14 kontrol): okeyli çift dizme, okeyle 5. çift,
+  işlek göstergesinin anında güncellenmesi, Per Ekle’nin dizilime bakması,
+  seri açanın çift indirmesi.
+
 ## [v0.6.55] - 2026-12-10
 
 ### Changed — sürükleme: taşın kendisi, anında yerleşme

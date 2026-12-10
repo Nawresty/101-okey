@@ -41,7 +41,7 @@ with sync_playwright() as p:
 
     print("\n[1] Yukleme / sozlesme")
     chk("JS hatasi yok", not ERRS, ERRS[:2])
-    chk("motor API 37", pg.evaluate("() => Object.keys(window.OkeyEngine).length") == 37)
+    chk("motor API 38", pg.evaluate("() => Object.keys(window.OkeyEngine).length") == 38)
     chk("OkeyGame API hazır", pg.evaluate("""() => { const N = window.OkeyGame;
         return ['boot','renderMatchSummary','startRound','arrangeRack','humanFinish']
           .every((k) => typeof N[k] === 'function') && Object.keys(N).length >= 110; }"""))
