@@ -156,6 +156,14 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] Okey cezası doğrulandı: rakip +101 (peri açana), takım arkadaşı 0
 - [x] `tests/rules.test.py` (15), `drag` 15 → 19 kontrol
 
+## 4f.5.4 — v0.6.54 ✅ (QoL)
+
+- [x] Toleranslı bırakma (`DROP_TOLERANCE = 34 px`, en yakın hedef)
+- [x] Dokunarak yandan alma + kendi çöpüne atma
+- [x] Seri/Çift Diz butonları ıstakanın iki yanında (dikey)
+- [x] Geçersiz bırakmada titreşim; dokunmada hayalet ofseti
+- [x] `tests/qol.test.py` (16 kontrol)
+
 ## 4f.6 — v0.6.6 ⏳ (mobil sürükleme)
 
 - [ ] Dokunmada sürükleme başlatma (8 px eşik) + pointer capture

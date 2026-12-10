@@ -5,6 +5,39 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.54] - 2026-12-10
+
+### QoL — Toleranslı bırakma (milimetrik isabet bitti)
+`dropTargetAt` yalnız `elementFromPoint` ile **tek noktaya** bakıyordu; yuvalar
+22×31 px ve aralarında 2 px boşluk olduğu için bırakma "milimetrik isabet"
+gerektiriyordu. Artık:
+1. doğrudan isabet varsa o kullanılır (hızlı yol),
+2. yoksa imlece **en yakın** hedef seçilir (`DROP_TOLERANCE = 34 px`).
+
+"En yakın" seçildiği için komşu yuvalarla çakışmaz; grid boşlukları da kapsanır.
+Ölçüm: yuvanın 6 px / 10 px dışına bırakma → doğru yuva; 400 px uzağa bırakma → red.
+
+### QoL — Dokunarak oynama (yalnız kenar/deste)
+- **Solundaki oyuncunun çöpüne dokun** → yandan taş al
+- **Kendi çöpüne dokun** (taş seçiliyken) → taşı at
+- Desteden çekme zaten dokunmayla çalışıyordu
+- Istaka içi manuel düzenleme yalnız sürükleme ile kalır (istenen davranış)
+
+### QoL — "Seri Diz" / "Çift Diz" ıstakanın iki yanında
+Başlık satırından çıkarıldı; ıstakanın soluna ve sağına, dikey yazılı olarak
+yerleştirildi (`rack-body` sarmalayıcı). Ölçüm: ıstakaya **10 px** mesafe,
+çakışma yok, 820 px'e kadar görünür (dar ekranda küçülür, çok kısa ekranda gizlenir).
+
+### QoL — Diğer
+- **Geçersiz bırakmada titreşim** (`navigator.vibrate(25)`, destekleyen cihazlarda)
+- **Dokunmada hayalet 34 px yukarı**: parmak taşı kapatmıyor (farede ofset yok)
+
+### Added
+- `tests/qol.test.py` (16 kontrol): tolerans (merkez/6 px/10 px/400 px),
+  dokunarak yandan alma, dokunarak çöpe atma, buton yerleşimi (boşluk ≤ 20 px,
+  çakışma yok), dar ekranda erişilebilirlik, yatay taşma yok.
+- `OkeyGame.dragDrop.dropTargetAt` ve `DROP_TOLERANCE` test için dışa açıldı.
+
 ## [v0.6.53] - 2026-12-10
 
 ### Fixed — çift açan işleme sınırı (yön başına 2 taş)

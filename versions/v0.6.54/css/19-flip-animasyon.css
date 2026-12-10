@@ -1,0 +1,58 @@
+/* ==========================================================
+   19-flip-animasyon.css — FLIP animasyon katmani (3c-1)
+   ----------------------------------------------------------
+   Bu katman sadece animasyon yardimcilari icerir.
+   Yerlesim/olcu degiskenleri burada TANIMLANMAZ.
+   ========================================================== */
+
+/* ---- Kaybolan tasin hayalet kopyasi (cope/pere ucus) ---- */
+.flip-ghost {
+  position: fixed;
+  z-index: 9000;
+  pointer-events: none;
+  border-radius: calc(var(--tile-radius, 4px));
+  border: 1px solid #d5c9ab;
+  background: linear-gradient(160deg, #fffefa 0%, #fbf7ec 55%, #f2ebd9 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+/* ---- Animasyon suresince GPU katmani ----
+   Sadece transform/opacity animasyonlandigi icin
+   tarayicinin layout hesaplamasi tetiklenmez.          */
+.rack-slot .tile,
+.meld-slot .tile,
+.discard-slot .tile {
+  backface-visibility: hidden;
+}
+
+/* ---- Eski CSS dagitim animasyonunu devre disi birak ----
+   3c-1'den itibaren dagitim FLIP motoruyla yapiliyor
+   (bkz. js/game/15-flip.js). Cift animasyonu onlemek icin. */
+.rack.is-dealing .rack-slot > .tile {
+  animation: none !important;
+}
+
+/* ---- Hareket azaltma tercihi ----
+   Kullanici isletim sisteminde "hareketi azalt" sectiyse
+   hicbir tas animasyonu calismaz (JS tarafi da kontrol eder).
+
+   KAPSAM NOTU: Bu blok GLOBAL'dir (kirilim/media kosulu yok).
+   16-kirilim-yatay-telefon.css icindeki reduce blogu yalnizca
+   yatay telefon kiriliminda gecerliydi; masaustunde .nameplate
+   ve .turn-dot gecisleri 200ms suruyordu. Asagidaki genel katman
+   bu bosluğu kapatir. */
+html.motion-reduced .flip-ghost {
+    display: none !important;
+  }
+html.motion-reduced /* --- Tas animasyonlari / gecisleri --- */
+  .rack.is-dealing .rack-slot > .tile, html.motion-reduced .rack-slot .tile, html.motion-reduced .tile {
+    animation: none !important;
+    transition: none !important;
+  }
+html.motion-reduced /* --- Arayuz gecisleri (3c-1 tamamlama: global kapsam) --- */
+  .nameplate, html.motion-reduced .turn-dot, html.motion-reduced .rack-area, html.motion-reduced .tool-btn, html.motion-reduced .okey-btn, html.motion-reduced .okey-toast {
+    animation: none !important;
+    transition: none !important;
+  }
