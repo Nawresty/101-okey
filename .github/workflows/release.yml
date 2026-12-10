@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Sürümü doğrula
         run: |
@@ -24,15 +24,33 @@ jobs:
         run: |
           mkdir -p dist
           python3 tools/release_notes.py "${GITHUB_REF_NAME}" > dist/notes.md
-          cat dist/notes.md
+          echo "--- not (ilk 12 satır) ---"
+          head -12 dist/notes.md
 
       - name: Oynanabilir paket
-        run: python3 tools/package.py "${GITHUB_REF_NAME}"
+        run: |
+          python3 tools/package.py "${GITHUB_REF_NAME}"
+          ls -la dist/
 
       - name: Release oluştur
-        uses: softprops/action-gh-release@v2
-        with:
-          name: ${{ github.ref_name }}
-          body_path: dist/notes.md
-          files: dist/okey-*.zip
-          fail_on_unmatched_files: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        # v0.6.55: softprops/action-gh-release yerine `gh` CLI.
+        #   • Node 20 uyarısı/kaldırılması sorunu yok (gh yerel ikili)
+        #   • "Too many retries" (asset upload) için --clobber ile tek deneme
+        #   • Etiket için release zaten varsa günceller (idempotent)
+        run: |
+          set -euo pipefail
+          ZIP="$(ls dist/okey-*.zip | head -1)"
+          echo "paket: $ZIP"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TAG" --notes-file dist/notes.md
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" \
+              --title "$TAG" \
+              --notes-file dist/notes.md \
+              --verify-tag
+          fi
+          echo "Release hazır: $TAG"

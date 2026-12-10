@@ -32,7 +32,7 @@ with sync_playwright() as p:
         api: window.OkeyGame.prefersReducedMotion(),
         dur: window.OkeyGame.flipDurations.move })""")
     chk("OS reduce açık", o1['os'], o1)
-    chk("uygulama 'on'", o1['app'] == 'on', o1)
+    chk("animasyonlar her zaman açık", o1['api'] is False, o1)
     chk("API reduced değil", o1['api'] is False, o1)
     chk("DUR > 0 (animasyon açık)", o1['dur'] > 0, o1['dur'])
 
@@ -58,27 +58,6 @@ with sync_playwright() as p:
     pg.wait_for_timeout(120)
     d1 = pg.evaluate("() => window.OkeyGame.animStats()")
     chk("desteden çekme animasyonlu", d1['lastCount'] >= 1 and d1['lastDuration'] >= 180, d1)
-
-    print("\n[4] Uygulama 'Azalt' gerçekten kapatır")
-    pg.evaluate("""() => localStorage.setItem('okey.settings.v1', JSON.stringify(
-        {version:1, name:'Sen', animSpeed:'normal', motion:'reduced',
-         tileSize:'normal', contrast:false, sound:true}))""")
-    pg.reload(wait_until='load'); pg.wait_for_timeout(1200)
-    pg.evaluate("() => { __okeyDebug.clearTimers(); __okeyDebug.setDelays(0, 0, 0); }")
-    r1 = pg.evaluate("""() => ({ api: window.OkeyGame.prefersReducedMotion(),
-        cls: document.documentElement.classList.contains('motion-reduced'),
-        dur: window.OkeyGame.flipDurations.move })""")
-    chk("azalt: API + sınıf", r1['api'] and r1['cls'], r1)
-    chk("azalt: DUR 0", r1['dur'] == 0, r1['dur'])
-    pg.evaluate(SETUP, {}); pg.wait_for_timeout(150)
-    pg.evaluate("() => window.OkeyGame.humanDraw('discard')")
-    pg.wait_for_timeout(150)
-    chk("azalt: animasyon yok", pg.evaluate("() => window.OkeyGame.animStats().lastCount") == 0)
-    pg.evaluate("""() => localStorage.setItem('okey.settings.v1', JSON.stringify(
-        {version:1, name:'Sen', animSpeed:'normal', motion:'on',
-         tileSize:'normal', contrast:false, sound:true}))""")
-    chk("JS hatası yok [1-4]", not errs, errs[:2])
-    pg.close()
 
     print("\n[5] Yandan alınan taş, dizme sonrası tekrar uçmaz")
     pg2 = dismiss_onboarding(b.new_page(viewport={'width': 1161, 'height': 485}))

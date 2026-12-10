@@ -5,6 +5,58 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.55] - 2026-12-10
+
+### Changed — sürükleme: taşın kendisi, anında yerleşme
+- **Klon kaldırıldı.** Eskiden taş klonlanıp `.drag-ghost` olarak sürükleniyor,
+  asıl taş yerinde soluk kalıyordu ("saydam kopya"). Artık **asıl element**
+  `position: fixed` ile imleci takip eder.
+- **Bırakınca anında oturur.** `commitDrop` artık `animHint` vermiyor; eski
+  200 ms'lik FLIP taşı kaynak yuvadan uçurup gecikme yaratıyordu.
+- Bırakma sonrası yalnız **140 ms `scale(1.08→1)`** "oturma" efekti (konum yok).
+- Kritik CSS düzeltmesi: `.rack-slot .tile { inset: 0 }` kuralı `position: fixed`
+  ile birleşince taşı viewport'un sağına/altına yapıştırıyordu → `inset: auto !important`.
+
+### Changed — açma animasyonu daha okunur
+| | Önce | Sonra |
+|---|---|---|
+| Uçuş süresi | 430 ms | **620+ ms** |
+| Sıralı gecikme | 26 ms | **48 ms** (toplam ~900 ms) |
+| Yol | düz çizgi | **hafif yay** (24–90 px) |
+| Hedef | belirsiz | **açmadan önce hedef yuvalar 220 ms parlar** |
+| Varış | ani | `scale` ile oturma |
+
+### Removed — animasyon ayarları
+Ayarlar menüsü **kaldı**; yalnız animasyonla ilgili iki satır çıktı:
+- “Animasyon hızı” (Normal/Hızlı/Kapalı)
+- “Hareket” (Açık/Azalt)
+
+Süreler sabit ve iyi ayarlı. OS `prefers-reduced-motion` **bilinçli olarak yok
+sayılır** (animasyonlar kısa ve oyunun anlaşılması için gerekli).
+
+### Changed — dizme düğmeleri büyütüldü
+| | v0.6.54 | v0.6.55 |
+|---|---|---|
+| Genişlik | 28 px | **54 px** (dar ekranda 44) |
+| Yükseklik | 60 px | **110 px** (dar ekranda 96) — ıstaka 127 px |
+| İçerik | yalnız dikey yazı | **SVG ikon + dikey yazı** |
+
+İkonlar: Çift Diz = 2×2 kare, Seri Diz = artan uzunlukta 3 çubuk.
+`25-erisilebilirlik.css`'teki `.tool-btn { min-height: 34px }` kuralı eziyordu →
+özgüllük `.rack-body .rack-side-btn` yapıldı.
+
+### Fixed — Release workflow ("Too many retries", Node 20)
+`softprops/action-gh-release@v2` yerine **`gh` CLI** kullanılıyor:
+- `actions/checkout@v5` (Node 24 uyumlu)
+- `gh release create` / `edit` + `upload --clobber` → idempotent, asset retry yok
+- Node 20 deprecation uyarısı ortadan kalkar
+
+### Tests
+- `settings` (22), `motion` (24), `perf` (12): animasyon ayarı testleri
+  "ayar kaldırıldı" kontrollerine dönüştürüldü
+- `drag` (19): hayalet = asıl taş, imleci tam takip eder
+- `qol` (16): büyük düğme ölçüleri
+
 ## [v0.6.54] - 2026-12-10
 
 ### QoL — Toleranslı bırakma (milimetrik isabet bitti)

@@ -51,6 +51,10 @@ Tümü AA eşiğinin üzerinde. Ek olarak 4c’deki **yüksek kontrast** ayarı
   `opacity`/`transform` kullanır; `box-shadow`, `border-color`, `filter: drop-shadow`
   veya `background` animasyonu **yoktur** (`css/27-compositor.css`). `motion.test.py`
   bunu zorunlu kılar.
+- **Animasyon ayarları kaldırıldı (v0.6.55):** “Animasyon hızı” ve “Hareket”
+  ayarları yok. Süreler sabit; OS `prefers-reduced-motion` bilinçli olarak
+  yok sayılır. Ayarlar menüsü (ad, taş boyutu, kontrast, ses, rehber, tam ekran,
+  sıfırla) korunur.
 - **Tam ekran (v0.6.5):** Portre kapısında “Tam ekran + yan çevir” düğmesi ve
   Ayarlar → Tam ekran. `requestFullscreen({navigationUI:'hide'})` +
   `screen.orientation.lock('landscape')`. Adres barı gizlendiği için viewport

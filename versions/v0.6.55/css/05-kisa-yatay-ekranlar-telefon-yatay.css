@@ -1,0 +1,230 @@
+/* ==========================================================
+   101 Okey — 05-kisa-yatay-ekranlar-telefon-yatay.css
+   Kısa / yatay ekranlar (telefon yatay)
+   ========================================================== */
+
+/* ---------- Kısa / yatay ekranlar (telefon yatay) ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --tile-w: clamp(24px, 3.8vw, 32px);
+    --hand-gap: 3px;
+    --back-w: 24px;
+  }
+
+  .topbar {
+    padding: calc(4px + env(safe-area-inset-top)) 14px 2px;
+  }
+
+  .brand-badge {
+    width: 36px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  .brand-title {
+    font-size: 15px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+
+
+  .table-grid {
+    grid-template-columns: 84px minmax(0, 1fr) 84px;
+    gap: 4px;
+    padding: 2px 10px 4px;
+  }
+
+  .seat-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+
+
+  .avatar {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+
+  .pname {
+    font-size: 11px;
+  }
+
+  .nameplate {
+    gap: 5px;
+    padding: 3px 6px 3px 3px;
+  }
+
+  .nameplate-col {
+    gap: 2px;
+    padding: 4px;
+    border-radius: 9px;
+  }
+
+  .nameplate-col .pname {
+    font-size: 10px;
+  }
+
+
+  .seat-left,
+  .seat-right {
+    gap: 5px;
+  }
+
+
+
+  .center {
+    gap: 4px;
+    padding: 0;
+  }
+
+  .center::before {
+    font-size: 84px;
+  }
+
+
+
+
+  .deck-badge {
+    min-width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+
+  .status {
+    max-width: 52ch;
+    font-size: 9.5px;
+  }
+
+
+
+  .you-count {
+    font-size: 10px;
+  }
+
+
+  .bottombar {
+    padding: 4px 14px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .okey-btn {
+    min-height: 38px;
+    border-radius: 10px;
+    font-size: 12.5px;
+  }
+
+}
+
+/* Çok küçük yatay ekranlar: 21 taş tek sırada kalsın */
+@media (max-width: 620px) and (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --tile-w: 22px;
+    --hand-gap: 2px;
+  }
+
+
+  .status {
+    font-size: 9px;
+  }
+
+  .bottombar {
+    padding-top: 2px;
+  }
+
+  .okey-btn {
+    min-height: 36px;
+  }
+}
+
+/* ==========================================================
+   Patch 2 — Kurallar arayüzü
+   ========================================================== */
+
+/* ---------- Üst bar eylemleri ---------- */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.score-chip {
+  padding: 6px 10px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(244, 236, 216, 0.18);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--gold-strong);
+  outline-offset: 2px;
+}
+
+/* ---------- Sıra göstergesi ---------- */
+.turn-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.turn-dot.is-on {
+  background: var(--gold);
+  /* v0.6.4: 8px blur yerine 1px halka */
+  box-shadow: 0 0 0 1px rgba(217, 180, 91, 0.9);
+  animation: turn-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes turn-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+}
+
+.nameplate.is-active {
+  border-color: rgba(217, 180, 91, 0.65);
+  background: rgba(217, 180, 91, 0.16);
+  box-shadow:
+    0 0 0 1px rgba(217, 180, 91, 0.22),
+    0 0 18px rgba(217, 180, 91, 0.2);
+}

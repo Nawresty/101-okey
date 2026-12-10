@@ -164,6 +164,14 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] Geçersiz bırakmada titreşim; dokunmada hayalet ofseti
 - [x] `tests/qol.test.py` (16 kontrol)
 
+## 4f.5.5 — v0.6.55 ✅ (sürükleme + açma animasyonu + ayar temizliği)
+
+- [x] Taşın kendisi sürükleniyor (klon/saydam kopya yok), bırakınca anında oturur
+- [x] Açma animasyonu: 620+ ms, 48 ms stagger, yay yolu, hedef ön vurgusu, oturma
+- [x] Animasyon hızı/hareket ayarları kaldırıldı (ayarlar menüsü korundu)
+- [x] Dizme düğmeleri 54×110 px + SVG ikonlar
+- [x] Release workflow `gh` CLI'a taşındı (Too many retries / Node 20)
+
 ## 4f.6 — v0.6.6 ⏳ (mobil sürükleme)
 
 - [ ] Dokunmada sürükleme başlatma (8 px eşik) + pointer capture

@@ -37,29 +37,19 @@ with sync_playwright() as p:
     chk("yenilemede korundu", pg.evaluate("() => document.getElementById('youName').textContent") == 'Berkay')
     chk("form yeniden dolu", pg.evaluate("() => document.getElementById('setName') && document.getElementById('setName').value") == 'Berkay')
 
-    print("\n[3] Animasyon hızı")
-    base = pg.evaluate("() => window.OkeyGame.flipDurations.move")
-    pg.click('#menuSettingsBtn'); pg.wait_for_timeout(150)
-    pg.select_option('#setSpeed', 'fast'); pg.wait_for_timeout(150)
-    fast = pg.evaluate("() => window.OkeyGame.flipDurations.move")
-    chk("hızlı: süre düştü", fast < base, (base, fast))
-    pg.select_option('#setSpeed', 'off'); pg.wait_for_timeout(150)
-    off = pg.evaluate("() => window.OkeyGame.flipDurations.move")
-    chk("kapalı: süre 0", off == 0, off)
-    pg.select_option('#setSpeed', 'normal'); pg.wait_for_timeout(150)
-    chk("normal: süre geri", pg.evaluate("() => window.OkeyGame.flipDurations.move") == base)
-
-    print("\n[4] Hareketi azalt")
-    pg.select_option('#setMotion', 'reduced'); pg.wait_for_timeout(150)
-    red = pg.evaluate("""() => ({attr: document.documentElement.dataset.motion,
-        cls: document.documentElement.classList.contains('no-anim'),
-        api: window.OkeyGame.prefersReducedMotion(), dur: window.OkeyGame.flipDurations.move})""")
-    chk("reduced: attr+class+API", red['attr'] == 'reduced' and red['cls'] and red['api'], red)
-    chk("reduced: DUR 0", red['dur'] == 0, red['dur'])
-    pg.select_option('#setMotion', 'on'); pg.wait_for_timeout(150)
-    chk("açık: geri alındı", pg.evaluate("() => !document.documentElement.classList.contains('no-anim')"))
+    print("\n[3] Animasyon ayarları kaldırıldı (v0.6.55)")
+    gone = pg.evaluate("""() => ({
+        speed: !!document.getElementById('setSpeed'),
+        motion: !!document.getElementById('setMotion'),
+        dur: window.OkeyGame.flipDurations.move,
+        api: window.OkeyGame.prefersReducedMotion() })""")
+    chk("animasyon hızı ayarı yok", gone['speed'] is False, gone)
+    chk("hareket ayarı yok", gone['motion'] is False, gone)
+    chk("süreler sabit ve sıfırdan büyük", gone['dur'] > 0, gone)
+    chk("prefersReduced her zaman false", gone['api'] is False, gone)
 
     print("\n[5] Görsel tercihler + sıfırla")
+    pg.click('#menuSettingsBtn'); pg.wait_for_timeout(200)  # ayarlar kapalı kalmış olabilir
     pg.select_option('#setTileSize', 'large'); pg.check('#setContrast'); pg.wait_for_timeout(150)
     chk("büyük taş + kontrast", pg.evaluate("() => document.documentElement.classList.contains('is-large-tiles') && document.documentElement.classList.contains('is-high-contrast')"))
     pg.click('#setReset'); pg.wait_for_timeout(200)
@@ -101,7 +91,7 @@ with sync_playwright() as p:
     pg = dismiss_onboarding(ctx.new_page())
     pg.goto(BASE_URL, wait_until='load'); pg.wait_for_timeout(300)
     pg.evaluate("""() => localStorage.setItem('okey.settings.v1',
-        JSON.stringify({version:1, name:'Sen', animSpeed:'normal', motion:'on',
+        JSON.stringify({version:1, name:'Sen',
                         tileSize:'large', contrast:true, sound:true}))""")
     ok = 0
     for w, h in VPS:
