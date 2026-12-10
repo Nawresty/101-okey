@@ -5,6 +5,46 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.58] - 2026-12-11
+
+### Fixed — çift indirme “İşle”ye düşüyordu ve dizilime bakmıyordu
+v0.6.56’da **Per Ekle** dizilimden okumaya başladı, ama **İşle** hâlâ elden
+eşleştiriyordu:
+
+```js
+// canProcessAny + humanProcessAll (v0.6.57)
+const twin = me.hand.find(t => t.color === tile.color && t.num === tile.num);
+if (twin) return true;      // ❌ dizilime bakmıyor
+```
+
+Sonuç: taşlar dağınık olsa bile elde çift varsa **İşle** aktif oluyor ve çifti
+indiriyordu (Per Ekle yerine İşle).
+
+Düzeltme:
+- `canProcessAny` içindeki çift dalı **kaldırıldı** — çift indirme “İşle” işi değil.
+- `humanProcessAll` içindeki “çift alanına işleme” bloğu **kaldırıldı**.
+- Çift indirme yalnız **Per Ekle**’den yapılır ve o da **ıstaka dizilimine** bakar.
+
+### Fixed — çift açanda da aynı hata
+`computeAddMelds` çift dalı eli tarayıp eşleri buluyordu (`buckets`). Artık
+`buildRackPlan().pairs` — yani **dizilim** — kullanılıyor.
+
+### Davranış tablosu (test edildi)
+
+| Durum | İşle | Per Ekle |
+|---|---|---|
+| Seri açan, çift **dağınık** | pasif | **pasif** |
+| Seri açan, çift **yan yana** | pasif | **aktif** |
+| Çift açan, çift **dağınık** | pasif | **pasif** |
+| Çift açan, çift **yan yana** | pasif | **aktif** |
+| Masadaki pere taş işleme | **aktif** | (varsa) |
+
+İşle yalnız masadaki perlere taş ekler; çifti **indirmez**.
+
+### Added
+- `tests/layoutrule.test.py` (13 kontrol): dağınık/yan yana × seri/çift açan,
+  İşle–Per Ekle ayrımı, İşle’nin çift indirmemesi.
+
 ## [v0.6.57] - 2026-12-10
 
 ### Fixed — sahte okey (★) semantiği

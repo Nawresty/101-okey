@@ -31,6 +31,7 @@ git’e girmez (458 MB). Yoksa **otomatik kurulum yapılmaz**; kullanıcıya sor
 | `qol.test.py` | **v0.6.54:** toleranslı bırakma, dokunarak alma/atma, buton yerleşimi |
 | `okey.test.py` | **v0.6.56:** okey çift olarak, işlek anında, Per Ekle dizilime bakar |
 | `okey2.test.py` | **v0.6.57:** sahte okey wild, seri perlerde sıralı diziliş |
+| `layoutrule.test.py` | **v0.6.58:** çift indirme dizilime bağlı, İşle ≠ Per Ekle |
 | `rules.test.py` | **v0.6.53:** çift açan yön başına 2 taş, per indirme yasağı, okey cezası (rakip/takım) |
 | `v065.test.py` | v0.6.5: kırpma yok, meld yeniden kurulmuyor, uçan taş z-index, tam ekran, diag |
 | `perf.test.py` | 60 FPS, uzun animasyon zinciri, CPU throttle 4×, uygulama 'azalt' modu |

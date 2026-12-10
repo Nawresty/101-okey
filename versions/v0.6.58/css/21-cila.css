@@ -1,0 +1,120 @@
+/* ==========================================================
+   101 Okey — 21-cila.css (3c-4 görsel cila)
+   ----------------------------------------------------------
+   Bu katman EN SON yüklenir; önceki dosyaların üzerine
+   yalnızca görsel iyileştirme yazar. Yerleşim/ölçü değiştirmez.
+   Bölümler:
+     1) Koltuk takım renkleri
+     3) Per slotu "oturmuş" gölge
+     4) Istaka ahşap dokusu
+     5) Masa çuha dokusu
+     6) Modal kapanış animasyonu
+   (2) taş gölgeleri doğrudan 03-taslar.css içinde güçlendirildi.)
+   ========================================================== */
+
+/* ---------- 1) Koltuk takım renkleri ----------
+   Takımlar: 0 = Sen + Kerem (altın), 1 = Elif + Zeynep (turkuaz).
+   Veri `state.players[i].team`; DOM'da `data-team`. */
+:root {
+  --team-0-accent: #e6c676;
+  --team-0-glow: rgba(230, 198, 118, 0.45);
+  --team-1-accent: #5fc9d6;
+  --team-1-glow: rgba(95, 201, 214, 0.42);
+}
+
+.seat[data-team="0"],
+.rack-area[data-team="0"] {
+  --team-accent: var(--team-0-accent);
+  --team-glow: var(--team-0-glow);
+}
+
+.seat[data-team="1"],
+.rack-area[data-team="1"] {
+  --team-accent: var(--team-1-accent);
+  --team-glow: var(--team-1-glow);
+}
+
+/* Sıra vurgusu bozulmasın: takım rengi yalnızca aktif olmayan plakada. */
+.seat[data-team] .nameplate:not(.is-active),
+.rack-area[data-team] .nameplate:not(.is-active) {
+  border-color: var(--team-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 10px -4px var(--team-glow);
+}
+
+.seat[data-team] .avatar,
+.rack-area[data-team] .avatar {
+  box-shadow:
+    0 0 0 2px #14100a,
+    0 0 0 3px var(--team-accent),
+    0 2px 6px rgba(0, 0, 0, 0.42);
+}
+
+/* 1. takım avatarı turkuaz; 0. takım mevcut altın gradyanı korur. */
+.seat[data-team="1"] .avatar,
+.rack-area[data-team="1"] .avatar {
+  background: linear-gradient(160deg, #c8f0f5, #479fae);
+  color: #06282d;
+}
+
+/* ---------- 3) Per slotu (v0.6.4) ----------
+   ÖNCE: 416 yuva × (radial-gradient + inset box-shadow).
+   Bu, oyunun EN PAHALI boyama işiydi: her ızgara boyamasında 416
+   gradient + 416 gölge yeniden raster ediliyordu (S8/Mali GPU'da
+   30-60 ms kare). Şimdi düz renk + 1 px kenarlık: blur yok. */
+.meld-slot {
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: none;
+  /* Kenarlık YERİNE outline: layout kutusunu değiştirmez (1 px taşma yapmaz). */
+  outline: 1px solid rgba(255, 255, 255, 0.045);
+  outline-offset: -1px;
+}
+
+/* ---------- 4) Istaka ahşap dokusu ----------
+   Mevcut 3 katman korunur; üstüne ince damar ve üst ışık eklenir.
+   `.rack-head` aynı ahşabı kullandığı için o da eşlenir. */
+.rack,
+.rack-head {
+  /* v0.6.2: 5 gradient → 3 */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 42%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 9px),
+    linear-gradient(175deg, var(--wood-light) 0%, var(--wood-mid) 42%, var(--wood-dark) 100%);
+}
+
+/* ---------- 5) Masa çuha dokusu ----------
+   Çok hafif çapraz dokuma + üst ışık + alt vinyet. Ölçü değiştirmez. */
+.table-surface {
+  /* v0.6.2: 5 gradient → 2 (paint alanı en büyük katman) */
+  background:
+    radial-gradient(150% 130% at 50% 122%, rgba(0, 0, 0, 0.34), transparent 56%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.012), rgba(0, 0, 0, 0.05));
+}
+
+/* ---------- 6) Modal kapanış animasyonu ----------
+   Süre JS ile aynı: 180 ms (90-ui-misc.js MODAL_CLOSE_MS).
+   `.okey-modal[hidden]` display:none olduğu için sınıf kalkınca kapanır. */
+.okey-modal {
+  transition: opacity 180ms ease;
+}
+
+.okey-modal.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.okey-modal-card {
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.okey-modal.is-closing .okey-modal-card {
+  opacity: 0.55;
+  transform: translateY(10px) scale(0.96);
+}
+
+html.motion-reduced .okey-modal, html.motion-reduced .okey-modal-card {
+    transition: none !important;
+  }
