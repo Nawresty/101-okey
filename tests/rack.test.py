@@ -20,7 +20,7 @@ SETUP = """(o) => { const D = __okeyDebug, E = D.engine, t = (c, n) => E.makeTil
       tile: s.tile ? t(s.tile[0], s.tile[1]) : t(s.c, s.n), wild: !!s.wild })) }));
   st.deck = []; for (let i = 0; i < 24; i += 1) st.deck.push(t('red', 1 + (i % 13)));
   st.takenFromDiscard = null; st.selectedId = null; st.meldTargets = [];
-  ['resultModal','finishModal','rulesModal','matchModal','confirmModal','howModal','settingsModal','startMenu','pauseMenu']
+  ['resultModal','rulesModal','matchModal','confirmModal','howModal','settingsModal','startMenu','pauseMenu']
     .forEach((id) => { const el = document.getElementById(id); if (el) el.hidden = true; });
   st.rackLayout = 'runs'; st.rackSlots = new Array(34).fill(null);
   if (o.arrange === false) window.OkeyGame.syncRackSlots(); else D.arrangeRack('runs');

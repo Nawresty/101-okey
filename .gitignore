@@ -16,3 +16,6 @@ Thumbs.db
 __pycache__/
 *.pyc
 dist/
+
+# Ajan çalışma notları (kişisel, git'e girmez)
+.agent/

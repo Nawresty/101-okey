@@ -1,0 +1,204 @@
+/* ==========================================================
+   101 Okey — 27-compositor.css (v0.6.3)
+   ----------------------------------------------------------
+   AMAÇ: sürekli çalışan "nabız" animasyonlarını BOYAMA
+   tetikleyen özelliklerden (box-shadow, border-color, filter,
+   background) arındırıp yalnızca `opacity` animasyonuna taşımak.
+   Opacity compositor'da çalışır: layout/paint tetiklemez.
+
+   Kural: bu dosyadaki tüm @keyframes YALNIZ opacity kullanır.
+   ========================================================== */
+
+/* ---------- Ortak nabız ---------- */
+@keyframes okey-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+@keyframes okey-pulse-soft {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 0.75; }
+}
+
+@keyframes okey-fade-in-out {
+  0%   { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* ---------- 1) Istaka: sıra vurgusu ----------
+   Eski: border-color + box-shadow animasyonu (her karede geniş şerit boyama).
+   Yeni: ::after halkası, yalnız opacity.
+   v0.6.5: `contain: paint` KALDIRILDI — uçan taşları kırpıyordu. */
+.rack-area {
+  position: relative;
+  contain: layout style;
+}
+
+.rack-area.is-active {
+  animation: none; /* v0.6.3: paint tetikleyen animasyon kaldırıldı */
+}
+
+.rack-area::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: 0;
+  /* v0.6.4: 14px blur yerine 1px halka (boyama maliyeti ~0) */
+  box-shadow: inset 0 0 0 2px rgba(217, 180, 91, 0.55);
+}
+
+.rack-area.is-active::after {
+  animation: okey-pulse 2.2s ease-in-out infinite;
+}
+
+/* Tek seferlik güçlü vurgu (yeni sıra): yalnız opacity */
+.rack-area.is-turn-start {
+  animation: none;
+}
+
+.rack-area.is-turn-start::after {
+  animation: okey-fade-in-out 700ms ease-out 1;
+}
+
+/* ---------- 2) Çöp hedefi: filter: drop-shadow yerine halka ---------- */
+.discard-pile.is-target .discard-slot {
+  animation: none;
+}
+
+.discard-pile.is-target .discard-slot::after {
+  animation: okey-pulse 1.2s ease-in-out infinite;
+}
+
+/* ---------- 3) Deste hedefi ---------- */
+.draw-deck.is-target {
+  animation: none;
+}
+
+.draw-deck.is-target::after {
+  animation: okey-pulse 1.3s ease-in-out infinite;
+}
+
+/* ---------- 4) Düğme "hazır" nabzı: box-shadow yerine halka ---------- */
+.okey-btn {
+  position: relative;
+}
+
+.okey-btn-gold.is-ready,
+.okey-btn-pair.is-ready,
+.okey-btn-meld.is-ready {
+  animation: none;
+}
+
+.okey-btn.is-ready::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 0 0 2px rgba(255, 244, 214, 0.75);
+}
+
+.okey-btn-gold.is-ready::after,
+.okey-btn-pair.is-ready::after,
+.okey-btn-meld.is-ready::after {
+  animation: okey-pulse 1.5s ease-in-out infinite;
+}
+
+/* ---------- 5) Boş yuvaya bırakma ipucu: background yerine halka ---------- */
+
+
+/* ---------- 6) Tek seferlik geri bildirimler: box-shadow yerine halka ----------
+   Bunlar kısa ve seyrek; yine de paint maliyetini düşürmek için
+   halka yaklaşımına alınır. */
+.is-reject,
+.is-accept {
+  animation: none;
+}
+
+.is-reject::after,
+.is-accept::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.is-reject::after {
+  box-shadow: 0 0 0 3px rgba(224, 90, 90, 0.85);
+  animation: okey-fade-in-out 420ms ease-out 1;
+}
+
+.is-accept::after {
+  box-shadow: 0 0 0 3px rgba(217, 180, 91, 0.9);
+  animation: okey-fade-in-out 500ms ease-out 1;
+}
+
+/* ---------- 7) Uçan taş ----------
+   v0.6.3'te burada `will-change: transform` vardı. El açmada 28 taş aynı
+   anda animasyon alınca 28 ayrı GPU katmanı oluşuyordu; S8/Opera'da
+   bellek baskısı yapıp kareyi 749 ms'ye çıkarıyordu. KALDIRILDI.
+
+   v0.6.51: `position: relative` de KALDIRILDI. `.meld-slot .tile` zaten
+   `position: absolute` olduğu için relative'e zorlamak taşı yuvasından
+   çıkarıp ızgarayı dağıtıyordu. Yığın sırası için yalnız z-index yeterli;
+   z-index `position: static` üzerinde etkisizdir, bu yüzden kural
+   yalnızca konumlanmış taşlara uygulanır. */
+.tile.is-flipping {
+  z-index: 40;
+  will-change: auto;
+}
+
+/* El açma/dagitim gibi toplu animasyonlarda taşlar istakanin
+   ustunde kalsin: kapsayici yigin sirasi yukseltilir (kirpma yok). */
+.rack.is-dealing,
+.rack-area.is-dealing {
+  z-index: 6;
+}
+
+/* ---------- 8) Hareket azaltma ---------- */
+html.motion-reduced .rack-area::after,
+html.motion-reduced .rack-area.is-turn-start::after,
+html.motion-reduced .discard-pile.is-target .discard-slot::after,
+html.motion-reduced .draw-deck.is-target::after,
+html.motion-reduced .okey-btn.is-ready::after,
+
+html.motion-reduced .okey-btn.is-ready::after {
+  opacity: 0.9;
+}
+
+/* ========== v0.6.55: açma öncesi hedef vurgusu ==========
+   Taşlar uçmadan önce hedef yuvalar kısa süre parlar; oyuncu nereye
+   gideceğini önceden görür. Yalnız opacity (compositor). */
+.meld-row.is-open-preview .meld-slot {
+  /* Animasyon YOK: sadece kısa süreli renk vurgusu (animasyon bütçesini
+     şişirmemek için). 220 ms sonra sınıf kaldırılır. */
+  background: rgba(217, 180, 91, 0.32);
+}
+
+/* Açma sırasında uçan taşlar hedefte "oturur" */
+.tile.is-settling {
+  animation: tile-settle 140ms ease-out;
+}
+
+/* ========== v0.6.58.1 (B8): "Geri Al" nabzı → compositor ==========
+   Eskiden `box-shadow` animasyonluydu (her karede boyama).
+   Artık ::after halkası + yalnız opacity. */
+.okey-btn.is-undo {
+  animation: none;
+}
+
+.okey-btn.is-undo::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.55);
+  animation: okey-pulse 1s ease-in-out infinite;
+}

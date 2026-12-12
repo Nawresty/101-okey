@@ -1,0 +1,281 @@
+/* ==========================================================
+   101 Okey — 15-butonlar.css
+   Butonlar
+   ========================================================== */
+
+/* ---------- Butonlar ---------- */
+.bottombar {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4px 8px calc(8px + env(safe-area-inset-bottom));
+}
+
+.okey-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-height: 42px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.okey-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.okey-btn:focus-visible {
+  outline: 2px solid var(--gold-strong);
+  outline-offset: 2px;
+}
+
+.okey-btn-primary {
+  border-color: rgba(255, 244, 214, 0.6);
+  background: linear-gradient(180deg, #f2d996 0%, #d9b45b 55%, #bf8f2f 100%);
+  color: #2c1e06;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.okey-btn-gold {
+  border-color: rgba(217, 180, 91, 0.45);
+  background: rgba(217, 180, 91, 0.13);
+  color: var(--gold-strong);
+}
+
+.okey-btn-pair {
+  border-color: rgba(180, 150, 235, 0.45);
+  background: rgba(180, 150, 235, 0.12);
+  color: #d9c7ff;
+}
+
+/* İşle düğmesi: işleme aksiyonu (yeşil ton) */
+.okey-btn-meld {
+  border-color: rgba(126, 200, 150, 0.45);
+  background: rgba(126, 200, 150, 0.12);
+  color: #c8f0d6;
+}
+
+.okey-btn-gold.is-ready,
+.okey-btn-pair.is-ready,
+.okey-btn-meld.is-ready {
+  border-color: rgba(255, 244, 214, 0.75);
+  color: #10240f;
+  animation: ready-pulse 1.5s ease-in-out infinite;
+}
+
+.okey-btn-gold.is-ready {
+  background: linear-gradient(180deg, #f2d996 0%, #d9b45b 55%, #bf8f2f 100%);
+}
+
+.okey-btn-pair.is-ready {
+  background: linear-gradient(180deg, #d9c7ff 0%, #b28fe6 55%, #8f68c9 100%);
+}
+
+.okey-btn-meld.is-ready {
+  background: linear-gradient(180deg, #c8f0d6 0%, #7ec896 55%, #4f9e6c 100%);
+}
+
+@keyframes ready-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(217, 180, 91, 0.2), 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(217, 180, 91, 0.1), 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.okey-btn:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+/* ---------- Kırılım: küçük telefon ---------- */
+@media (max-width: 380px) {
+  :root {
+    --rack-slot-w: 20px;
+    --rack-slot-h: 28px;
+    --discard-w: 17px;
+    --discard-h: 23px;
+    --seat-col: 62px;
+  }
+
+  .table-grid {
+    padding: 2px 5px 3px;
+  }
+
+  .bottombar {
+    gap: 5px;
+    padding: 3px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .okey-btn {
+    min-height: 38px;
+    padding: 0 5px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+
+  .tool-btn {
+    padding: 2px 6px;
+    font-size: 9px;
+  }
+
+  .status {
+    font-size: 9px;
+  }
+}
+
+/* ---------- Kırılım: masaüstü ---------- */
+@media (min-width: 1024px) {
+  :root {
+    --rack-slot-w: 38px;
+    --rack-slot-h: 52px;
+    --rack-gap: 2px;
+    --discard-w: 26px;
+    --discard-h: 36px;
+    --seat-col: 130px;
+  }
+
+  .table-grid {
+    gap: 10px;
+    padding: 8px 20px 10px;
+  }
+
+  .table-surface {
+    padding: 44px 0 44px;
+    border-radius: 22px;
+  }
+
+  .nameplate {
+    gap: 7px;
+    padding: 5px 10px 5px 5px;
+  }
+
+  .nameplate-col {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 7px 8px;
+    border-radius: 13px;
+  }
+
+  .nameplate-col .pname,
+  .pname {
+    font-size: 13px;
+  }
+
+  .avatar {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .open-chip {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+
+  .draw-strip {
+    gap: 12px;
+    min-height: 54px;
+    padding: 6px 14px;
+    border-radius: 16px;
+  }
+
+  .draw-deck {
+    width: 34px;
+    height: 46px;
+  }
+
+  .deck-badge {
+    min-width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .gosterge-slot {
+    width: 32px;
+    height: 43px;
+  }
+
+  .draw-label {
+    font-size: 8.5px;
+  }
+
+  .okey-line {
+    gap: 6px;
+    padding: 5px 10px;
+  }
+
+  .okey-label {
+    font-size: 9px;
+  }
+
+  .okey-line b {
+    font-size: 11.5px;
+  }
+
+  .status {
+    font-size: 12px;
+  }
+
+  .rack-area {
+    gap: 5px;
+    padding: 8px 12px 10px;
+    border-radius: 18px;
+  }
+
+  .rack-head {
+    min-height: 30px;
+  }
+
+  .you-count {
+    font-size: 12px;
+  }
+
+  .tool-btn {
+    padding: 5px 12px;
+    font-size: 11.5px;
+  }
+
+  .rack {
+    gap: 3px 3px;
+    padding: 9px 12px;
+    border-radius: 13px;
+  }
+
+  .rack::after {
+    left: 10px;
+    right: 10px;
+    top: calc(9px + var(--rack-slot-h) + 1px);
+    height: 3px;
+  }
+
+  .bottombar {
+    gap: 10px;
+    padding: 8px 20px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .okey-btn {
+    flex: 0 1 auto;
+    min-width: 150px;
+    min-height: 48px;
+    font-size: 14px;
+  }
+}

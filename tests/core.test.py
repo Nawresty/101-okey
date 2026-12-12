@@ -26,7 +26,7 @@ SETUP = """(o) => {
   else { st.deck = []; for (let i=0;i<24;i++) st.deck.push(t('red',1+(i%13))); }
   st.deckDrawnEmpty = false;
   if (o.discard1) st.discards[1] = o.discard1.map(([c,n]) => t(c,n));
-  ['resultModal','finishModal','rulesModal'].forEach((id) => { document.getElementById(id).hidden = true; });
+  ['resultModal','rulesModal'].forEach((id) => { document.getElementById(id).hidden = true; });
   st.rackLayout = 'runs'; st.rackSlots = new Array(34).fill(null);
   if (o.arrange !== false) D.arrangeRack('runs'); else D.syncRackSlots();
   D.refreshPlans(); D.render();

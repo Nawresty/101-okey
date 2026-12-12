@@ -5,19 +5,15 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 
 ## Durum
 
-| Aşama | Durum |
-|---|---|
-| 1–2 — Masa + kurallar | ✅ |
-| 3 — Görsel yenileme, animasyon, performans | ✅ |
-| 4a — Kod incelemesi + kalıcı testler | ✅ |
-| 4b — Menü, duraklat, maç özeti | ✅ |
-| 4c — Ayarlar + depolama | ✅ |
-| 4d — Sürükle-bırak | ✅ |
-| 4dhotfix / 4dhotfix2 — dvh + AdGuard/favicon | ✅ |
-| 4e — Dizilimden açma + canlı puan + bitiş | ✅ |
-| 4f — Erişilebilirlik + etkileşim korumaları + onboarding | ✅ |
-| 4g — Oturum kaydı | ⏳ sıradaki |
-| 5 — Kalan detaylar | ⏳ |
+- **Güncel sürüm:** `versions/v0.6.58.1` (inceleme bekliyor)
+- **Yayında:** `v0.6.58`
+- **Testler:** 18 paket, hepsi geçiyor
+- **Kod incelemesi:** [`docs/KOD-INCELEME-2026-12-12.md`](docs/KOD-INCELEME-2026-12-12.md)
+  — 99 kayıt · [`BUGLAR.md`](.agent/BUGLAR.md) (git dışı)
+- **Sürümlendirme:** ara sürümler `v0.6.58.x` (`v0.6.60` → `v0.6.6` karışmasın)
+
+> **Not:** `v0.6.59`, `v0.6.60`, `v0.6.61` numaraları **iptal**;
+> yerine `v0.6.58.1`, `v0.6.58.2`, `v0.6.58.3` kullanılır.
 
 ## 4e — v0.5.0 ✅
 
@@ -172,6 +168,96 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] Dizme düğmeleri 54×110 px + SVG ikonlar
 - [x] Release workflow `gh` CLI'a taşındı (Too many retries / Node 20)
 
+## 4f.5.6 — v0.6.56 ✅ (okey çift kullanımı + işlek göstergesi)
+
+- [x] Okey çift olarak kullanılır (readRackClusters, findPairOpening, openWith `wild`)
+- [x] Çift dizerken okey, çifti olmayan **en yüksek** sayılı taşın yanına
+- [x] Seri açan oyuncu da çift indirebilir (çift alanı varsa)
+- [x] “Per Ekle” elden değil **ıstaka diziliminden** okur
+- [x] İşlek (×) göstergesi **anında** güncellenir (renderRack reuse sınıfı da tazeler)
+
+## 4f.5.7 — v0.6.57 ✅ (sahte okey semantiği + seri sıra)
+
+- [x] Sahte okey (★) = gösterge+1 **kimliğinde normal taş**; joker değil
+      (`isWild` artık `!tile.fake` şartı arıyor)
+- [x] İki sahte okey birlikte çift olabilir
+- [x] Seri perler **sıralı** dizilmeli (4-5-6 ✔, 4-6-5 ✘); setlerde sıra serbest
+- [x] `tests/okey2.test.py` (12)
+
+## 4f.5.8 — v0.6.58 ✅ (çift indirme yalnız Per Ekle)
+
+- [x] “İşle” çift **indirmez** (çift bloğu kaldırıldı)
+- [x] Çift indirme yalnız **Per Ekle** + **dizilim** şartı
+- [x] Çift açan için de plan dizilimden okunur
+- [x] `tests/layoutrule.test.py` (13)
+
+## 4f.7 — v0.6.58.1 ✅ (P0: inceleme bulguları — kullanıcı etkisi)
+
+> Kaynak: `docs/KOD-INCELEME-2026-12-12.md` §3, §10, §11.
+> Her madde kanıtlı (ölçüm/tekrar üretim rapora yazıldı).
+
+- [x] **S1 — sahte okey cezası:** `handSum` içinden `tile.fake → +101`
+      kaldırılacak (kural: sahte okey yalnız o taşın **değerini** temsil eder)
+- [x] **B6 — çöp tıklama eşlemesi:** yalnız **sol** çöp (`prevIndex(HUMAN)`)
+      tıklanabilir; dört çöpü bağlayan `for` döngüsü kaldırılacak
+- [x] **B7 — desteden/çöpten sürükleyerek çekme** (S3): `#drawPile` ve
+      `.discard-pile` için `pointerdown` → ıstakaya bırakınca çek
+- [x] **B8 — `.okey-btn.is-undo` nabzı** `box-shadow` → `::after` + opacity
+      (S3 akıcılık; `27-compositor.css` kapsamına alınacak)
+- [x] **B1 — listener sızıntısı:** meld satırlarına her render'da yeni `click`
+      listener ekleniyor (3 render → tıklama 3 kez). Grid seviyesinde **delege**
+- [x] **B2 — plan tazeliği:** `plansSignature`'a `pairAreaOwner`, meld içeriği
+      ve `takenFromDiscard.used` eklenecek **veya** debounce kaldırılacak
+- [x] **B3 — oturma efekti:** `markSettled()` geri gelecek (`.is-settling` CSS'i
+      zaten var, JS yok)
+- [x] **B25 — bitiş türü seçimi kaldırıldı:** atılan taşa/düzene göre otomatik;
+      okey sürükleyerek bitiş çalışır; `finishModal` silindi
+- [x] **E26 — per/sette en fazla 1 okey** (çift istisnası korunur)
+- [x] **T1 — çift açanın yandan alma kısıtı UI'da kaldı:** `60-tiles-ui.js`
+      `renderDiscards` içindeki `openedType !== 'pairs'` şartı kaldırılacak
+- [x] **U1 — toast zamanlayıcı yarışı:** iç içe `setTimeout` iptal edilecek;
+      hızlı ardışık mesajda yeni toast `hidden=true` kalıyor (kanıtlı)
+- [x] **S2/S4/S5 — `renderStatus` eski metinler:** “Taş At”, “Bitir” (kaldırılmış
+      düğmeler) ve “çift açan yandan taş alamaz” (kaldırılmış kural) metinleri
+      güncellenecek
+- [x] **S4 — `.is-drop-hint`** CSS'i silinecek (kullanıcı kararı: kaldır)
+- [x] Testler: `s1` (sahte okey cezası), `b6` (çöp eşlemesi), `b7` (sürükleyerek
+      çekme), `listener` (tek tıklama = tek çağrı), `plan-freshness`, `settle`
+
+## 4f.8 — v0.6.58.2 ⏳ (P1: yapısal temizlik)
+
+- [ ] **B4:** `.flip-ghost` üzerindeki `will-change` kaldırılacak
+- [ ] **B5:** 53 ölü `html.motion-reduced` kuralı silinecek (10 dosya);
+      `prefersReduced()` sadeleştirilecek, `50-finish.js` ölü dalı temizlenecek
+- [ ] Ölü kod: `createMeldRow()`, `.hand-tools`, `.pile-deck`,
+      `.is-drop-hint` (ya bağlanacak ya silinecek — **S4 cevabına bağlı**)
+- [ ] **M1 — monkey-patch:** `95-a11y` (`render`, `openModal`, `closeModal`),
+      `96-ux` ve `97-diag` (`startRound` ×2) → açık kanca (`N.hooks.*`) veya
+      doğrudan çağrı; sarma kaldırılacak
+- [ ] **M2:** `nextIndex`/`prevIndex` oyuncu sayısına göre (`(i+n-1)%n`)
+- [ ] `70-melds-grid.js` anlamsız ternary'ler (`isPair ? MELD_ROWS : MELD_ROWS`)
+- [ ] `<script>` etiketlerine `defer` (29 senkron script)
+- [ ] **A1/A3 — YZ insandan farklı kural uyguluyor:** `aiTryMeldTiles` çift açan
+      için set/kendi peri engelliyor; `aiTryMeldPairs` sahte+gerçek okeyi
+      kullanmıyor → insanla eşitlenecek
+- [ ] **A2 — YZ çift açan 1 taş işliyor**, insan 2 → eşitlenecek
+- [ ] **D1 — diag `willChangeCount`** her 500 ms tüm DOM'u tarıyor → ölçümü
+      bozuyor; örnekleme/önbellek
+- [ ] **X1/X2 — `96-ux`:** resize debounce; `maybeMotionHint` ölü koşulu
+- [ ] **N2 — çift Escape dinleyicisi** (05-menu + 95-a11y)
+- [ ] **B9:** `syncRoving()` yalnız ıstaka değişince (render'ın **%27'si**)
+- [ ] **B10:** `renderStatus`/`renderTurn` koşulsuz `textContent` yazımı
+
+## 4f.9 — v0.6.58.3 ⏳ (P2: performans + bakım)
+
+- [ ] `syncMeldTargets()` yalnız hedef satırları güncellesin (416 tarama yerine)
+- [ ] `computeAddMelds()` içindeki gereksiz `buildRackPlan()` tekrarı
+- [ ] `95-a11y` `syncRoving()` her render'da değil, ıstaka değişince
+- [ ] **M3:** oyun geometrisi sınıflarına `okey-` öneki (AdGuard; HANDOFF R26)
+- [ ] `settings` paketinin flaky davranışı sağlamlaştırılacak
+- [ ] Firefox'u `run.sh`'a opsiyonel ikinci motor olarak ekle
+- [ ] `meld-row`'lara `role="button"` + `aria-pressed` (tıklanabilirlik)
+
 ## 4f.6 — v0.6.6 ⏳ (mobil sürükleme)
 
 - [ ] Dokunmada sürükleme başlatma (8 px eşik) + pointer capture
@@ -196,11 +282,19 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [ ] **G4** işleme ipucu rozeti (düşük öncelik)
 - [ ] **D2** kullanıcının bildirdiği kural eksikleri (maddeler bekleniyor)
 
-## Kullanıcıya sorulacaklar
+## Kullanıcıya sorulacaklar (kod incelemesi 2026-12-12)
 
-1. D2 kural eksikleri neler?
-2. G2 ★ ayrımı yeterli mi?
-3. G3 çöp mesafesi ince ayarı isteniyor mu?
+1. **S1:** Sahte okey **elde kalınca +101 ceza** almalı mı?
+   `70-scoring.js` şu an `tile.fake → +101` veriyor; “sahte okey = gösterge+1'in
+   yerini dolduran normal taş” kuralınla çelişebilir.
+2. **S2:** “Deste bitti” (`dry`) puanlaması doğru mu?
+   (bitiren 0 · açmayan +202 · açan `handSum × 1`)
+3. **S3:** Görsel pürüzler hangileri? (ekran görüntüsü / madde listesi)
+4. **S4:** `.is-drop-hint` (boş yuvaya bırakma ipucu) geri gelsin mi,
+   yoksa CSS silinsin mi?
+5. **D2:** Kural eksikleri (hâlâ bekleniyor)
+6. **G2:** ★ (sahte okey) görsel ayrımı yeterli mi?
+7. **G3:** Çöp mesafesi ince ayarı isteniyor mu?
 
 ## Teknik borç / notlar
 

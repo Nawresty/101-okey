@@ -5,6 +5,97 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.58.1] - 2026-12-12
+
+> **Yeni sürümlendirme:** bundan sonra ara sürümler `v0.6.58.x` olarak
+> numaralanır (`v0.6.60` → `v0.6.6` ile karışmasın diye).
+> P0 (kullanıcı etkisi) düzeltmeleri. Kaynak: `docs/KOD-INCELEME-2026-12-12.md`.
+
+### Fixed — sahte okey elde kalınca +101 ceza (S1)
+İki yerde birden:
+- `engine/70-scoring.js` `handSum`: `if (tile.fake || isRealOkey(...))` → yalnız gerçek okey
+- `engine/10-tiles.js` `tileValue`: aynı düzeltme
+
+| Durum | Önce | Sonra |
+|---|---|---|
+| Sahte okey elde | 13+101 = **114** | **13** |
+| Gerçek okey elde | 114 | 114 |
+| Düz taş | 5 | 5 |
+
+### Fixed — per/sette en fazla 1 okey (E26)
+`validateMeld` 2 okeyli set/run'a izin veriyordu; işleme tarafı (`canAddToMeld`)
+zaten 1'den fazlasını reddediyordu → tutarsızlık.
+Artık `wilds.length > 1` → *“Bir perde en fazla 1 okey kullanılabilir.”*
+**İstisna korunuyor:** çift perlerinde 2 okey geçerli (manuel dizilirse);
+otomatik çift dizme davranışı değişmedi.
+
+### Changed — bitiş türü artık SEÇİM DEĞİL (B25)
+`finishModal` (Normal −101 / Okey −202) **kaldırıldı**. Bitiş türü atılan taşa
+ve düzene göre otomatik:
+
+| Durum | Tür |
+|---|---|
+| Son taş gerçek okey | `okey` / `eldenOkey` / `cifttenOkey` |
+| El hiç açılmamış | `elden` |
+| Çift açmış | `ciftten` |
+| Aksi | `normal` |
+
+Ayrıca **okey atarak bitiş sürükleyerek de** çalışıyor (önceden yalnız modal
+üzerinden mümkündü) ve **tıklayarak atışta** da bitiş kontrolü var.
+
+### Fixed — çift açan oyuncu çöpü hedef göremiyordu (T1)
+`60-tiles-ui.js` `renderDiscards` içindeki `openedType !== 'pairs'` şartı
+kaldırıldı (kural v0.6.52'de kaldırılmıştı, UI'da unutulmuştu).
+
+### Fixed — çöp tıklama eşlemesi (B6)
+İki hata birden:
+- “Sol çöp” handler'ı `(HUMAN+3)%4` ile **sağ çöpe** bağlanıyordu
+- Dört çöpün hepsi `humanDraw('discard')` çağırıyordu → hangi çöpe dokunulsa
+  **soldaki** oyuncunun taşı alınıyordu
+
+Artık yalnız `prevIndex(HUMAN)` çöpü tıklanabilir.
+Ayrıca handler'daki `canAct()` (faz `discard` ister) ile `phase === 'draw'`
+çelişkisi giderildi — handler v0.6.54'ten beri **hiç çalışmıyordu**.
+
+### Fixed — meld satırlarında listener sızıntısı (B1)
+`renderMelds` her çalıştığında satıra yeni `click` listener ekliyordu
+(3 render → tıklama 3 kez, eski `index` closure'ı ile yanlış pere işleme riski).
+Artık **grid başına tek delege** listener + `dataset.meld`.
+
+### Fixed — plan tazeliği (B2)
+`plansSignature` yalnız `melds.length` içeriyordu; bir pere taş işlenince
+uzunluk aynı kaldığı için plan bayatlıyordu. İmzaya eklendi:
+- meld slotlarının taş kimlikleri
+- `pairAreaOwner`
+- `takenFromDiscard.used`
+
+### Fixed — sürükleme sonrası oturma efekti (B3)
+`settleTileAt()` geri geldi: bırakılan taşa 180 ms `is-settling`
+(`scale(1.08→1)`, konum animasyonu yok). Bırakma hâlâ **anında** —
+`commitDrop`'daki 200 ms'lik FLIP kaldırıldı (v0.6.55 kararı geri getirildi).
+
+### Fixed — “Geri Al” nabzı paint'ten compositor'a (B8)
+`fb-undo-pulse` (`box-shadow`) → `.okey-btn.is-undo::after` + `okey-pulse`
+(yalnız `opacity`).
+
+### Fixed — toast zamanlayıcı yarışı (U1)
+İç içe `setTimeout` iptal edilemiyordu; hızlı ardışık mesajda yeni toast
+`hidden=true` kalıyor, kullanıcı mesajı göremiyordu. `M.toastHideTimer` eklendi,
+iki timer de temizleniyor.
+
+### Fixed — eski özelliklere yönlendiren metinler
+- `renderStatus`: “Taş At” (4 yer), “Bitir” (1), “çift açan yandan taş alamaz” (1)
+- `index.html` “Nasıl oynanır”: “Taş At”
+
+### Removed
+- `#finishModal` ve bağlı 3 düğme/dinleyici
+- `.is-drop-hint` CSS'i (JS hiç bağlanmamıştı — kullanıcı kararı: kaldır)
+
+### Added
+- `tests/v0581.test.py` (28 kontrol): S1, E26, çift istisnası, B25, B6,
+  B1, B2, B3, B8, U1, metinler.
+- Yeni sürümlendirme: `v0.6.58.1` → `v0.6.58.2` → `v0.6.58.3`
+
 ## [v0.6.58] - 2026-12-11
 
 ### Fixed — çift indirme “İşle”ye düşüyordu ve dizilime bakmıyordu

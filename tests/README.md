@@ -33,6 +33,7 @@ git’e girmez (458 MB). Yoksa **otomatik kurulum yapılmaz**; kullanıcıya sor
 | `okey2.test.py` | **v0.6.57:** sahte okey wild, seri perlerde sıralı diziliş |
 | `layoutrule.test.py` | **v0.6.58:** çift indirme dizilime bağlı, İşle ≠ Per Ekle |
 | `rules.test.py` | **v0.6.53:** çift açan yön başına 2 taş, per indirme yasağı, okey cezası (rakip/takım) |
+| `v0581.test.py` | **v0.6.58.1:** S1, E26, B25, B6, B1, B2, B3, B8, U1, metinler (28) |
 | `v065.test.py` | v0.6.5: kırpma yok, meld yeniden kurulmuyor, uçan taş z-index, tam ekran, diag |
 | `perf.test.py` | 60 FPS, uzun animasyon zinciri, CPU throttle 4×, uygulama 'azalt' modu |
 
