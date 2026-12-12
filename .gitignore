@@ -15,7 +15,9 @@ Thumbs.db
 # Python / build
 __pycache__/
 *.pyc
-dist/
+# Kök dist/ üretim çıktısı (versiyon klasörlerindeki build/ yayınlanır)
+/dist/
+node_modules/
 
 # Ajan çalışma notları (kişisel, git'e girmez)
 .agent/

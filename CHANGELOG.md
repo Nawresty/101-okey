@@ -7,7 +7,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [v0.6.58.2] - 2026-12-12
 
-> P1 (yapısal temizlik). Kaynak: `docs/KOD-INCELEME-2026-12-12.md` + `BUGLAR.md`.
+> P1 (yapısal temizlik). Kaynak: `.agent/KOD-INCELEME-2026-12-12.md` (git dışı) + `BUGLAR.md`.
 
 ### Changed — monkey-patch → açık kanca (M1)
 Geç yüklenen katmanlar çekirdek fonksiyonları sarmayı bıraktı:
@@ -99,7 +99,7 @@ yanlışlıkla ardındaki seçiciyle birleşiyordu. Blok temizlendi;
 
 > **Yeni sürümlendirme:** bundan sonra ara sürümler `v0.6.58.x` olarak
 > numaralanır (`v0.6.60` → `v0.6.6` ile karışmasın diye).
-> P0 (kullanıcı etkisi) düzeltmeleri. Kaynak: `docs/KOD-INCELEME-2026-12-12.md`.
+> P0 (kullanıcı etkisi) düzeltmeleri. Kaynak: `.agent/KOD-INCELEME-2026-12-12.md` (git dışı).
 
 ### Fixed — sahte okey elde kalınca +101 ceza (S1)
 İki yerde birden:

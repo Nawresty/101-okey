@@ -3,13 +3,18 @@
 Sürüm geçmişi: [`CHANGELOG.md`](CHANGELOG.md) · Eski sürümler: [`arsiv/`](arsiv/)
 Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 
+## Modernizasyon
+
+Kod tabanını senkron düzenlenebilir hâle getirme planı:
+`.agent/PLAN-MODERNIZASYON.md` (git dışı) — 6 faz, `v0.6.58.3` → `v0.6.58.8`.
+
 ## Durum
 
 - **Güncel sürüm:** `versions/v0.6.58.2` (inceleme bekliyor)
-- **Yayında:** `v0.6.58`
+- **Yayında:** `v0.6.58.2`
 - **Testler:** 19 paket, hepsi geçiyor
-- **Kod incelemesi:** [`docs/KOD-INCELEME-2026-12-12.md`](docs/KOD-INCELEME-2026-12-12.md)
-  — 99 kayıt · [`BUGLAR.md`](.agent/BUGLAR.md) (git dışı)
+- **Kod incelemesi + plan:** `.agent/` altında (git dışı):
+  `KOD-INCELEME-2026-12-12.md` (99 kayıt) · `BUGLAR.md` · `PLAN-MODERNIZASYON.md`
 - **Sürümlendirme:** ara sürümler `v0.6.58.x` (`v0.6.60` → `v0.6.6` karışmasın)
 
 > **Not:** `v0.6.59`, `v0.6.60`, `v0.6.61` numaraları **iptal**;
@@ -193,7 +198,7 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 
 ## 4f.7 — v0.6.58.1 ✅ (P0: inceleme bulguları — kullanıcı etkisi)
 
-> Kaynak: `docs/KOD-INCELEME-2026-12-12.md` §3, §10, §11.
+> Kaynak: `.agent/KOD-INCELEME-2026-12-12.md` §3, §10, §11.
 > Her madde kanıtlı (ölçüm/tekrar üretim rapora yazıldı).
 
 - [x] **S1 — sahte okey cezası:** `handSum` içinden `tile.fake → +101`
