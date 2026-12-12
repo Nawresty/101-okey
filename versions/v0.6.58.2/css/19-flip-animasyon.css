@@ -1,0 +1,35 @@
+/* ==========================================================
+   19-flip-animasyon.css — FLIP animasyon katmani (3c-1)
+   ----------------------------------------------------------
+   Bu katman sadece animasyon yardimcilari icerir.
+   Yerlesim/olcu degiskenleri burada TANIMLANMAZ.
+   ========================================================== */
+
+/* ---- Kaybolan tasin hayalet kopyasi (cope/pere ucus) ---- */
+.flip-ghost {
+  position: fixed;
+  z-index: 9000;
+  pointer-events: none;
+  border-radius: calc(var(--tile-radius, 4px));
+  border: 1px solid #d5c9ab;
+  background: linear-gradient(160deg, #fffefa 0%, #fbf7ec 55%, #f2ebd9 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+  /* v0.6.58.2 (B4): will-change kaldırıldı (GPU katmanı) */
+  transform-origin: center center;
+}
+
+/* ---- Animasyon suresince GPU katmani ----
+   Sadece transform/opacity animasyonlandigi icin
+   tarayicinin layout hesaplamasi tetiklenmez.          */
+.rack-slot .tile,
+.meld-slot .tile,
+.discard-slot .tile {
+  backface-visibility: hidden;
+}
+
+/* ---- Eski CSS dagitim animasyonunu devre disi birak ----
+   3c-1'den itibaren dagitim FLIP motoruyla yapiliyor
+   (bkz. js/game/15-flip.js). Cift animasyonu onlemek icin. */
+.rack.is-dealing .rack-slot > .tile {
+  animation: none !important;
+}

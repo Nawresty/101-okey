@@ -1,0 +1,239 @@
+/* ==========================================================
+   101 Okey — 16-kirilim-yatay-telefon.css
+   Kırılım: yatay telefon
+   ========================================================== */
+
+/* ---------- Kırılım: yatay telefon ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --rack-slot-w: 19px;
+    --rack-slot-h: 26px;
+    --rack-gap: 1px;
+    --discard-w: 15px;
+    --discard-h: 21px;
+    --seat-col: 58px;
+  }
+
+  .topbar {
+    padding: calc(2px + env(safe-area-inset-top)) 10px 0;
+  }
+
+  .brand-badge {
+    width: 30px;
+    height: 22px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+
+  .brand-title {
+    font-size: 12px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .hand-chip,
+  .score-chip {
+    padding: 2px 6px;
+    font-size: 9px;
+  }
+
+  .icon-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 12px;
+  }
+
+  .table-grid {
+    gap: 3px;
+    padding: 1px 6px 2px;
+  }
+
+  .table-surface {
+    padding: 26px 0 26px;
+    border-radius: 12px;
+  }
+
+  .seat-top {
+    gap: 2px;
+  }
+
+  .nameplate {
+    padding: 2px 6px 2px 2px;
+    gap: 4px;
+  }
+
+  .nameplate-col {
+    padding: 3px;
+    gap: 1px;
+  }
+
+  .nameplate-col .pname {
+    font-size: 9px;
+  }
+
+  .avatar {
+    width: 16px;
+    height: 16px;
+    font-size: 8px;
+  }
+
+  .pname {
+    font-size: 10px;
+  }
+
+  .draw-strip {
+    gap: 6px;
+    min-height: 32px;
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+
+  .draw-deck {
+    width: 21px;
+    height: 28px;
+  }
+
+  .deck-badge {
+    min-width: 16px;
+    height: 16px;
+    font-size: 8px;
+  }
+
+  .gosterge-slot {
+    width: 19px;
+    height: 26px;
+  }
+
+  .draw-label,
+  .okey-label {
+    display: none;
+  }
+
+  .okey-line {
+    padding: 2px 6px;
+  }
+
+  .okey-line b {
+    font-size: 8.5px;
+  }
+
+  .status {
+    font-size: 8.5px;
+    -webkit-line-clamp: 1;
+  }
+
+  .rack-area {
+    gap: 2px;
+    padding: 3px 6px 4px;
+    border-radius: 10px;
+  }
+
+  .rack-head {
+    min-height: 17px;
+  }
+
+  .you-count {
+    font-size: 8.5px;
+  }
+
+  .tool-btn {
+    padding: 1px 6px;
+    font-size: 8px;
+  }
+
+  .rack {
+    padding: 4px 6px;
+    border-radius: 7px;
+  }
+
+  .rack::after {
+    left: 5px;
+    right: 5px;
+    top: calc(4px + var(--rack-slot-h) + 0px);
+  }
+
+  .bottombar {
+    gap: 4px;
+    padding: 2px 6px calc(3px + env(safe-area-inset-bottom));
+  }
+
+  .okey-btn {
+    min-height: 32px;
+    font-size: 10px;
+    padding: 0 4px;
+    border-radius: 8px;
+  }
+
+}
+
+/* ---------- Çok kısa yatay ekranlar ---------- */
+@media (max-height: 380px) and (orientation: landscape) {
+  :root {
+    --discard-w: 15px;
+    --discard-h: 21px;
+  }
+
+  .discard-owner {
+    display: none;
+  }
+
+  .discard-pile {
+    width: calc(var(--discard-w) + 4px);
+    gap: 0;
+    padding: 0;
+  }
+
+  .table-surface {
+    padding: 25px 0 25px;
+  }
+
+  .seat-left,
+  .seat-right {
+    justify-content: center;
+  }
+
+  .nameplate-col {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 3px;
+    padding: 2px 4px;
+    border-radius: 8px;
+  }
+
+  .nameplate-col .pname {
+    font-size: 9px;
+  }
+
+
+  .bottombar {
+    padding: 1px 6px calc(2px + env(safe-area-inset-bottom));
+  }
+
+  .okey-btn {
+    min-height: 34px;
+    font-size: 9.5px;
+  }
+}/* ---------- Test/masaüstü yardımcısı ---------- */
+
+
+/* ==========================================================
+   PATCH 3B — MASA SLOTLARI + ÇİFT ALANI
+   Yatay (landscape) öncelikli yerleşim.
+   Seri: 2 sütun × 13 satır × 13 yuva
+   Çift: 3 sütun × 13 satır × 2 yuva
+   ========================================================== */
+
+:root {
+  /* G6: Per taşı ıstaka taşıyla aynı dikey orana sahip (1 : 1.41).
+     Yükseklik 13 satıra sığacak şekilde hesaplanır, genişlik ondan türetilir. */
+  /* v0.6.58.2 (B46): yalnız BAŞLANGIÇ değeri; JS fitMeldGrid ezer. */
+  --meld-tile-h: clamp(11px, calc((100vh - 200px) / 13), 44px);
+  --meld-tile-w: calc(var(--meld-tile-h) / 1.41);
+  --meld-gap: 1px;
+  --meld-col-gap: 3px;
+  --meld-font: clamp(6px, calc(var(--meld-tile-h) * 0.55), 17px);
+  --draw-w: clamp(42px, 6.2vw, 88px);
+}

@@ -5,6 +5,96 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) · Sürümleme:
 
 ## [Unreleased]
 
+## [v0.6.58.2] - 2026-12-12
+
+> P1 (yapısal temizlik). Kaynak: `docs/KOD-INCELEME-2026-12-12.md` + `BUGLAR.md`.
+
+### Changed — monkey-patch → açık kanca (M1)
+Geç yüklenen katmanlar çekirdek fonksiyonları sarmayı bıraktı:
+`95-a11y` (`render`, `openModal`, `closeModal`), `96-ux` ve `97-diag`
+(`startRound` ×2). Yeni altyapı (`00-core`):
+
+```js
+N.addHook('render', fn)   // render sonrası
+N.addHook('startRound', fn)
+N.addHook('openModal', fn)   // modal GÖRÜNÜR olduktan sonra
+N.addHook('closeModal', fn)
+```
+
+- Kanca listesi sıraya duyarlı değil, **idempotent** (aynı fn iki kez kaydolmaz)
+- Kanca hatası oyunu durdurmaz (izole `try/catch`)
+- `openModal` kancası `hidden = false` **sonrasına** taşındı (odak tuzağı görünür
+  öğe arıyor)
+
+### Fixed — YZ insanla aynı kurallara tabi (A1/A2/A3/E13)
+`30-ai.js` ve `engine/60-ai.js` insan kurallarından geri kalmıştı:
+
+| Kural | Önce | Sonra |
+|---|---|---|
+| Çift açan YZ set'e/kendi perine işleme | ❌ engelli | ✅ serbest |
+| Çift açan YZ işleme limiti | 1 taş | **2 taş** (insan gibi) |
+| YZ çiftte sahte okey (★) | ❌ kullanmıyordu | ✅ normal taş olarak kullanır |
+| YZ çiftte gerçek okey | ❌ kullanmıyordu | ✅ eşsiz taşın yanına wild |
+| YZ kendi perine bitiş işlemesi | ❌ engelli | ✅ serbest |
+
+### Fixed — `M2` oyuncu sayısı
+```js
+nextIndex = (i + n - 1) % n     // önce: (i + 3) % len
+prevIndex = (i + 1) % n         // aynı kaldı
+```
+4 oyuncuya sabit `+3` kaldırıldı; varyant/3 kişilik oyun artık doğru.
+
+### Removed — ölü kod/CSS
+- **53 `html.motion-reduced` kuralı** (14 blok, 10 dosya) — sınıf hiç eklenmiyordu
+- `.hand-tools` (4 dosyada), `.pile-deck`, `.is-drop-hint`
+- `70-melds-grid.js` anlamsız ternary'ler (`isPair ? MELD_ROWS : MELD_ROWS`)
+- `05-menu.js` `boot()` no-op
+- `20-round.js` etkisiz `Math.max(1, hand)` + anlamsız ternary
+- `15-flip.js` gereksiz `try/catch` + bozuk girinti
+- `prefersReduced()` sadeleşti; `50-finish.js` ölü `reduced` dalı kaldırıldı
+
+### Fixed — diğer
+| ID | Düzeltme |
+|---|---|
+| **B4** | `.flip-ghost` `will-change` kaldırıldı (GPU katmanı) |
+| **B9** | `syncRoving()` yalnız ıstaka değişince (render'ın %27'si) |
+| **B10** | `renderStatus`/`renderTurn` metni yalnız değişince yazılır |
+| **B11** | `renderDiscards` çöp imzası değişmediyse DOM'a dokunmaz |
+| **B12/B13** | `playTiles` temizlendi; stagger sayacı yerinde duran taşları saymaz |
+| **B26** | 29 `<script>` → `defer` |
+| **B45** | `--rack-slot-w`: **taban 22 px belgelendi**; kırılım değerleri (20/38/19/18) KORUNDU — bunlar ekran sınıfına göre kasıtlı |
+| **B46** | `--meld-tile-h` yalnız yedek (JS `fitMeldGrid` ezer — belgelendi) |
+| **D1** | diag `willChangeCount` her 500 ms yerine ~5 sn'de bir |
+| **D5** | diag `gpuInfo()` **önbellekli** + context serbest bırakma (sızıntı bitti) |
+| **E1** | `NODE_BUDGET` tek kaynak (45000 → 30000 sabiti) |
+| **E5** | “Tamamen okeyden per” dalı reddedilir (erişilemezdi) |
+| **E7** | `applyAddToMeld` swap'ta **`slot.color`** güncellenir |
+| **E18** | `16-settings` silinmiş `motion`/`animSpeed` okumaz |
+| **E19** | Bozuk kayıt artık **yalnız o kaydı** etkiler (kalıcılık kapanmaz) |
+| **N1** | `innerHTML` → `textContent` + `<small>` |
+| **N2** | Escape çakışması (`defaultPrevented` kontrolü) |
+| **U2** | `pulse()` `void offsetWidth` yerine `requestAnimationFrame` |
+| **U3** | `closeModal` ölü `no-anim` kontrolü kaldırıldı |
+| **X1** | `syncPortrait` resize **debounce** (120 ms) |
+| **X2** | `maybeMotionHint` ölü koşul + yanıltıcı metin düzeltildi |
+
+### Fixed — `06-deste-atilan-butonlari.css` bozuk seçici bloğu
+`.pile-deck` (v0.5.0'da kaldırıldı) seçicileri ve hiç kullanılmayan
+`@keyframes target-pulse` silinmediği için **`@keyframes` bir seçici listesinin
+içine sıkışmıştı**. Tarayıcı o kuralı tamamen atıyor, `.gosterge-slot` ise
+yanlışlıkla ardındaki seçiciyle birleşiyordu. Blok temizlendi;
+`.gosterge-slot` görünümü **değişmedi** (ölçümle doğrulandı).
+
+### Doğrulama
+- **Sabit oyun durumuyla 4 ekran sınıfında geometri birebir aynı**
+  (topbar, ıstaka, ıstaka alanı, alt bar, merkez, deste, gösterge, çöp,
+  per ızgarası, düğmeler, tüm CSS değişkenleri, DOM düğüm sayısı).
+- **Deterministik oyun izi:** 5 tohumun 3'ü bit-bit aynı; 2'sindeki tek
+  ıraksama **`meldPair`** adımında — yani kasıtlı YZ değişikliği (A3).
+
+### Added
+- `tests/v0582.test.py` (28 kontrol)
+
 ## [v0.6.58.1] - 2026-12-12
 
 > **Yeni sürümlendirme:** bundan sonra ara sürümler `v0.6.58.x` olarak

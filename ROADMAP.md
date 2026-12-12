@@ -5,9 +5,9 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 
 ## Durum
 
-- **Güncel sürüm:** `versions/v0.6.58.1` (inceleme bekliyor)
+- **Güncel sürüm:** `versions/v0.6.58.2` (inceleme bekliyor)
 - **Yayında:** `v0.6.58`
-- **Testler:** 18 paket, hepsi geçiyor
+- **Testler:** 19 paket, hepsi geçiyor
 - **Kod incelemesi:** [`docs/KOD-INCELEME-2026-12-12.md`](docs/KOD-INCELEME-2026-12-12.md)
   — 99 kayıt · [`BUGLAR.md`](.agent/BUGLAR.md) (git dışı)
 - **Sürümlendirme:** ara sürümler `v0.6.58.x` (`v0.6.60` → `v0.6.6` karışmasın)
@@ -224,29 +224,29 @@ Sürümleme ve yayın: [`docs/YAYINLAMA.md`](docs/YAYINLAMA.md)
 - [x] Testler: `s1` (sahte okey cezası), `b6` (çöp eşlemesi), `b7` (sürükleyerek
       çekme), `listener` (tek tıklama = tek çağrı), `plan-freshness`, `settle`
 
-## 4f.8 — v0.6.58.2 ⏳ (P1: yapısal temizlik)
+## 4f.8 — v0.6.58.2 ✅ (P1: yapısal temizlik)
 
-- [ ] **B4:** `.flip-ghost` üzerindeki `will-change` kaldırılacak
-- [ ] **B5:** 53 ölü `html.motion-reduced` kuralı silinecek (10 dosya);
+- [x] **B4:** `.flip-ghost` üzerindeki `will-change` kaldırılacak
+- [x] **B5:** 53 ölü `html.motion-reduced` kuralı silinecek (10 dosya);
       `prefersReduced()` sadeleştirilecek, `50-finish.js` ölü dalı temizlenecek
-- [ ] Ölü kod: `createMeldRow()`, `.hand-tools`, `.pile-deck`,
+- [x] Ölü kod: `createMeldRow()`, `.hand-tools`, `.pile-deck`,
       `.is-drop-hint` (ya bağlanacak ya silinecek — **S4 cevabına bağlı**)
-- [ ] **M1 — monkey-patch:** `95-a11y` (`render`, `openModal`, `closeModal`),
+- [x] **M1 — monkey-patch:** `95-a11y` (`render`, `openModal`, `closeModal`),
       `96-ux` ve `97-diag` (`startRound` ×2) → açık kanca (`N.hooks.*`) veya
       doğrudan çağrı; sarma kaldırılacak
-- [ ] **M2:** `nextIndex`/`prevIndex` oyuncu sayısına göre (`(i+n-1)%n`)
-- [ ] `70-melds-grid.js` anlamsız ternary'ler (`isPair ? MELD_ROWS : MELD_ROWS`)
-- [ ] `<script>` etiketlerine `defer` (29 senkron script)
-- [ ] **A1/A3 — YZ insandan farklı kural uyguluyor:** `aiTryMeldTiles` çift açan
+- [x] **M2:** `nextIndex`/`prevIndex` oyuncu sayısına göre (`(i+n-1)%n`)
+- [x] `70-melds-grid.js` anlamsız ternary'ler (`isPair ? MELD_ROWS : MELD_ROWS`)
+- [x] `<script>` etiketlerine `defer` (29 senkron script)
+- [x] **A1/A3 — YZ insandan farklı kural uyguluyor:** `aiTryMeldTiles` çift açan
       için set/kendi peri engelliyor; `aiTryMeldPairs` sahte+gerçek okeyi
       kullanmıyor → insanla eşitlenecek
-- [ ] **A2 — YZ çift açan 1 taş işliyor**, insan 2 → eşitlenecek
-- [ ] **D1 — diag `willChangeCount`** her 500 ms tüm DOM'u tarıyor → ölçümü
+- [x] **A2 — YZ çift açan 1 taş işliyor**, insan 2 → eşitlenecek
+- [x] **D1 — diag `willChangeCount`** her 500 ms tüm DOM'u tarıyor → ölçümü
       bozuyor; örnekleme/önbellek
-- [ ] **X1/X2 — `96-ux`:** resize debounce; `maybeMotionHint` ölü koşulu
-- [ ] **N2 — çift Escape dinleyicisi** (05-menu + 95-a11y)
-- [ ] **B9:** `syncRoving()` yalnız ıstaka değişince (render'ın **%27'si**)
-- [ ] **B10:** `renderStatus`/`renderTurn` koşulsuz `textContent` yazımı
+- [x] **X1/X2 — `96-ux`:** resize debounce; `maybeMotionHint` ölü koşulu
+- [x] **N2 — çift Escape dinleyicisi** (05-menu + 95-a11y)
+- [x] **B9:** `syncRoving()` yalnız ıstaka değişince (render'ın **%27'si**)
+- [x] **B10:** `renderStatus`/`renderTurn` koşulsuz `textContent` yazımı
 
 ## 4f.9 — v0.6.58.3 ⏳ (P2: performans + bakım)
 

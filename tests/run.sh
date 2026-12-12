@@ -19,7 +19,7 @@ if [ ! -d "$ROOT/versions/$VERSION" ]; then
 fi
 
 fail=0
-for t in core rack layout menu settings drag qol a11y motion anim pairs rules okey okey2 layoutrule v0581 v065 perf; do
+for t in core rack layout menu settings drag qol a11y motion anim pairs rules okey okey2 layoutrule v0581 v0582 v065 perf; do
   echo "########## $t ##########"
   python3 "$HERE/$t.test.py" || fail=$((fail+1))
 done
